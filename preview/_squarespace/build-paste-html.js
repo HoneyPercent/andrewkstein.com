@@ -40,7 +40,21 @@ const TARGETS = [
     src: path.join(ROOT, 'brit-mitzvah', 'index.html'),
     out: path.join(OUT, 'brit-mitzvah.paste.html'),
     wrapperId: 'tish-brit-mitzvah',
-    assetBase: 'https://andrewkstein.com/preview/brit-mitzvah/',
+    // Hosted BY SQUARESPACE. This page used to hotlink andrewkstein.com, which
+    // made a community page depend on Andrew's personal domain -- migrated to
+    // the Asset Library 2026-07-31. Same rule as rooted-retreat below: one
+    // GUID path per upload, so an explicit per-file map, not a shared base.
+    assetBase: null,
+    assetMap: {
+      'hero-final.jpeg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/9f94c54e-964a-4b8e-a5bf-998506bd7d18/hero-final.jpeg',
+      'cohort-watercolor.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/6893407a-c3d0-4bf7-b5d2-ec2321f6b95c/cohort-watercolor.jpg',
+      'cohort-fire.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/4d739bac-411c-4d2b-93a5-db8a8a7c8fd3/cohort-fire.jpg',
+      'cohort-fire-large.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/c0365f6e-fd23-45a9-bab9-9a1ec3ab54e5/cohort-fire-large.jpg',
+      'shabbaton-lake.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/0bd748ec-f91d-479c-bdd7-7bc97ff58b73/shabbaton-lake.jpg',
+      'shabbaton-lake-large.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/f9d97069-ab8d-4208-8dbf-adfc9e8a4de2/shabbaton-lake-large.jpg',
+      'washing-dishes.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/7c2c7ab7-64ff-468f-ab17-2632af7011cd/washing-dishes.jpg',
+      'washing-dishes-large.jpg': 'https://images.squarespace-cdn.com/content/68cefdceeb419a3d9b9471f6/c6f462de-1dab-480e-9511-8f958f503e3c/washing-dishes-large.jpg',
+    },
     livePage: 'https://tish.life/brit-mitzvah',
   },
   {
@@ -242,14 +256,21 @@ function build(target) {
     body = body.replace(/\bsrc="(?!https?:|data:|#|\s*")([^"]+)"/g, (m0, p) => 'src="' + target.assetBase + p + '"');
     body = body.replace(/\bdata-large="(?!https?:)([^"]+)"/g, (m0, p) => 'data-large="' + target.assetBase + p + '"');
   }
-  // Per-file map wins where present. Any relative src left unmapped is a bug,
+  // Per-file map wins where present. Any relative asset left unmapped is a bug,
   // not a fallback -- it would 404 inside the Squarespace block, so fail loud.
+  //
+  // Both attributes must be rewritten. data-large carries the lightbox's
+  // full-size source, and it is invisible until someone clicks a photo, so a
+  // src-only rewrite ships a page that looks perfect and breaks on interaction.
   if (target.assetMap) {
-    body = body.replace(/\bsrc="(?!https?:|data:|#|\s*")([^"]+)"/g, (m0, p) => {
-      const mapped = target.assetMap[p];
-      if (!mapped) throw new Error('No Squarespace URL mapped for asset: ' + p);
-      return 'src="' + mapped + '"';
-    });
+    for (const attr of ['src', 'data-large']) {
+      const re = new RegExp('\\b' + attr + '="(?!https?:|data:|#|\\s*")([^"]+)"', 'g');
+      body = body.replace(re, (m0, p) => {
+        const mapped = target.assetMap[p];
+        if (!mapped) throw new Error('No Squarespace URL mapped for ' + attr + ' asset: ' + p);
+        return attr + '="' + mapped + '"';
+      });
+    }
   }
 
   // 3. scope the javascript to the wrapper
@@ -296,9 +317,17 @@ function build(target) {
     out: target.out,
     bytes: Buffer.byteLength(out, 'utf8'),
     keyframesRenamed: Object.keys(keyframeMap).length,
+    // Count what actually landed in the output, whichever path produced it.
+    // This used to report only assetBase hits, so an assetMap page printed
+    // "asset urls: 0" while happily rewriting eight of them -- a build report
+    // that reads like a failure on a good build teaches you to ignore it.
     imagesAbsolutized: target.assetBase
       ? (out.match(new RegExp(target.assetBase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length
-      : 0,
+      : (out.match(/https:\/\/images\.squarespace-cdn\.com\//g) || []).length,
+    // A relative asset left in the output would 404 inside the Code Block.
+    unresolvedAssets:
+      (out.match(/\bsrc="(?!https?:|data:|#|\s*")[^"]+"/g) || []).length +
+      (out.match(/\bdata-large="(?!https?:)[^"]+"/g) || []).length,
   };
 }
 
@@ -309,6 +338,8 @@ for (const t of TARGETS) {
     r.name.padEnd(16),
     String(r.bytes).padStart(7) + ' bytes',
     ' keyframes renamed: ' + r.keyframesRenamed,
-    ' asset urls: ' + r.imagesAbsolutized
+    ' asset urls: ' + r.imagesAbsolutized,
+    r.unresolvedAssets ? '  !! UNRESOLVED: ' + r.unresolvedAssets : ''
   );
+  if (r.unresolvedAssets) process.exitCode = 1;
 }

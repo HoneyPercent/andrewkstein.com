@@ -307,6 +307,31 @@
     .tish-intro p { color: rgba(255,255,255,0.85); font-size: 0.96rem; }
     .tish-intro a { color: var(--salmon); }
 
+
+    /* Time-boxed invitation to the two pre-retreat Q&A calls. Lives inside the
+       FAQ section on purpose: the reader who still has a question has just
+       finished reading the answers. */
+    .townhall {
+      margin-top: 2.25rem; padding: 1.5rem 1.75rem;
+      background: #fff; border: 1px solid var(--clay);
+      border-left: 3px solid var(--purple); border-radius: 12px;
+    }
+    .townhall h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .townhall > p { font-size: 0.94rem; margin: 0 0 1.1rem; }
+    .townhall-dates { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.55rem; }
+    .townhall-dates li {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 0.75rem;
+      padding-bottom: 0.55rem; border-bottom: 1px solid var(--clay);
+    }
+    .townhall-dates li:last-child { border-bottom: none; padding-bottom: 0; }
+    .th-day { font-weight: 600; color: var(--purple); font-size: 0.97rem; }
+    .th-time { font-size: 0.9rem; opacity: 0.75; }
+    .townhall-link {
+      display: inline-block; font-size: 0.94rem; font-weight: 600;
+      word-break: break-all;
+    }
+    .townhall-note { font-size: 0.85rem; opacity: 0.7; margin: 0.6rem 0 0; }
+
     /* ── FAQ ── */
     .faq-list { margin-top: 1.5rem; }
     .faq-item { border-bottom: 1px solid var(--clay); }
@@ -450,7 +475,7 @@
     </div>
   </section>
 
-<!-- ======== WHERE IT IS ======== -->
+  <!-- ════════ WHERE IT IS ════════ -->
   <section class="s s-sand">
     <div class="s-inner reveal">
       <h2>Where it is</h2>
@@ -610,6 +635,21 @@
           <p class="faq-a">Registration closes September 1, 2026. Because catering and camping logistics depend on a headcount, the sooner you sign up the better.</p>
         </div>
       </div>
+
+      <!-- The two Q&A town halls (kyrr, 2026-07-31). data-hide-after removes
+           this the day after the last call so a stale invitation cannot outlive
+           it; if the script never runs the block simply stays, which is the
+           safer failure. Change or drop the date if more calls get added. -->
+      <div class="townhall" data-hide-after="2026-08-10">
+        <h3>Still have a question? Come ask it live.</h3>
+        <p>We're hosting two open Q&amp;A town halls before the retreat. Same link both times — drop into whichever suits you.</p>
+        <ul class="townhall-dates">
+          <li><span class="th-day">Wednesday, August 5</span> <span class="th-time">8:00 pm ET</span></li>
+          <li><span class="th-day">Sunday, August 9</span> <span class="th-time">2:00 pm ET</span></li>
+        </ul>
+        <a class="townhall-link" href="https://meet.google.com/eqr-pqdy-odi" target="_blank" rel="noopener">meet.google.com/eqr-pqdy-odi</a>
+        <p class="townhall-note">No need to register or let us know — just join.</p>
+      </div>
     </div>
   </section>
 
@@ -635,7 +675,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
         Register for Rooted
       </a>
-      <p class="cta-sub">Registration closes September 1 &middot; Questions? <a href="mailto:bendtracy@gmail.com">bendtracy@gmail.com</a></p>
+      <p class="cta-sub">Registration closes September 1 &middot; Questions? <a href="mailto:kyrrcares@pm.me">kyrrcares@pm.me</a></p>
     </div>
   </section>
 
@@ -644,6 +684,13 @@
   </footer>
 
   <script>
+    // Drop any block whose moment has passed (the Q&A town halls). Runs before
+    // the reveal observer so a removed node is never observed.
+    document.querySelectorAll('[data-hide-after]').forEach(el => {
+      const until = new Date(el.dataset.hideAfter + 'T23:59:59');
+      if (!isNaN(until) && new Date() > until) el.remove();
+    });
+
     const obs = new IntersectionObserver(es => {
       es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
     }, { threshold: 0.12 });
