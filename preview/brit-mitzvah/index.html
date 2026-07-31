@@ -783,7 +783,7 @@
           <div class="faq-q" role="button" tabindex="0" aria-expanded="false">How much does it cost?</div>
           <p class="faq-a"><a href="mailto:info@tish.life">Contact us</a> to learn more about tuition. Financial assistance is available &mdash; we don't want cost to keep anyone out.</p>
         </div>
-        <div class="faq-item" id="faq-timeline" data-hide-after="2026-08-01">
+        <div class="faq-item" id="faq-timeline" data-hide-after="2027-08-01">
           <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Fall 2027 feels far away. Why should I register interest now?</div>
           <p class="faq-a">Cohorts are small &mdash; 4 to 6 families. We need enough families to form one. Registering early helps us plan and ensures your family has a spot.</p>
         </div>
@@ -798,12 +798,26 @@
       <p class="changed">We're forming the next cohort now. Tell us about your family.</p>
 
       <div class="cta-actions">
-        <a href="#" class="cta-btn cta-btn-primary" style="text-decoration:none;">
+        <!-- ═══════════════════════════════════════════════════════════════════
+             PARKED until the interest form exists. This button was live with
+             href="#", i.e. a dead link on the page's primary call to action.
+
+             TO RESTORE (tracked as the "interest-form" step on the
+             [[Tish Website Pages]] project):
+               1. Build the interest form and get its URL.
+               2. Un-comment the block below and put the URL in the href.
+               3. Demote the email button back to cta-btn-secondary and
+                  un-comment the "or say hello" divider.
+               4. Re-run preview/_squarespace/build-paste-html.js and re-paste.
+
+        <a href="REPLACE-WITH-INTEREST-FORM-URL" class="cta-btn cta-btn-primary" style="text-decoration:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           Fill Out an Interest Form
         </a>
         <div class="cta-or">or say hello</div>
-        <a href="mailto:info@tish.life" class="cta-btn cta-btn-secondary" style="text-decoration:none;">
+
+             ═══════════════════════════════════════════════════════════════ -->
+        <a href="mailto:info@tish.life" class="cta-btn cta-btn-primary" style="text-decoration:none;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
           Email Us to Start a Conversation
         </a>

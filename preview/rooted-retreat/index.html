@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooted — The Tish Community Retreat | Labor Day Weekend in the North Georgia Mountains</title>
+  <meta name="description" content="Rooted is the inaugural Tish Retreat — a Labor Day weekend (Sept 4–6, 2026) in the North Georgia mountains to slow down, reconnect, and ground ourselves in Shabbat, community, and the natural world. Registration closes Sept 1.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --coral: #d4726a;
+      --rose: #c96b8b;
+      --purple: #5f4389;
+      --deep-purple: #5a4580;
+      --plum: #4a3768;
+      --midnight: #3a2a55;
+
+      /* Rooted leans a touch more into forest/earth to match the "in nature" theme */
+      --forest: #4a6b52;
+      --moss: #6b8a6e;
+
+      --cream: #fdf8f4;
+      --warm-white: #faf5f0;
+      --sand: #f3ebe2;
+      --clay: #e2d8cd;
+      --bark: #6d5e51;
+      --earth: #5c4d40;
+      --charcoal: #2c2420;
+
+      --salmon: #e8967a;
+      --gold: #d4a86a;
+
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --max-w: 820px;
+      --max-w-wide: 1060px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      line-height: 1.7;
+      background: var(--cream);
+      color: var(--earth);
+    }
+
+    .skip-link {
+      position: absolute; top: -100px; left: 1rem;
+      background: var(--deep-purple); color: #fff;
+      padding: 0.5rem 1rem; border-radius: 4px;
+      font-size: 0.9rem; z-index: 300; text-decoration: none;
+    }
+    .skip-link:focus { top: 0.5rem; }
+    *:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+    .demo-banner {
+      text-align: center; padding: 0.5rem 1rem;
+      background: var(--charcoal); font-size: 0.7rem;
+      color: rgba(255,255,255,0.5); letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 500;
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.15rem 2.5rem; position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      background: rgba(74, 55, 104, 0.88);
+    }
+    .nav-logo {
+      font-family: var(--font-serif); font-weight: 700; font-style: italic;
+      font-size: 1.4rem; color: #fff; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 0.875rem; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(150deg, var(--coral) 0%, var(--rose) 30%, var(--purple) 62%, var(--deep-purple) 100%);
+      background-size: 200% 200%; animation: drift 18s ease infinite;
+      padding: 6rem 2.5rem 5.5rem; text-align: center; position: relative; overflow: hidden;
+    }
+    @keyframes drift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.15em;
+      text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-family: var(--font-serif); font-size: clamp(2.75rem, 6vw, 4.5rem);
+      font-weight: 400; line-height: 1.12; color: #fff; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: rgba(255,255,255,0.88); }
+    .hero-subtitle {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem); color: rgba(255,255,255,0.82);
+      max-width: 580px; margin: 0 auto 2rem; line-height: 1.75;
+    }
+    .hero-meta {
+      display: inline-flex; flex-wrap: wrap; gap: 0.6rem 1.5rem;
+      justify-content: center; margin-bottom: 2.5rem;
+      font-size: 0.95rem; color: rgba(255,255,255,0.9); font-weight: 500;
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 0.45rem; }
+    .hero-meta svg { width: 17px; height: 17px; stroke: rgba(255,255,255,0.75); fill: none; stroke-width: 1.6; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: #fff; color: var(--deep-purple);
+      padding: 1rem 2.25rem; border-radius: 50px;
+      font-size: 1.02rem; font-weight: 600; text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.22); }
+    .hero-deadline {
+      margin-top: 1.1rem; font-size: 0.82rem; color: rgba(255,255,255,0.6);
+      letter-spacing: 0.02em;
+    }
+
+    .gradient-strip { height: 4px; background: linear-gradient(90deg, var(--coral), var(--rose), var(--purple)); }
+
+    /* Full-width watercolor bands. The paintings already dissolve into bare
+       paper at their edges, so they sit on the page's own cream rather than
+       being cropped into a hard rectangle. */
+    .band { margin: 0; padding: 0; background: var(--cream, #fdf8f4); }
+    .band img { display: block; width: 100%; height: auto; }
+
+    /* ── Where it is ── */
+    .where-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; margin-top: 1.5rem; }
+    .where-copy h3 { margin-bottom: 0.75rem; }
+    .where-note { font-size: 0.92rem; color: var(--bark); }
+    /* The map labels are real HTML, not baked into the painting, so they stay
+       crisp at any size and the wording can still be edited later. */
+    .where-map { position: relative; margin: 0; }
+    .where-map img { display: block; width: 100%; height: auto; }
+    .map-labels { position: absolute; inset: 0; pointer-events: none; }
+    .map-pin {
+      position: absolute; display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.82rem; font-weight: 600; color: var(--earth);
+      letter-spacing: 0.02em; white-space: nowrap;
+    }
+    .map-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--coral); box-shadow: 0 0 0 3px rgba(253,248,244,0.85);
+    }
+    /* Percentages are of the image box, not the state. Measured against the
+       painted shape, which sits inset roughly 15%-92% horizontally and
+       8%-93% vertically inside its own canvas. Blairsville is high and just
+       east of centre; Atlanta is about a third down and a third across. */
+    .map-pin-site { top: 14%; left: 52%; }
+    .map-pin-site .map-dot { background: var(--purple); }
+    .map-pin-atl { top: 33%; left: 34%; }
+    .map-drive {
+      position: absolute; top: 23%; left: 60%;
+      font-family: var(--font-serif); font-style: italic;
+      font-size: 0.92rem; color: var(--bark); white-space: nowrap;
+    }
+    @media (max-width: 720px) {
+      .where-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .map-pin, .map-drive { font-size: 0.75rem; }
+    }
+
+    /* ── Section base ── */
+    .s { padding: 4.5rem 2.5rem; }
+    .s-inner { max-width: var(--max-w); margin: 0 auto; }
+    .s-wide { max-width: var(--max-w-wide); margin: 0 auto; }
+    .s-cream { background: var(--cream); }
+    .s-sand { background: var(--sand); }
+
+    h2 {
+      font-family: var(--font-serif); font-size: clamp(1.85rem, 3.5vw, 2.5rem);
+      font-weight: 400; line-height: 1.25; color: var(--deep-purple);
+      margin-bottom: 1.25rem;
+    }
+    h3 {
+      font-family: var(--font-serif); font-size: 1.2rem;
+      font-weight: 500; color: var(--purple); margin-bottom: 0.5rem;
+    }
+    p { font-size: 1.025rem; margin-bottom: 1.2rem; }
+    p:last-child { margin-bottom: 0; }
+    a { color: var(--purple); text-decoration: underline; text-decoration-color: rgba(95,67,137,0.3); text-underline-offset: 3px; }
+
+    .pullquote {
+      border-left: 3px solid var(--purple); padding: 1.5rem 0 1.5rem 1.75rem;
+      margin: 2rem 0; background: rgba(123,94,167,0.04); border-radius: 0 8px 8px 0;
+    }
+    .pullquote p {
+      font-family: var(--font-serif); font-size: 1.3rem;
+      font-style: italic; line-height: 1.55; color: var(--deep-purple); margin: 0;
+    }
+
+    /* ── Numbers ── */
+    .numbers {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem; margin: 2.5rem 0 1rem;
+    }
+    .num-card { text-align: center; }
+    .num-big {
+      font-family: var(--font-serif); font-size: clamp(2.3rem, 5vw, 3.3rem);
+      font-weight: 600; color: var(--deep-purple); line-height: 1.1;
+    }
+    .num-label {
+      font-size: 0.85rem; color: var(--bark); margin-top: 0.35rem;
+      font-weight: 500; line-height: 1.4;
+    }
+
+    /* ── What's included cards ── */
+    .comp-grid { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    .comp-card {
+      background: #fff; border: 1px solid var(--clay); border-radius: 12px;
+      padding: 1.5rem 1.75rem; display: flex; gap: 1.25rem; align-items: flex-start;
+    }
+    .comp-icon { flex-shrink: 0; width: 40px; height: 40px; margin-top: 2px; }
+    .comp-icon svg {
+      width: 100%; height: 100%; stroke: var(--purple); fill: none;
+      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+    }
+    .comp-text h3 { margin-bottom: 0.3rem; }
+    .comp-text p { font-size: 0.96rem; margin: 0; }
+
+    /* ── Schedule ── */
+    .sched-day { margin-top: 2rem; }
+    .sched-day:first-of-type { margin-top: 1.75rem; }
+    .sched-daylabel {
+      font-family: var(--font-serif); font-size: 1.35rem; font-weight: 600;
+      color: var(--deep-purple); margin-bottom: 0.15rem;
+    }
+    .sched-daysub {
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--bark); margin-bottom: 1rem;
+    }
+    .sched-row {
+      display: grid; grid-template-columns: 130px 1fr; gap: 1rem;
+      padding: 0.65rem 0; border-top: 1px solid var(--clay); align-items: baseline;
+    }
+    .sched-row:last-child { border-bottom: 1px solid var(--clay); }
+    .sched-time {
+      font-size: 0.88rem; font-weight: 600; color: var(--purple);
+      font-variant-numeric: tabular-nums;
+    }
+    .sched-what { font-size: 0.98rem; color: var(--earth); }
+    .sched-what .sched-note { display: block; font-size: 0.85rem; color: var(--bark); font-style: italic; margin-top: 0.15rem; }
+    .sched-caveat { font-size: 0.85rem; color: var(--bark); font-style: italic; margin-top: 1.25rem; }
+
+    /* ── Pricing tiers ── */
+    .price-intro { max-width: 640px; }
+    .price-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; margin-top: 2rem;
+    }
+    .price-card {
+      background: #fff; border: 1px solid var(--clay); border-radius: 14px;
+      padding: 1.75rem 1.5rem; text-align: center; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--purple); box-shadow: 0 8px 30px rgba(95,67,137,0.12);
+    }
+    .price-badge {
+      position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%);
+      background: var(--purple); color: #fff; font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 0.28rem 0.85rem;
+      border-radius: 50px; white-space: nowrap;
+    }
+    .price-name {
+      font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600;
+      color: var(--deep-purple); margin-bottom: 0.25rem;
+    }
+    .price-amounts {
+      font-family: var(--font-serif); font-size: 1.9rem; font-weight: 600;
+      color: var(--purple); line-height: 1.15; margin: 0.5rem 0 0.1rem;
+    }
+    .price-amounts .price-per { font-size: 0.85rem; font-weight: 400; color: var(--bark); font-family: var(--font-sans); }
+    .price-kid { font-size: 0.92rem; color: var(--bark); margin-bottom: 0.9rem; }
+    .price-desc { font-size: 0.9rem; color: var(--earth); margin: 0; }
+    .price-note {
+      background: rgba(123,94,167,0.06); border-radius: 12px;
+      padding: 1.35rem 1.6rem; margin-top: 1.5rem; font-size: 0.94rem;
+    }
+    .price-note p { font-size: 0.94rem; }
+    .price-note strong { color: var(--deep-purple); }
+
+    /* ── Logistics / details list ── */
+    .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+    .fact-card {
+      background: #fff; border: 1px solid var(--clay); border-radius: 12px;
+      padding: 1.35rem 1.6rem;
+    }
+    .fact-card h3 { font-size: 1.05rem; margin-bottom: 0.35rem; }
+    .fact-card p { font-size: 0.94rem; margin: 0; }
+
+    .tish-intro {
+      background: linear-gradient(135deg, var(--purple), var(--deep-purple));
+      border-radius: 12px; padding: 2rem 2.25rem; margin-top: 2.5rem; color: #fff;
+    }
+    .tish-intro h3 { color: var(--salmon); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .tish-intro p { color: rgba(255,255,255,0.85); font-size: 0.96rem; }
+    .tish-intro a { color: var(--salmon); }
+
+    /* ── FAQ ── */
+    .faq-list { margin-top: 1.5rem; }
+    .faq-item { border-bottom: 1px solid var(--clay); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-q {
+      font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500;
+      color: var(--deep-purple); padding: 1.25rem 2rem 1.25rem 0; margin: 0;
+      cursor: pointer; position: relative; user-select: none;
+    }
+    .faq-q::after {
+      content: '+'; position: absolute; right: 0; top: 1.25rem;
+      font-family: var(--font-sans); font-size: 1.3rem; font-weight: 300;
+      color: var(--bark); transition: transform 0.2s;
+    }
+    .faq-item.open .faq-q::after { content: '\2212'; }
+    .faq-a {
+      font-size: 0.96rem; margin: 0; max-height: 0; overflow: hidden; padding: 0;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 500px; padding: 0 0 1.25rem 0; }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(150deg, var(--coral) 0%, var(--rose) 40%, var(--purple) 70%, var(--deep-purple) 100%);
+      background-size: 200% 200%; animation: drift 18s ease infinite;
+      padding: 5.5rem 2.5rem 6rem; text-align: center; color: #fff;
+      position: relative; overflow: hidden;
+    }
+    .cta::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 80%, rgba(212,114,106,0.3), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta h2 { color: #fff; margin-bottom: 1rem; }
+    .cta p { color: rgba(255,255,255,0.82); font-size: 1.05rem; margin-bottom: 1.25rem; }
+    .cta-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem;
+      padding: 1.1rem 2.5rem; border-radius: 50px;
+      font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600;
+      text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+      background: #fff; color: var(--deep-purple); margin-top: 1rem;
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.2); }
+    .cta-btn svg { width: 20px; height: 20px; flex-shrink: 0; }
+    .cta-sub { margin-top: 1.75rem; font-size: 0.88rem; color: rgba(255,255,255,0.55); }
+    .cta-sub a { color: rgba(255,255,255,0.75); }
+
+    footer {
+      text-align: center; padding: 2rem; background: var(--cream);
+      border-top: 1px solid var(--clay);
+    }
+    footer p { font-size: 0.85rem; color: var(--bark); }
+    footer a { color: var(--purple); text-decoration: none; }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 0.8rem; }
+      .nav-links a { font-size: 0.8rem; }
+      .s { padding: 3rem 1.5rem; }
+      .hero { padding: 4.5rem 1.5rem 4rem; }
+      .numbers { grid-template-columns: repeat(2, 1fr); gap: 1.5rem 1rem; }
+      .price-grid { grid-template-columns: 1fr; }
+      .facts-grid { grid-template-columns: 1fr; }
+      .comp-card { flex-direction: column; gap: 0.75rem; }
+      .sched-row { grid-template-columns: 100px 1fr; gap: 0.75rem; }
+      .cta { padding: 4rem 1.5rem 4.5rem; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { gap: 0.5rem; }
+      .nav-links a { font-size: 0.78rem; }
+      .sched-row { grid-template-columns: 1fr; gap: 0.1rem; }
+    }
+    noscript .reveal { opacity: 1; transform: none; }
+  </style>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="demo-banner">Demo — Draft for tish.life/rooted</div>
+
+  <nav aria-label="Main navigation">
+    <a href="https://tish.life" target="_blank" rel="noopener" class="nav-logo">Tish</a>
+    <ul class="nav-links">
+      <li><a href="https://tish.life/about" target="_blank" rel="noopener">About</a></li>
+      <li><a href="https://tish.life/events" target="_blank" rel="noopener">Events</a></li>
+      <li><a href="https://tish.life/contact" target="_blank" rel="noopener">Contact</a></li>
+      <li><a href="https://tish.life/updates" target="_blank" rel="noopener">Updates</a></li>
+      <li><a href="https://tishatlanta.easyshul.com/donation/?ledger=6946b7e6db45eb000ffedc84" target="_blank" rel="noopener">Donate</a></li>
+    </ul>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero" id="main">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">The Inaugural Tish Retreat</div>
+      <h1><em>Rooted</em></h1>
+      <p class="hero-subtitle">A weekend in the North Georgia mountains to slow down, reconnect, and ground ourselves in Shabbat, community, and the natural world.</p>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>Sept 4–6, 2026</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>North Georgia mountains</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>The whole community</span>
+      </div>
+      <br>
+      <a href="https://tishatlanta.easyshul.com/events/6a109c65c9d13000272ee62c" target="_blank" rel="noopener" class="hero-cta">
+        Register for Rooted
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      <p class="hero-deadline">Registration closes September 1</p>
+    </div>
+  </section>
+
+  <div class="gradient-strip"></div>
+
+  <figure class="band">
+    <img src="rooted-meadow.jpg" alt="Watercolor of the retreat meadow: a stone fire circle ringed with mismatched benches and chairs, a wooded ridge and lake beyond." loading="lazy" width="1536" height="1024">
+  </figure>
+
+  <!-- ════════ WHAT IT IS ════════ -->
+  <section class="s s-cream">
+    <div class="s-inner reveal">
+      <h2>The table, moved outdoors.</h2>
+      <p>Rooted is the first-ever Tish retreat. Friday afternoon through Sunday afternoon, we set down the pace of the week and spend Shabbat together in the mountains.</p>
+
+      <p>It's built for families with kids, couples, and anyone looking for a real Shabbat in nature. Come for the singing, the shared meals, the quiet by the creek, and the people you'll be glad to spend three days with.</p>
+    </div>
+
+    <div class="s-wide reveal">
+      <div class="numbers">
+        <div class="num-card"><div class="num-big">3</div><div class="num-label">Days together</div></div>
+        <div class="num-card"><div class="num-big">2</div><div class="num-label">Nights under the stars</div></div>
+        <div class="num-card"><div class="num-big">30</div><div class="num-label">Acres of creekside land</div></div>
+        <div class="num-card"><div class="num-big">1</div><div class="num-label">Shabbat, together</div></div>
+      </div>
+    </div>
+  </section>
+
+<!-- ======== WHERE IT IS ======== -->
+  <section class="s s-sand">
+    <div class="s-inner reveal">
+      <h2>Where it is</h2>
+      <div class="where-grid">
+        <div class="where-copy">
+          <h3>Thirty acres in the North Georgia mountains</h3>
+          <p>A private property about two hours north of Atlanta, with a creek running through it, an open meadow, a stone fire circle, cabins, and woods on every side. Room for the whole community without anyone being on top of anyone else.</p>
+          <p class="where-note">Registered families get exact directions and a packing list a week out.</p>
+        </div>
+        <figure class="where-map">
+          <img src="rooted-map.jpg" alt="Watercolor map of Georgia, with Atlanta marked in the north-west and the retreat property in the mountains at the top of the state." loading="lazy" width="1024" height="1024">
+          <figcaption class="map-labels">
+            <span class="map-pin map-pin-atl"><span class="map-dot"></span>Atlanta</span>
+            <span class="map-pin map-pin-site"><span class="map-dot"></span>Rooted</span>
+            <span class="map-drive">about 2 hours</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ SCHEDULE ════════ -->
+  <section class="s s-cream">
+    <div class="s-inner reveal">
+      <h2>The Weekend at a Glance</h2>
+      <p style="max-width:640px;">A rhythm of gathering, rest, and celebration — from Friday check-in through Sunday's closing.</p>
+
+      <div class="sched-day">
+        <div class="sched-daylabel">Friday</div>
+        <div class="sched-daysub">Arrive &amp; Settle In</div>
+        <div class="sched-row"><div class="sched-time">3:00 pm</div><div class="sched-what">Check-in &amp; tent setup<span class="sched-note">Experienced campers on hand to help pitch tents</span></div></div>
+        <div class="sched-row"><div class="sched-time">6:30 pm</div><div class="sched-what">Welcome dinner from Ry's Table</div></div>
+        <div class="sched-row"><div class="sched-time">7:30 pm</div><div class="sched-what">Kabbalat Shabbat — a brief service</div></div>
+        <div class="sched-row"><div class="sched-time">8:00 pm</div><div class="sched-what">Nigun circle<span class="sched-note">A communal, wordless singing practice</span></div></div>
+        <div class="sched-row"><div class="sched-time">9:00 pm</div><div class="sched-what">Storytime &amp; s'mores by the fire</div></div>
+      </div>
+
+      <div class="sched-day">
+        <div class="sched-daylabel">Saturday</div>
+        <div class="sched-daysub">Shabbat in the Mountains</div>
+        <div class="sched-row"><div class="sched-time">7:00–9:00 am</div><div class="sched-what">Community-cooked breakfast</div></div>
+        <div class="sched-row"><div class="sched-time">9:45 am</div><div class="sched-what">Shabbat morning service</div></div>
+        <div class="sched-row"><div class="sched-time">12:00 pm</div><div class="sched-what">Choose your own afternoon<span class="sched-note">Guided meditation · hike · capture the flag · crafts · or simply chill</span></div></div>
+        <div class="sched-row"><div class="sched-time">3:30 pm</div><div class="sched-what">Snack</div></div>
+        <div class="sched-row"><div class="sched-time">5:00 pm</div><div class="sched-what">Song-circle</div></div>
+        <div class="sched-row"><div class="sched-time">6:00 pm</div><div class="sched-what">Dinner from Ry's Table</div></div>
+        <div class="sched-row"><div class="sched-time">7:30 pm</div><div class="sched-what">Havdalah, leading into…</div></div>
+        <div class="sched-row"><div class="sched-time">8:00 pm</div><div class="sched-what">Firepit talent show &amp; adult craft-and-chill</div></div>
+      </div>
+
+      <div class="sched-day">
+        <div class="sched-daylabel">Sunday</div>
+        <div class="sched-daysub">Close &amp; Carry It Home</div>
+        <div class="sched-row"><div class="sched-time">7:00–9:00 am</div><div class="sched-what">Community-cooked breakfast</div></div>
+        <div class="sched-row"><div class="sched-time">9:00 am</div><div class="sched-what">Closing reflections</div></div>
+        <div class="sched-row"><div class="sched-time">11:00 am</div><div class="sched-what">Pack lunches available for travelers</div></div>
+      </div>
+
+      <p class="sched-caveat">Schedule is still coming together and may shift a little before the weekend.</p>
+    </div>
+  </section>
+
+  <!-- ════════ WHAT'S INCLUDED ════════ -->
+  <section class="s s-sand">
+    <div class="s-inner reveal">
+      <h2>What's Included</h2>
+      <p style="max-width:640px;">Every rate covers your food, all programming, and tent camping for the weekend.</p>
+      <div class="comp-grid">
+        <div class="comp-card">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg></div>
+          <div class="comp-text">
+            <h3>Somewhere to Sleep</h3>
+            <p>Tent camping is included for everyone. A limited number of shared cabins and two RV-hookup sites are available for an additional cost.</p>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+          <div class="comp-text">
+            <h3>All Your Meals</h3>
+            <p>Welcome dinner and Saturday dinner catered by Ry's Table, community-cooked breakfasts, snacks, and pack-out lunches for the road home.</p>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+          <div class="comp-text">
+            <h3>Shabbat &amp; Song</h3>
+            <p>Kabbalat Shabbat, a full Shabbat morning service, a nigun circle, song-circle, Havdalah, and quiet music by the fire.</p>
+          </div>
+        </div>
+        <div class="comp-card">
+          <div class="comp-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6 6 .5-4.5 4 1.5 6-6-3.5-6 3.5 1.5-6L3 8.5 9 8z"/></svg></div>
+          <div class="comp-text">
+            <h3>Programming for Every Age</h3>
+            <p>Guided meditation, hikes, capture the flag, crafts, storytime and s'mores, a firepit talent show — plus plenty of room to just chill.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ PRICING ════════ -->
+  <section class="s s-cream">
+    <div class="s-inner reveal">
+      <h2>Pick the Rate That's Right for You</h2>
+      <p class="price-intro">We believe cost shouldn't determine who gets to be part of Tish. Please choose the tier that honestly reflects your current financial reality. All tiers are full and equal participants of the retreat.</p>
+    </div>
+
+    <div class="s-wide reveal">
+      <div class="price-grid">
+        <div class="price-card">
+          <div class="price-name">Supported</div>
+          <div class="price-amounts">$175 <span class="price-per">/ adult</span></div>
+          <div class="price-kid">$75 / kid (under 18)</div>
+          <p class="price-desc">For those who need a little help. We want you here.</p>
+        </div>
+        <div class="price-card featured">
+          <div class="price-badge">The True Cost</div>
+          <div class="price-name">Standard</div>
+          <div class="price-amounts">$225 <span class="price-per">/ adult</span></div>
+          <div class="price-kid">$100 / kid (under 18)</div>
+          <p class="price-desc">The true cost of the retreat — the default for most of us.</p>
+        </div>
+        <div class="price-card">
+          <div class="price-name">Sustaining</div>
+          <div class="price-amounts">$275 <span class="price-per">/ adult</span></div>
+          <div class="price-kid">$125 / kid (under 18)</div>
+          <p class="price-desc">A bit more from those who can, so others don't have to choose.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-inner reveal">
+      <div class="price-note">
+        <p>Every rate includes <strong>food, all programming, and tent camping.</strong> Shared cabins and RV-hookup sites are available at an additional cost. At checkout you can <strong>pay in full</strong> or choose a <strong>2-installment plan</strong> — 50% now and 50% on August 30.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ FAQ ════════ -->
+  <section class="s s-sand">
+    <div class="s-inner reveal">
+      <div style="display:flex; align-items:baseline; justify-content:space-between;">
+        <h2>Frequently Asked Questions</h2>
+        <a href="#" class="faq-expand-all" style="font-size:0.85rem; color:var(--purple); text-underline-offset:3px; white-space:nowrap;">Expand all</a>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="true">Is it kid-friendly?</div>
+          <p class="faq-a">Very. Rooted is built for the whole community, with programming for every age — from storytime and s'mores to capture the flag and crafts. Kid rates are discounted at every tier.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">Can I come for just one day?</div>
+          <p class="faq-a">There may be a Saturday-only day rate later on, but we first need to meet the minimum number of registrants for the full weekend before opening that up.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" role="button" tabindex="0" aria-expanded="false">When do I need to register by?</div>
+          <p class="faq-a">Registration closes September 1, 2026. Because catering and camping logistics depend on a headcount, the sooner you sign up the better.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s s-cream">
+    <div class="s-inner reveal">
+      <div class="tish-intro">
+        <h3>New to Tish?</h3>
+        <p>Tish is a Jewish community in Atlanta. We gather for Shabbat, Havdalah, holidays, singing, and shared meals. <a href="https://tish.life/about" target="_blank" rel="noopener">Learn more about us &rarr;</a></p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="band">
+    <img src="rooted-campfire.jpg" alt="Watercolor of a circle of people silhouetted around a campfire at dusk, under a deepening sky." loading="lazy" width="1536" height="1024">
+  </figure>
+
+  <!-- ════════ CTA ════════ -->
+  <section class="cta" id="register">
+    <div class="cta-inner">
+      <h2>Come Get Rooted</h2>
+      <p>Join us Labor Day weekend for the first-ever Tish retreat. Pick your rate, choose your spot, and we'll see you in the mountains.</p>
+      <a href="https://tishatlanta.easyshul.com/events/6a109c65c9d13000272ee62c" target="_blank" rel="noopener" class="cta-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+        Register for Rooted
+      </a>
+      <p class="cta-sub">Registration closes September 1 &middot; Questions? <a href="mailto:bendtracy@gmail.com">bendtracy@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="https://tish.life" target="_blank" rel="noopener">tish.life</a> &middot; A home for Jewish community in Atlanta</p>
+  </footer>
+
+  <script>
+    const obs = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    document.querySelectorAll('.faq-q').forEach(q => {
+      const toggle = () => {
+        const item = q.closest('.faq-item');
+        const isOpen = item.classList.toggle('open');
+        q.setAttribute('aria-expanded', isOpen);
+      };
+      q.addEventListener('click', toggle);
+      q.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    const expandLink = document.querySelector('.faq-expand-all');
+    if (expandLink) {
+      expandLink.addEventListener('click', e => {
+        e.preventDefault();
+        const items = document.querySelectorAll('.faq-item');
+        const allOpen = [...items].every(i => i.classList.contains('open'));
+        items.forEach(i => {
+          if (allOpen) { i.classList.remove('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'false'); }
+          else { i.classList.add('open'); i.querySelector('.faq-q').setAttribute('aria-expanded', 'true'); }
+        });
+        expandLink.textContent = allOpen ? 'Expand all' : 'Collapse all';
+      });
+    }
+  </script>
+
+</body>
+</html>

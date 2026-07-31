@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rooted — IG Story flyer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral:#d4726a; --rose:#c96b8b; --purple:#5f4389; --plum:#4a3768; --midnight:#3a2a55;
+    --forest:#4a6b52; --cream:#fdf8f4; --sand:#f3ebe2; --clay:#e2d8cd;
+    --salmon:#e8967a; --gold:#d4a86a;
+    --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',-apple-system,'Segoe UI',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#22202a;font-family:var(--sans);display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px}
+
+  .story{
+    width:1080px;height:1920px;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;color:var(--cream);
+  }
+
+  /* ---------- A: gradient, matching the live web page ---------- */
+  .a{background:linear-gradient(165deg,var(--midnight) 0%,var(--plum) 26%,var(--purple) 52%,var(--rose) 82%,var(--salmon) 100%);}
+  .a::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse 900px 620px at 78% 12%, rgba(232,150,122,.34), transparent 62%),
+      radial-gradient(ellipse 760px 560px at 12% 88%, rgba(74,107,82,.34), transparent 60%);
+  }
+  /* faint topographic contour texture */
+  .a::after{
+    content:"";position:absolute;inset:0;opacity:.16;
+    background-image:
+      repeating-radial-gradient(circle at 30% 42%, transparent 0 46px, rgba(253,248,244,.55) 46px 47px),
+      repeating-radial-gradient(circle at 74% 70%, transparent 0 62px, rgba(253,248,244,.4) 62px 63px);
+    mask-image:linear-gradient(to bottom, transparent 8%, #000 34%, #000 66%, transparent 94%);
+  }
+
+  /* ---------- B: photo hero ---------- */
+  .b{background:#2a2433;}
+  /* `cover` on a 2:3 source in a 9:16 frame fills the height exactly, so the
+     image sits 1:1 vertically and background-position does nothing. Oversizing
+     to buy slack was tried and rejected: it crops the sides off the circle and
+     eats the sky the headline needs. The fire's position is therefore fixed by
+     the painting, and the info panel below has to be sized around it. */
+  .b .photo{position:absolute;inset:0;background-size:cover;background-position:50% 50%;}
+  /* The hero is now a watercolor whose sky is already deep violet where the
+     headline sits, so the old photo scrim (which had to fight a harsh midday
+     snapshot) is dialled right back. Enough contrast for white text, not so
+     much that it mutes the painting. */
+  .b .scrim{position:absolute;inset:0;
+    background:linear-gradient(180deg, rgba(46,32,70,.46) 0%, rgba(46,32,70,.12) 30%, rgba(46,32,70,.05) 52%, rgba(46,32,70,.10) 100%);}
+
+  /* The hero is composed in zones: sky up top, the fire circle above centre,
+     and a deliberately empty meadow in the bottom third. This panel sits on
+     that empty third and carries the detail copy, so the fire is never
+     covered. It lives on .inner (z-index 2) with z-index -1, which puts it
+     above the photo and scrim but behind the text. */
+  .b .inner::before{content:'';position:absolute;left:0;right:0;bottom:0;height:53%;z-index:-1;
+    background:linear-gradient(180deg, rgba(26,20,42,0) 0%, rgba(26,20,42,.90) 9%, rgba(21,16,35,.97) 34%, rgba(18,14,30,.99) 100%);}
+  /* On the solid panel the frosted card reads as clutter; flatten it. */
+  .b .highlights{background:transparent;border:0;backdrop-filter:none;padding:6px 0 0}
+
+  /* Instagram overlays the top ~140px and the bottom ~250px of a story with its
+     own chrome (profile row, reply bar). The top inset still respects that.
+     The bottom was tightened from 210px to 130px (Andrew, 2026-07-30) to close
+     a wide dead gap under the wordmark -- which means the TISH wordmark now
+     sits inside Instagram's reply-bar zone and may be partly covered there.
+     Deliberate: this flyer also ships over WhatsApp, email and text, where
+     there is no chrome at all, and the wordmark is the most expendable element
+     on the card. Everything load-bearing (CTA, price, URL) stays clear. */
+  .inner{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:150px 84px 130px;}
+  .top{flex:0 0 auto}
+  .spacer{flex:1 1 auto;min-height:40px}
+
+  .eyebrow{font-size:25px;letter-spacing:.42em;text-transform:uppercase;font-weight:500;color:rgba(253,248,244,.82);text-align:center}
+  .rule{width:64px;height:2px;background:var(--gold);margin:26px auto 0;opacity:.9}
+
+  h1{font-family:var(--serif);font-size:184px;line-height:.9;font-weight:600;text-align:center;margin-top:30px;letter-spacing:-.01em}
+  .sub{font-family:var(--serif);font-style:italic;font-size:44px;text-align:center;margin-top:16px;color:rgba(253,248,244,.9)}
+
+  /* margin-inline:auto, NOT align-self. This <p> lives inside .top, which is a
+     plain block div -- align-self only does anything on a flex/grid child, so
+     the old rule was inert and the 760px box sat flush left, 76px off centre
+     (measured). Auto margins are what actually centre a max-width block here. */
+  .lede{font-size:31px;line-height:1.5;text-align:center;margin:34px auto 0;color:rgba(253,248,244,.9);max-width:760px}
+
+  .when{margin-top:0;margin-bottom:40px;text-align:center}
+  .when .date{font-family:var(--serif);font-size:60px;font-weight:500;letter-spacing:.01em}
+  .when .place{font-size:27px;margin-top:12px;color:rgba(253,248,244,.84);line-height:1.5}
+
+  .highlights{display:flex;flex-direction:column;gap:19px;
+    background:rgba(253,248,244,.10);border:1px solid rgba(253,248,244,.20);
+    border-radius:22px;padding:40px 44px;backdrop-filter:blur(3px)}
+  .highlights li{list-style:none;display:flex;gap:18px;align-items:flex-start;font-size:29px;line-height:1.36}
+  .highlights .dot{color:var(--gold);flex:none;font-size:26px;line-height:1.5}
+
+  .price{margin-top:34px;text-align:center}
+  .price .amt{font-family:var(--serif);font-size:46px}
+  .price .amt em{font-style:normal;color:var(--gold)}
+  .price .note{font-size:23px;margin-top:11px;color:rgba(253,248,244,.78);line-height:1.45}
+
+  .cta{margin-top:36px;text-align:center}
+  .cta .btn{display:inline-block;background:var(--cream);color:var(--plum);
+    font-weight:700;font-size:33px;letter-spacing:.02em;padding:25px 60px;border-radius:999px}
+  /* URL and the questions line now share one row, so .q is an inline span
+     rather than its own block. Kept a size step between them so the address
+     still leads and the contact detail reads as secondary. */
+  .cta .url{font-size:24px;margin-top:20px;color:rgba(253,248,244,.9);letter-spacing:.02em}
+  .cta .q{font-size:21px;color:rgba(253,248,244,.68);white-space:nowrap}
+
+  .wordmark{margin-top:34px;text-align:center;
+    font-family:var(--serif);font-size:26px;letter-spacing:.32em;color:rgba(253,248,244,.55)}
+
+  .label{color:#fff;font:700 20px var(--sans);letter-spacing:.16em;text-transform:uppercase;opacity:.65}
+</style>
+</head>
+<body>
+
+<div class="label">Direction A — gradient (matches the live page)</div>
+<div class="story a" id="story-a">
+  <div class="inner">
+    <div class="top">
+      <div class="eyebrow">The Inaugural Tish Retreat</div>
+      <div class="rule"></div>
+      <h1>Rooted</h1>
+      <div class="sub">The table, moved outdoors.</div>
+      <p class="lede">Slow down, reconnect, and ground yourself in Shabbat, community, and the natural world.</p>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="when">
+        <div class="date">Sept 4&ndash;6, 2026</div>
+        <div class="place">North Georgia mountains &middot; ~2 hours from Atlanta<br>Labor Day weekend &middot; check-in Friday 3 pm</div>
+      </div>
+
+    <ul class="highlights">
+      <li><span class="dot">&#9670;</span><span>Kabbalat Shabbat, a nigun circle, and Havdalah under the stars</span></li>
+      <li><span class="dot">&#9670;</span><span>Catered welcome dinner and community-cooked meals</span></li>
+      <li><span class="dot">&#9670;</span><span>Shabbat morning service, hikes, and kids&rsquo; programming</span></li>
+    </ul>
+
+    <div class="price">
+      <div class="amt"><em>$225</em> / adult &middot; <em>$100</em> / kid*</div>
+      <div class="note">*Tiered pricing available &mdash; a rate for every family.<br>Includes all food, programming, and tent camping.</div>
+    </div>
+
+    <div class="cta">
+      <span class="btn">Register by September 1</span>
+      <div class="url">tishatlanta.easyshul.com <span class="q">&middot; Questions? Ben Tracy &middot; bendtracy@gmail.com</span></div>
+    </div>
+    <div class="wordmark">TISH</div>
+  </div>
+</div>
+
+<div class="label">Direction B — watercolor hero (chosen)</div>
+<div class="story b" id="story-b">
+  <div class="photo" id="photo-b" style="background-image:url('rooted-flyer-hero.jpg')"></div>
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="top">
+      <div class="eyebrow">The Inaugural Tish Retreat</div>
+      <div class="rule"></div>
+      <h1>Rooted</h1>
+      <div class="sub">The table, moved outdoors.</div>
+      <p class="lede">Slow down, reconnect, and ground yourself in Shabbat, community, and the natural world.</p>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="when">
+        <div class="date">Sept 4&ndash;6, 2026</div>
+        <div class="place">North Georgia mountains &middot; ~2 hours from Atlanta<br>Labor Day weekend &middot; check-in Friday 3 pm</div>
+      </div>
+
+    <ul class="highlights">
+      <li><span class="dot">&#9670;</span><span>Kabbalat Shabbat, a nigun circle, and Havdalah under the stars</span></li>
+      <li><span class="dot">&#9670;</span><span>Catered welcome dinner and community-cooked meals</span></li>
+      <li><span class="dot">&#9670;</span><span>Shabbat morning service, hikes, and kids&rsquo; programming</span></li>
+    </ul>
+
+    <div class="price">
+      <div class="amt"><em>$225</em> / adult &middot; <em>$100</em> / kid*</div>
+      <div class="note">*Tiered pricing available &mdash; a rate for every family.<br>Includes all food, programming, and tent camping.</div>
+    </div>
+
+    <div class="cta">
+      <span class="btn">Register by September 1</span>
+      <div class="url">tishatlanta.easyshul.com <span class="q">&middot; Questions? Ben Tracy &middot; bendtracy@gmail.com</span></div>
+    </div>
+    <div class="wordmark">TISH</div>
+  </div>
+</div>
+
+</body>
+</html>
