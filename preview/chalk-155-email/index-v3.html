@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="color-scheme" content="light only">
+  <meta name="supported-color-schemes" content="light">
+  <title>The Chalk #155 — email-safe redesign build (v3)</title>
+  <!--
+    The Chalk #155 ("CIE Update: What to Make of the MOU", Jun 21 2026) rebuilt in the
+    redesign's visual language, but EMAIL-SAFE for Mailchimp:
+      - table-based ~600px single column, inline styles on every element
+      - web-safe fonts only (v3: one sans stack throughout -- see v3 notes) — no Google fonts / CSS grid / SVG texture
+      - bulletproof button cells, mobile @media stacking, light-only (no forced dark-mode invert)
+    #140 design: clean masthead/nav, SECTION HEADERS (color chip + serif heading + rule) and a
+    BORDERED CARD system around the secondary modules.
+    Intro: per Michael's 6/24 feedback the opener is NOT attributed to Ken (anything with Ken's
+    name needs his sign-off = an extra production step) — now "From the CIE team", no headshot,
+    no signature. Teachable Moment kept (education-brand rationale; Michael's call to cut).
+    CTA architecture: single funnel — free content -> CIE+ Deep Dive tease -> ONE membership box
+    ($39) -> separate donation ask after the history card.
+    Mailchimp merge tags wired (*|ARCHIVE|* / *|UPDATE_PROFILE|* / *|UNSUB|*); Outlook-safe <td>
+    dividers; AA contrast; descriptive links.
+    JOIN CIE+ links -> live membership page israeled.org/product/cie-membership/ ($39/yr, free one-week trial — confirmed 2026-06-24).
+    NOTE for CIE: the "100% of donations fund free educator resources" line is carried from the prior
+    redesign — confirm it reflects CIE's actual allocation before send.
+    (Recreated 2026-06-24 after the #140-preview cleanup over-deleted this untracked working file.)
+
+    ===== v2 (2026-08-27) — SECTION HEADERS =====
+    Answers Jason Feldman's 2026-08-27 read of v1:
+      "section headers appear too small, as they're the same size as the other text ...
+       still hard to see as they are split between sections; perhaps more defined breaks
+       between sections could help differentiate them."
+    Changes, all confined to the section-header system:
+      1. SIZE / HIERARCHY - header label 16px mixed-case navy -> 18px bold CAPS (literal
+         capitals, not text-transform, which Outlook's Word engine ignores) with 1.2px
+         tracking, set in the section's own accent colour. v1 headers were the same size as
+         body copy and SMALLER than the 21px card headlines they introduced - inverted
+         hierarchy. Header and headline are now different classes of object, so they read as
+         label vs. headline rather than competing for the same rank.
+      2. BINDING - v1 put ~22px above the header and ~23px + a faint hairline below it, so the
+         label floated equidistant between two cards ("split between sections"). v2 puts 34px
+         above and 16px below: the header now unambiguously owns what FOLLOWS it.
+      3. DEFINED BREAK - each section opens on a 4px accent rule + a tinted band (td-based
+         background/height, Outlook-safe - no border shorthand), closed by a 1px hairline.
+         The rule is the hard break between sections Jason asked for.
+      4. Fixed: the green "Israel in Context" section's card carried a teal left border.
+    Deliberately NOT changed: content, copy, module order, CTA architecture, and overall
+    length. Jason's separate recommendation - split the issue into two themed sends per week -
+    is a Michael/Ken editorial decision, not a design change, and Andrew parked it on 2026-08-27
+    ("fight one battle at a time").
+    ===== v3 (2026-09-18) -- SANS + HEADER CTAs =====
+    Answers Michael Jacobs's 2026-09-03 Trello comment on v2: "Try it without the serif typefaces
+    and with bigger CTA buttons for CIE+ and Donate in the header ... And breaking this into two
+    parts is a no-go."
+      1. NO SERIFS - every Georgia (display) and Arial (body) declaration -> one stack:
+         'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif
+         Avenir Next is israeled.org's heading face (checked 2026-09-18); it ships on Apple
+         devices, Segoe UI covers Windows clients, Helvetica/Arial everything else. Outlook
+         desktop is pinned to Arial by an [if mso] style block (Word engine otherwise falls back
+         to Times New Roman on a missing first font). Masthead date: serif italic -> upright.
+      2. HEADER CTAs - the 12px CIE+ | Donate text links under the masthead are replaced by two
+         bulletproof 170x48 buttons inside the masthead (VML roundrect for Outlook; styled <a>
+         elsewhere; 138px each on phones). Gold "Join CIE+" + white "Donate", both brand palette.
+         Label "CIE+" -> "Join CIE+" so the button says what it does.
+      3. ONE SEND - Jason's split-into-two-sends idea is closed (Michael, 2026-09-03).
+    Unchanged: content, copy, module order, section-header system, body CTAs, length.
+  -->
+  <!--[if mso]>
+  <style type="text/css">
+    /* Outlook (Word engine) falls back to Times New Roman when the first font in a stack is
+       missing, so pin Outlook to Arial - keeps it sans. */
+    body, table, td, p, a, span, strong, li { font-family: Arial, Helvetica, sans-serif !important; }
+  </style>
+  <![endif]-->
+  <style type="text/css">
+    /* progressive enhancement only — inline styles carry the real rendering */
+    body{margin:0;padding:0;width:100%!important;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}
+    img{border:0;line-height:100%;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}
+    table{border-collapse:collapse!important;}
+    a{color:#007C89;}
+    .anchorlink{color:#1a3a5c;text-decoration:none;}
+    @media only screen and (max-width:600px){
+      .container{width:100%!important;}
+      .px{padding-left:22px!important;padding-right:22px!important;}
+      .stack{display:block!important;width:100%!important;box-sizing:border-box!important;padding-left:0!important;padding-right:0!important;}
+      .stack-img{width:100%!important;height:auto!important;display:block!important;padding:0 0 14px 0!important;}
+      .h1{font-size:25px!important;line-height:1.25!important;}
+      .heroh{font-size:24px!important;line-height:1.25!important;}
+      .hidem{display:none!important;}
+      .sech{font-size:16px!important;letter-spacing:1px!important;}
+      .hbtn{width:134px!important;font-size:16px!important;}
+      .hbtn-cell{padding:0 4px!important;}
+    }
+    @media only screen and (max-width:360px){
+      .hbtn{width:110px!important;font-size:15px!important;}
+      .hbtn-cell{padding:0 3px!important;}
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:#e8e4df;color:#3d3835;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;">
+
+  <!-- preheader (hidden inbox preview) -->
+  <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#e8e4df;">
+    U.S.–Iran talks, the Islamabad MOU put in context, Israeli Nobel laureates, diversity in Israeli art, and more. &nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#e8e4df;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+
+        <!-- view in browser -->
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;">
+          <tr><td align="center" style="padding:0 0 10px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:#6b6862;">
+            <a href="*|ARCHIVE|*" style="color:#6b6862;text-decoration:underline;">View this email in your browser</a>
+          </td></tr>
+        </table>
+
+        <!-- ===== MAIN CARD ===== -->
+        <table role="presentation" class="container" width="600" cellpadding="0" cellspacing="0" border="0" style="width:600px;max-width:600px;background-color:#ffffff;border:1px solid #e3ddd3;">
+
+          <!-- ===== MASTHEAD ===== -->
+          <tr>
+            <td style="background-color:#1a3a5c;background:linear-gradient(180deg,#1a3a5c 0%,#0f2740 100%);padding:40px 30px 32px 30px;" class="px" align="center">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td align="center" style="padding-bottom:16px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border-radius:8px;">
+                    <tr><td style="padding:9px 16px;">
+                      <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/c97e36c0-de9f-ebfa-70fa-d770fe4e27d4.png" width="210" alt="Center for Israel Education" style="display:block;width:210px;max-width:210px;height:auto;">
+                    </td></tr>
+                  </table>
+                </td></tr>
+                <tr><td align="center" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:40px;line-height:1;font-weight:bold;color:#ffffff;letter-spacing:0.5px;padding-bottom:14px;" class="h1">The Chalk</td></tr>
+                <tr><td align="center" style="padding-bottom:14px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="width:46px;height:2px;line-height:2px;font-size:0;background-color:#c9952d;">&nbsp;</td></tr></table></td></tr>
+                <tr><td align="center" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9db8d4;padding-bottom:4px;">Your Weekly CIE Update</td></tr>
+                <tr><td align="center" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;color:#cdd9e6;">Sunday, June 21, 2026 &nbsp;·&nbsp; Issue #155</td></tr>
+                <!-- header CTAs (v3): bulletproof buttons - VML roundrect for Outlook, styled <a> elsewhere; 48px tall = comfortable tap target -->
+                <tr><td align="center" style="padding-top:24px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" class="hbtns">
+                    <tr>
+                      <td class="hbtn-cell" align="center" style="padding:0 6px;">
+                          <!--[if mso]>
+                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://israeled.org/product/cie-membership/" style="height:48px;v-text-anchor:middle;width:170px;" arcsize="13%" stroke="f" fillcolor="#c9952d">
+                            <w:anchorlock/>
+                            <center style="color:#1a1300;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:0.5px;">Join CIE+</center>
+                          </v:roundrect>
+                          <![endif]-->
+                          <!--[if !mso]><!-- --><a href="https://israeled.org/product/cie-membership/" class="hbtn" style="background-color:#c9952d;border:2px solid #c9952d;border-radius:6px;color:#1a1300;display:inline-block;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:0.5px;line-height:44px;text-align:center;text-decoration:none;width:166px;-webkit-text-size-adjust:none;mso-hide:all;">Join CIE+</a><!--<![endif]-->
+                      </td>
+                      <td class="hbtn-cell" align="center" style="padding:0 6px;">
+                          <!--[if mso]>
+                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://israeled.org/donate" style="height:48px;v-text-anchor:middle;width:170px;" arcsize="13%" stroke="f" fillcolor="#ffffff">
+                            <w:anchorlock/>
+                            <center style="color:#1a3a5c;font-family:Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:0.5px;">Donate</center>
+                          </v:roundrect>
+                          <![endif]-->
+                          <!--[if !mso]><!-- --><a href="https://israeled.org/donate" class="hbtn" style="background-color:#ffffff;border:2px solid #ffffff;border-radius:6px;color:#1a3a5c;display:inline-block;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;font-weight:bold;letter-spacing:0.5px;line-height:44px;text-align:center;text-decoration:none;width:166px;-webkit-text-size-adjust:none;mso-hide:all;">Donate</a><!--<![endif]-->
+                      </td>
+                    </tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== INTRO / IN THIS ISSUE (from the CIE team — no Ken attribution) ===== -->
+          <tr>
+            <td class="px" style="padding:26px 36px 22px 36px;background-color:#f7f5f2;border-bottom:1px solid #ece8e1;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr><td style="padding-bottom:14px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                    <td valign="middle" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;color:#6b6862;line-height:1.45;">
+                      From <strong style="color:#1a3a5c;">the CIE team</strong>
+                    </td>
+                    <td valign="middle" align="right" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold;">
+                      <a href="*|SHARE:TWITTER|*" style="color:#007C89;text-decoration:none;white-space:nowrap;">Share<span aria-hidden="true">&nbsp;&#8599;</span></a>
+                    </td>
+                  </tr></table>
+                </td></tr>
+                <tr><td style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.65;color:#3d3835;border-left:3px solid #c9952d;padding-left:16px;">
+                  U.S.–Iranian talks are underway, but Hezbollah and Israel keep trading deadly fire, while President Donald Trump hurls threats at Iran. We put Trump's G-7 comments in context to provide understanding on the memorandum. CIE+ members can go deeper on the Iranian nuclear threat as seen from Israel and the U.S. Today in Israeli History focuses on Iranian proxy Hamas and its abduction of Gilad Shalit in 2006. Beyond conflicts, our video this week looks at diversity in Israeli art, and we celebrate Israeli Nobel laureates.
+                </td></tr>
+                <tr><td style="padding-top:18px;">
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border:1px solid #e3ddd3;border-left:3px solid #007C89;border-radius:0 6px 6px 0;"><tr><td style="padding:11px 15px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.95;color:#3d3835;">
+                    <strong style="color:#7d5a12;letter-spacing:1px;text-transform:uppercase;font-size:12px;">In this issue:</strong>&nbsp;&nbsp;<a href="#trump" class="anchorlink" style="color:#1a3a5c;font-weight:bold;text-decoration:underline;">Meaning of the MOU</a> &nbsp;·&nbsp;
+                    <a href="#art" class="anchorlink" style="color:#1a3a5c;font-weight:bold;text-decoration:underline;">Artistic diversity</a> &nbsp;·&nbsp;
+                    <a href="#nobel" class="anchorlink" style="color:#1a3a5c;font-weight:bold;text-decoration:underline;">Nobel winners</a> &nbsp;·&nbsp;
+                    <a href="#plus" class="anchorlink" style="color:#1a3a5c;font-weight:bold;text-decoration:underline;">Nuclear Iran</a> &nbsp;·&nbsp;
+                    <a href="#tiih" class="anchorlink" style="color:#1a3a5c;font-weight:bold;text-decoration:underline;">Shalit kidnapping</a>
+                  </td></tr></table>
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== FEATURED SELECTION (hero — full-bleed) ===== -->
+          <tr><td><a id="trump"></a>
+            <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/6387e53a-2a87-8402-a792-7fc13715958f.jpg" width="600" alt="President Trump at the G-7 summit" style="display:block;width:100%;max-width:600px;height:auto;">
+          </td></tr>
+          <tr>
+            <td class="px" style="padding:24px 36px 20px 36px;">
+              <span style="display:inline-block;background-color:#c9952d;color:#1a1300;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:3px;"><span aria-hidden="true">&#9733;</span> Editor's Pick</span>
+              <span style="display:inline-block;background-color:#e6f5f7;color:#007C89;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:3px;margin-left:6px;">Free</span>
+              <span style="display:inline-block;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:#6b6862;margin-left:8px;">~5 min read</span>
+              <p style="margin:14px 0 8px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:26px;line-height:1.3;font-weight:bold;color:#1a3a5c;" class="heroh">Trump Touts Iran Deal, Dismisses Israel</p>
+              <p style="margin:0 0 14px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3d3835;">The U.S. president had a lot to say about the Middle East while at the Group of Seven summit. Broadly speaking, he praised the new Iranian leadership, the Gulf Arab states and Syria, offered sympathy to Lebanon, and criticized Israel. <a href="https://israeled.org/president-trump-celebrates-iran-deal-without-israel/" style="color:#007C89;font-weight:bold;text-decoration:underline;">See his remarks with an in-depth intro</a><span aria-hidden="true" style="color:#007C89;">&nbsp;&rsaquo;</span></p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #ece8e1;margin-top:4px;"><tr><td style="padding-top:14px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#3d3835;">
+                <strong style="color:#1a3a5c;">Iran agreement:</strong> The 14-point Islamabad Memorandum of Understanding between the U.S. and Iran leaves a lot to be negotiated and omits missiles and proxies. <a href="https://israeled.org/u-s-iran-memorandum-of-understanding/" style="color:#007C89;font-weight:bold;text-decoration:underline;">Read the MOU text</a><span aria-hidden="true" style="color:#007C89;">&nbsp;&rsaquo;</span>
+              </td></tr></table>
+            </td>
+          </tr>
+
+          <!-- ===== FORWARD-TO-A-COLLEAGUE STRIP (brought back from #140) ===== -->
+          <tr><td class="px" style="padding:0 36px 8px 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f0ede7;border-radius:6px;"><tr>
+              <td style="padding:13px 18px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.5;color:#5c5550;">
+                Know an educator who'd find this useful? &nbsp;<a href="*|FORWARD|*" style="color:#007C89;font-weight:bold;white-space:nowrap;text-decoration:underline;">Forward this issue</a><span aria-hidden="true" style="color:#007C89;">&nbsp;&rsaquo;</span>
+              </td>
+            </tr></table>
+          </td></tr>
+
+          <!-- ===== SECTION: FEATURED VIDEO ===== -->
+          <tr><td style="padding:34px 0 0 0;"><a id="art"></a>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="height:4px;line-height:4px;font-size:0;background-color:#007C89;">&nbsp;</td></tr>
+              <tr><td style="background-color:#eef7f8;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="px" style="padding:13px 36px 13px 36px;"><tr>
+                  <td width="28" align="center" valign="middle" style="background-color:#007C89;border-radius:5px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:28px;height:28px;color:#ffffff;"><span aria-hidden="true">&#9654;</span></td>
+                  <td width="11">&nbsp;</td>
+                  <td valign="middle" class="sech" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:18px;line-height:1.2;font-weight:bold;letter-spacing:1.2px;color:#00646e;">FEATURED VIDEO</td>
+                </tr></table>
+              </td></tr>
+              <tr><td style="height:1px;line-height:1px;font-size:0;background-color:#cfe4e7;">&nbsp;</td></tr>
+            </table>
+          </td></tr>
+          <tr><td class="px" style="padding:16px 36px 0 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f5f2;border:1px solid #eceae6;border-left:3px solid #007C89;border-radius:6px;overflow:hidden;">
+              <tr><td>
+                <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/7ced873d-d3ac-343e-04a8-1f7caee40efe.jpg" width="524" alt="Against the Canon: Voices of Diversity in Israeli Art" style="display:block;width:100%;max-width:524px;height:auto;">
+              </td></tr>
+              <tr><td style="padding:16px 20px 18px 20px;">
+                <span style="display:inline-block;background-color:#e6f5f7;color:#007C89;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:3px;">Free</span>
+                <span style="display:inline-block;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;color:#6b6862;margin-left:8px;">44-min watch</span>
+                <p style="margin:13px 0 8px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:1.3;font-weight:bold;color:#1a3a5c;">Israeli Diversity in Art</p>
+                <p style="margin:0 0 14px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#3d3835;">For a reminder that Israel is a real place, we look inside Israeli society with examples of how the visual arts reflect a diverse society.</p>
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background-color:#1a3a5c;border-radius:5px;">
+                  <a href="https://israeled.org/against-the-canon-voices-of-diversity-in-israeli-art-44-minutes/" style="display:inline-block;padding:11px 22px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;font-weight:bold;color:#ffffff;text-decoration:none;">Take a video or audio tour<span aria-hidden="true">&nbsp;&rsaquo;</span></a>
+                </td></tr></table>
+              </td></tr>
+            </table>
+          </td></tr>
+
+          <!-- ===== SECTION: ISRAEL IN CONTEXT ===== -->
+          <tr><td style="padding:34px 0 0 0;"><a id="nobel"></a>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="height:4px;line-height:4px;font-size:0;background-color:#5a7d2a;">&nbsp;</td></tr>
+              <tr><td style="background-color:#f2f6ea;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="px" style="padding:13px 36px 13px 36px;"><tr>
+                  <td width="28" align="center" valign="middle" style="background-color:#5a7d2a;border-radius:5px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:28px;height:28px;color:#ffffff;"><span aria-hidden="true">&#9670;</span></td>
+                  <td width="11">&nbsp;</td>
+                  <td valign="middle" class="sech" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:18px;line-height:1.2;font-weight:bold;letter-spacing:1.2px;color:#47651f;">ISRAEL IN CONTEXT</td>
+                </tr></table>
+              </td></tr>
+              <tr><td style="height:1px;line-height:1px;font-size:0;background-color:#dbe6cb;">&nbsp;</td></tr>
+            </table>
+          </td></tr>
+          <tr><td class="px" style="padding:16px 36px 0 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f7f5f2;border:1px solid #eceae6;border-left:3px solid #5a7d2a;border-radius:6px;">
+              <tr><td style="padding:18px 20px;">
+                <p style="margin:0 0 12px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:1.3;font-weight:bold;color:#1a3a5c;">Israeli Gifts to the World</p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                  <td class="stack" valign="top" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#3d3835;">
+                    Fourteen Israelis have been awarded Nobel Prizes, from <a href="https://israeled.org/agnon-is-born/" style="color:#007C89;text-decoration:underline;">S.Y. Agnon</a> for literature in 1966 to Joel Mokyr for economics last year. The one woman on the list, Ada Yonath for chemistry in 2009, was <a href="https://israeled.org/ada-yonath/" style="color:#007C89;text-decoration:underline;">born in Jerusalem 87 years ago this week</a>. Meet some of the others:
+                  </td>
+                  <td class="hidem" width="16">&nbsp;</td>
+                  <td class="stack-img" width="120" valign="top" align="right">
+                    <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/2bf65681-5a17-8b42-8fca-cc18bb47d720.jpg" width="120" alt="Israeli Nobel laureate" style="display:block;width:120px;max-width:120px;height:auto;border-radius:6px;">
+                  </td>
+                </tr></table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;">
+                  <tr><td style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;color:#3d3835;">
+                    &bull; <a href="https://israeled.org/menachem-begin-1913-1992/" style="color:#1a3a5c;text-decoration:underline;">Menachem Begin</a> — 1978, peace<br>
+                    &bull; <a href="https://israeled.org/shimon-peres-1923-2016/" style="color:#1a3a5c;text-decoration:underline;">Shimon Peres</a> — 1994, peace<br>
+                    &bull; <a href="https://israeled.org/yitzhak-rabin-1922-1995/" style="color:#1a3a5c;text-decoration:underline;">Yitzhak Rabin</a> — 1994, peace<br>
+                    &bull; <a href="https://israeled.org/daniel-kahneman-1934/" style="color:#1a3a5c;text-decoration:underline;">Daniel Kahneman</a> — 2002, economics<br>
+                    &bull; <a href="https://israeled.org/aaron-ciechanover-1947/" style="color:#1a3a5c;text-decoration:underline;">Aaron Ciechanover</a> — 2004, chemistry<br>
+                    &bull; <a href="https://israeled.org/avram-hershko-1937/" style="color:#1a3a5c;text-decoration:underline;">Avram Hershko</a> — 2004, chemistry<br>
+                    &bull; <a href="https://israeled.org/robert-aumann-1930/" style="color:#1a3a5c;text-decoration:underline;">Robert Aumann</a> — 2005, economics<br>
+                    &bull; <a href="https://israeled.org/dan-shechtman-1941/" style="color:#1a3a5c;text-decoration:underline;">Dan Shechtman</a> — 2011, chemistry<br>
+                    &bull; <a href="https://israeled.org/arieh-warshel-1940/" style="color:#1a3a5c;text-decoration:underline;">Arieh Warshel</a> — 2013, chemistry
+                  </td></tr>
+                </table>
+              </td></tr>
+            </table>
+          </td></tr>
+
+          <!-- ===== SECTION: CIE+ DEEP DIVE — NUCLEAR (teases the membership box right below) ===== -->
+          <tr><td style="padding:34px 0 0 0;"><a id="plus"></a>
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr><td style="height:4px;line-height:4px;font-size:0;background-color:#c9952d;">&nbsp;</td></tr>
+              <tr><td style="background-color:#f6ead0;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" class="px" style="padding:13px 36px 13px 36px;"><tr>
+                  <td width="28" align="center" valign="middle" style="background-color:#c9952d;border-radius:5px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:28px;height:28px;color:#1a1300;"><span aria-hidden="true">&#9733;</span></td>
+                  <td width="11">&nbsp;</td>
+                  <td valign="middle" class="sech" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:18px;line-height:1.2;font-weight:bold;letter-spacing:1.2px;color:#8a5f10;">CIE+ DEEP DIVE</td>
+                </tr></table>
+              </td></tr>
+              <tr><td style="height:1px;line-height:1px;font-size:0;background-color:#ecdcb0;">&nbsp;</td></tr>
+            </table>
+          </td></tr>
+          <tr><td class="px" style="padding:16px 36px 0 36px;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faf3e0;border:1px solid #ecdcb0;border-left:3px solid #c9952d;border-radius:6px;">
+              <tr><td style="padding:18px 20px;">
+                <p style="margin:0 0 12px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:1.3;font-weight:bold;color:#1a3a5c;">The Iranian Nuclear Threat</p>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+                  <td class="stack" valign="top" style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#3d3835;">
+                    President Trump insists that two things are paramount in U.S.–Iran relations: keeping <a href="https://israeled.org/strait-of-hormuz-a-struggle-to-determine-irans-strength-tomorrow/" style="color:#007C89;text-decoration:underline;">the Strait of Hormuz</a> open and shutting off Iran's path to nuclear weapons. CIE+ members can access analyses and documents explaining the danger of a nuclear-armed Iran, such as:
+                  </td>
+                  <td class="hidem" width="16">&nbsp;</td>
+                  <td class="stack-img" width="120" valign="top" align="right">
+                    <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/db213329-c281-a525-7b68-5cf1ac344a4f.jpg" width="120" alt="Iran nuclear program" style="display:block;width:120px;max-width:120px;height:auto;border-radius:6px;">
+                  </td>
+                </tr></table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:12px;"><tr><td style="font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.9;color:#3d3835;">
+                  &bull; Statements by Prime Minister Netanyahu in <a href="https://israeled.org/netanyahu-remarks-on-iran-war-march-2026/" style="color:#1a3a5c;text-decoration:underline;">March</a> and <a href="https://israeled.org/prime-minister-netanyahus-statement-on-iran-war-april-2026/" style="color:#1a3a5c;text-decoration:underline;">April</a><br>
+                  &bull; <a href="https://israeled.org/trump-announces-attack-on-iran-february-2026/" style="color:#1a3a5c;text-decoration:underline;">President Trump's announcement of Operation Epic Fury</a><br>
+                  &bull; <a href="https://israeled.org/us-president-donald-trumps-speech-on-us-airstrikes-on-iranian-nuclear-facilities/" style="color:#1a3a5c;text-decoration:underline;">Operation Midnight Hammer</a><br>
+                  &bull; <a href="https://israeled.org/president-trump-reaches-out-to-iran-from-qatar-2025/" style="color:#1a3a5c;text-decoration:underline;">President Trump's olive branch in May 2025</a><br>
+                  &bull; <a href="https://israeled.org/iranian-regimes-embedded-hatred-of-jews-and-israel/" style="color:#1a3a5c;text-decoration:underline;">Meir Litvak on the regime's hatred of Israel</a><br>
+                  &bull; <a href="https://israeled.org/the-american-intelligence-threat-assessment-on-irans-nuclear-program/" style="color:#1a3a5c;text-decoration:underline;">A U.S. assessment of the threat</a><br>
+                  &bull; <a href="https://israeled.org/the-day-after-an-iranian-nuclear-strike/" style="color:#1a3a5c;text-decoration:underline;">A BESA Center analysis of the day after a strike</a>
+                </td></tr></table>
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:14px;border-top:1px solid #ecdcb0;"><tr><td style="padding-top:12px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.5;color:#7d5a12;">These 7 analyses — and 100+ more on the Israel–Iran relationship — are open to CIE+ members.</td></tr></table>
+              </td></tr>
+            </table>
+          </td></tr>
+
+          <!-- ===== CIE+ MEMBERSHIP (the one membership ask — follows the deep-dive tease) ===== -->
+          <tr>
+            <td class="px" style="padding:18px 30px 6px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#faf3e0;border:1px solid #ecdcb0;border-radius:8px;">
+                <tr><td align="center" style="padding:24px 26px;">
+                  <p style="margin:0 0 4px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:20px;font-weight:bold;color:#1a3a5c;">Be a Part of the CIE+ Learning Community</p>
+                  <p style="margin:0 0 10px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:24px;font-weight:bold;color:#9a6a14;">$39<span style="font-size:14px;">/year</span></p>
+                  <p style="margin:0 0 16px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.65;color:#5c5550;">Stop hunting for trustworthy sources. Get every primary document, map, and lesson-ready resource behind the headlines — 100-plus years of it — plus members-only webinars. Free one-week trial, cancel anytime.</p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="background-color:#c9952d;border-radius:5px;">
+                    <a href="https://israeled.org/product/cie-membership/" style="display:inline-block;padding:12px 30px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;letter-spacing:0.5px;color:#1a1300;text-decoration:none;">Start your free week<span aria-hidden="true">&nbsp;&rsaquo;</span></a>
+                  </td></tr></table>
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== THIS WEEK IN ISRAELI HISTORY ===== -->
+          <tr>
+            <td class="px" style="padding:18px 30px 30px 30px;"><a id="tiih"></a>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0f2740;border-radius:8px;overflow:hidden;">
+                <tr><td>
+                  <img src="https://mcusercontent.com/b92cea5c0c267045bcc8ecf7d/images/c42b8b65-331a-ebad-bfe5-56e22a8ec1cd.jpg" width="540" alt="Gilad Shalit reunited after his release" style="display:block;width:100%;max-width:540px;height:auto;">
+                </td></tr>
+                <tr><td style="padding:20px 26px 24px 26px;">
+                  <span style="display:inline-block;background-color:#c9952d;color:#1a1300;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:3px;">This Week in Israeli History</span>
+                  <p style="margin:13px 0 8px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:21px;line-height:1.3;font-weight:bold;color:#ffffff;">The Hamas Hostage Playbook</p>
+                  <p style="margin:0 0 12px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.7;color:#dbe5f0;">On <a href="https://israeled.org/gilad-shalit-captured/" style="color:#9bd0d8;text-decoration:underline;">June 25, 2006</a>, Hamas used one of its Gaza tunnels to infiltrate Israel, attack a tank, kill two soldiers and abduct one. Gilad Shalit was held for five years until he was traded for Yahya Sinwar and 1,026 others.</p>
+                  <p style="margin:0 0 6px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;"><a href="https://mailchi.mp/israeled.org/today-in-israeli-history-0622-0628-2026" style="color:#9bd0d8;font-weight:bold;text-decoration:underline;">Explore more from this week in Israeli history</a><span aria-hidden="true" style="color:#9bd0d8;">&nbsp;&rsaquo;</span></p>
+                  <p style="margin:0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.6;"><a href="https://israeled.org/yahyah-sinwar-hamas-leader-in-gaza-seeks-israels-eradication-thanks-iran-his-own-words/" style="color:#bcd0e6;text-decoration:underline;">See Sinwar's post-release praise for Iran and calls for Israel's destruction</a></p>
+                  <!-- Teachable Moment box (kept on purpose — education-brand; Michael's call to cut) -->
+                  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;background-color:#16345a;border-left:3px solid #c9952d;border-radius:5px;">
+                    <tr><td style="padding:13px 16px;">
+                      <p style="margin:0 0 6px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase;color:#e0b961;">Teachable Moment</p>
+                      <p style="margin:0 0 9px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6;color:#eaf0f6;font-style:italic;">Israel ultimately traded 1,027 prisoners for one soldier. How should a society weigh the value of a single life against the deterrence cost of a lopsided exchange — and how did this deal shape the incentives behind later hostage-taking?</p>
+                      <p style="margin:0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;"><a href="https://israeled.org/gilad-shalit-captured/" style="color:#9bd0d8;font-weight:bold;text-decoration:underline;">Primary sources &amp; teaching guides</a><span aria-hidden="true" style="color:#9bd0d8;">&nbsp;&rsaquo;</span></p>
+                    </td></tr>
+                  </table>
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- ===== DONATION — "Support Reliable Israel Education" (below the history card) ===== -->
+          <tr>
+            <td class="px" style="padding:0 30px 30px 30px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#0f2740;background:linear-gradient(135deg,#0f2740 0%,#1a3a5c 100%);border-radius:8px;">
+                <tr><td align="center" style="padding:30px 30px;">
+                  <p style="margin:0 0 8px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:22px;font-weight:bold;color:#ffffff;">Support Reliable Israel Education</p>
+                  <p style="margin:0 0 12px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;line-height:1.65;color:#cdd9e6;">Israel education is at the core of Jewish connection, continuity, peoplehood, pride, knowledge, understanding, appreciation and resilience. Your tax-deductible gift helps make all of that possible.</p>
+                  <p style="margin:0 0 18px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:0.3px;color:#9db8d4;">100% of donations fund free educator resources</p>
+                  <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td style="background-color:#c9952d;border-radius:5px;">
+                    <a href="https://israeled.org/donate" style="display:inline-block;padding:13px 30px;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:14px;font-weight:bold;letter-spacing:0.5px;color:#1a1300;text-decoration:none;">Donate to Fund Free Educator Resources</a>
+                  </td></tr></table>
+                </td></tr>
+              </table>
+            </td>
+          </tr>
+
+          <!--  OPTIONAL MODULE — Upcoming Events  (omitted in #155: no events this issue; drop in when there are)
+          <tr><td class="px" style="padding:0 36px 24px 36px;">... event cards ...</td></tr>
+          -->
+
+          <!-- ===== MISSION FOOTER ===== -->
+          <tr>
+            <td style="background-color:#f7f5f2;border-top:1px solid #ece8e1;padding:26px 36px;" class="px">
+              <p style="margin:0 0 12px 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#1a3a5c;font-weight:bold;text-align:center;">The Center for Israel Education</p>
+              <p style="margin:0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:13px;line-height:1.8;color:#5c5550;text-align:center;">
+                <strong style="color:#1a3a5c;">Promotes</strong> Israel as an integral core of modern Jewish identity &nbsp;·&nbsp;
+                <strong style="color:#1a3a5c;">Produces</strong> digital resources and online learning &nbsp;·&nbsp;
+                <strong style="color:#1a3a5c;">Elevates</strong> Israel literacy &nbsp;·&nbsp;
+                <strong style="color:#1a3a5c;">Partners</strong> with organizations &nbsp;·&nbsp;
+                <strong style="color:#1a3a5c;">Thrives</strong> on supporter donations
+              </p>
+            </td>
+          </tr>
+
+          <!-- ===== SOCIAL + LEGAL ===== -->
+          <tr>
+            <td style="background-color:#0f2740;padding:24px 30px 28px 30px;" class="px" align="center">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr>
+                <td style="padding:0 6px;"><a href="https://www.facebook.com/CenterForIsraelEducation"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-facebook-96.png" width="30" alt="Facebook" style="display:block;width:30px;height:30px;"></a></td>
+                <td style="padding:0 6px;"><a href="https://www.instagram.com/israeleddotorg/"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-instagram-96.png" width="30" alt="Instagram" style="display:block;width:30px;height:30px;"></a></td>
+                <td style="padding:0 6px;"><a href="https://twitter.com/israeleddotorg"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-twitter-96.png" width="30" alt="X" style="display:block;width:30px;height:30px;"></a></td>
+                <td style="padding:0 6px;"><a href="https://www.youtube.com/user/CenterIsraelEducation"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-youtube-96.png" width="30" alt="YouTube" style="display:block;width:30px;height:30px;"></a></td>
+                <td style="padding:0 6px;"><a href="https://www.linkedin.com/company/center-for-israel-education"><img src="https://cdn-images.mailchimp.com/icons/social-block-v2/color-linkedin-96.png" width="30" alt="LinkedIn" style="display:block;width:30px;height:30px;"></a></td>
+              </tr></table>
+              <p style="margin:18px 0 0 0;font-family:'Avenir Next',Avenir,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;line-height:1.7;color:#9db8d4;text-align:center;">
+                The Center for Israel Education is a 501(c)(3) nonprofit. Support our work at <a href="https://israeled.org/donate" style="color:#cfe0f0;text-decoration:underline;">israeled.org/donate</a>.<br>
+                Copyright © 2026 Center for Israel Education · P.O. Box 15129, Atlanta, GA 30333<br>
+                <a href="*|UPDATE_PROFILE|*" style="color:#9db8d4;text-decoration:underline;">Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#9db8d4;text-decoration:underline;">Unsubscribe</a>
+              </p>
+            </td>
+          </tr>
+
+        </table>
+        <!-- ===== /MAIN CARD ===== -->
+
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
