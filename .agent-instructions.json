@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "ownership": "canonical-agents",
+  "layout": "native-agents",
+  "repository": "andrewkstein.com",
+  "baseline_ref": "ed7fe535bb7f0064714e083770f2c7865e2c0ab6"
+}
