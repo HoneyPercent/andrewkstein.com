@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Ivy+ AI Demo Night: what Claude made</title>
-  <meta name="description" content="What Claude made for Ivy+ AI Demo Night on December 2, 2026, with the prompt behind each one.">
+  <meta name="description" content="What Claude made for Ivy+ AI Demo Night on December 2, 2026, with the prompts.">
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
@@ -14,30 +14,22 @@
   <script>document.documentElement.classList.add('js');</script>
   <style>
     /* Unlisted attendee page for Ivy+ AI Demo Night (Dec 2, 2026). Page-scoped styles.
-       Prompt cards and window frames echo the Demo Night slides (gold, dashed border, mono). */
+       Mostly pictures: title, 1 line, the screenshot, the prompt. Prompt cards echo the slides. */
     :root{ --gold:#C9962E; --gold-deep:#8E6817; --gold-soft:#F5E9C8; --gold-glow:rgba(201,150,46,.18); }
     .hero__container{ grid-template-columns:1fr; }
-    .hero{ min-height:0; padding-bottom:12px; }
-    .hero + section{ padding-top:44px; }
+    .hero{ min-height:0; padding-bottom:0; }
+    .hero + section{ padding-top:36px; }
 
-    /* Jump cards under the intro */
-    .jumps{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:30px; }
-    .jump{ display:block; text-decoration:none; color:inherit; background:var(--paper); border:1.5px solid var(--g200); border-radius:14px; overflow:hidden; transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-    .jump:hover,.jump:focus-visible{ transform:translateY(-3px); border-color:var(--gold); box-shadow:0 12px 28px rgba(46,42,36,.12); }
-    .jump img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top center; border-bottom:1px solid var(--g200); }
-    .jump__body{ display:block; padding:12px 14px 14px; }
-    .jump__n{ display:block; font-family:var(--mono); font-size:11px; letter-spacing:.06em; color:var(--gold-deep); margin-bottom:4px; }
-    .jump__t{ display:block; font-family:var(--serif); font-size:18px; line-height:1.2; color:var(--slate); }
-    .jump__s{ display:block; font-size:13px; color:var(--g500); margin-top:4px; }
+    .art{ max-width:1040px; margin:0 auto; }
+    .art .sec-head{ margin-bottom:6px; }
+    .art__line{ font-size:16px; line-height:1.5; color:var(--g500); margin:0 0 24px; }
 
-    /* An artifact: framed screenshot on top, story and prompt below */
-    .art__intro{ font-size:16px; line-height:1.6; color:var(--g700); max-width:720px; margin:0 0 26px; }
-    .shot{ position:relative; padding-bottom:26px; max-width:1040px; margin:0 auto; }
+    .shot{ position:relative; padding-bottom:26px; }
     .frame{ border-radius:14px; overflow:hidden; background:#fff; border:1px solid #DCD2C2; box-shadow:0 2px 4px rgba(46,42,36,.06), 0 18px 44px rgba(46,42,36,.16); }
-    .frame__bar{ display:flex; align-items:center; gap:7px; min-height:38px; padding:0 12px 0 14px; background:linear-gradient(#F6F1E8,#EFE8DC); border-bottom:1px solid #E2D8C8; }
+    .frame__bar{ display:flex; align-items:center; gap:7px; min-height:36px; padding:0 12px 0 14px; background:linear-gradient(#F6F1E8,#EFE8DC); border-bottom:1px solid #E2D8C8; }
     .frame__bar i{ width:11px; height:11px; border-radius:50%; flex:none; }
     .frame__bar i:nth-child(1){ background:#E8A598; } .frame__bar i:nth-child(2){ background:#EBCB85; } .frame__bar i:nth-child(3){ background:#A9C7A0; }
-    .frame__url{ margin-left:12px; flex:0 1 50%; padding:4px 14px; border-radius:999px; background:rgba(255,255,255,.85); font-size:12px; color:var(--g500); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .frame__url{ margin-left:12px; padding:3px 14px; border-radius:999px; background:rgba(255,255,255,.85); font-size:12px; color:var(--g500); white-space:nowrap; }
     .frame__toggle{ margin-left:auto; font:500 12px/1 var(--mono); color:var(--g700); background:#fff; border:1px solid #D9CFBE; border-radius:8px; padding:7px 10px; cursor:pointer; }
     .frame__toggle[aria-pressed="true"]{ background:var(--gold-soft); border-color:var(--gold); color:var(--gold-deep); }
     .frame a{ display:block; }
@@ -46,37 +38,27 @@
     .open:hover,.open:focus-visible{ background:#7A5912; transform:translateX(-50%) translateY(-2px); color:#fff; }
     .open__arrow{ display:inline-grid; place-items:center; width:1.6em; height:1.6em; border-radius:50%; background:rgba(255,255,255,.2); font-size:.85em; }
 
-    /* Flyer filmstrip */
-    .strip{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; max-width:1040px; margin:22px auto 0; }
+    /* Flyer picker */
+    .strip{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin:20px 0 0; }
     .strip button{ appearance:none; border:2px solid transparent; background:var(--paper); border-radius:10px; padding:4px 4px 6px; cursor:pointer; width:150px; box-shadow:0 1px 3px rgba(46,42,36,.1); transition:transform .2s ease, border-color .2s ease; }
     .strip button:hover{ transform:translateY(-2px); }
     .strip button[aria-pressed="true"]{ border-color:var(--gold); }
     .strip img{ display:block; width:100%; aspect-ratio:16/8; object-fit:cover; object-position:top center; border-radius:6px; }
     .strip span{ display:block; font:500 12px/1.3 var(--mono); color:var(--g700); margin-top:6px; }
 
-    .art__below{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:30px; align-items:start; max-width:1040px; margin:34px auto 0; }
-    .art__story p{ font-size:15px; line-height:1.65; color:var(--g700); margin:0 0 14px; }
-    .art__story p:last-child{ margin-bottom:0; }
-
     /* Prompt card, as on the slides */
-    .prompt{ background:var(--gold-soft); border:1.5px dashed var(--gold); border-radius:10px; padding:14px 18px 16px; }
+    .prompt{ max-width:780px; margin:30px auto 0; background:var(--gold-soft); border:1.5px dashed var(--gold); border-radius:10px; padding:14px 18px 16px; }
     .prompt__head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px; }
     .prompt__label{ font-family:var(--mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); }
     .copy{ font:500 12px/1 var(--mono); color:var(--gold-deep); background:rgba(255,255,255,.7); border:1px solid var(--gold); border-radius:999px; padding:6px 12px; cursor:pointer; transition:background .2s ease; }
     .copy:hover{ background:#fff; }
     .copy.done{ background:var(--gold-deep); color:#fff; border-color:var(--gold-deep); }
     .prompt__text{ font-family:var(--mono); font-size:13.5px; line-height:1.65; color:var(--gold-deep); margin:0; }
-    .prompt__note{ font-size:13px; line-height:1.5; color:var(--g500); margin:10px 2px 0; }
 
-    .closing{ text-align:center; padding:56px 20px 64px; }
-    .closing p{ font-family:var(--serif); font-size:22px; line-height:1.4; color:var(--slate); max-width:640px; margin:0 auto; }
-
-    /* Gentle entrance, only with JavaScript on and motion allowed */
     @media (prefers-reduced-motion:no-preference){
       .js .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
       .js .reveal.in{ opacity:1; transform:none; }
     }
-    @media (max-width:900px){ .jumps{ grid-template-columns:repeat(2,minmax(0,1fr)); } .art__below{ grid-template-columns:1fr; } }
     @media (max-width:560px){ .frame__url{ display:none; } .strip button{ width:30%; min-width:96px; } .open{ font-size:14px; padding:11px 18px; } }
   </style>
 </head>
@@ -101,124 +83,89 @@
     <div class="hero__container">
       <div class="hero__copy">
         <span class="eyebrow">Ivy+ AI Demo Night &middot; December 2, 2026</span>
-        <h1 class="headline">What Claude made for Demo Night</h1>
-        <p class="lead">Thanks for coming to Ivy+ AI Demo Night at Skewed Orbit Studios. Here&rsquo;s what Claude made for the night, each with the prompt behind it. Open them, click around, and copy a prompt to try yourself. This page isn&rsquo;t listed on my site, so it&rsquo;s just for folks from the night.</p>
-      </div>
-      <div class="jumps">
-          <a class="jump" href="#flyers"><img src="flyer-4.jpg" alt=""><span class="jump__body"><span class="jump__n">01</span><span class="jump__t">5 flyers</span><span class="jump__s">Made live in the room</span></span></a>
-          <a class="jump" href="#room"><img src="who-was-in-the-room.png" alt=""><span class="jump__body"><span class="jump__n">02</span><span class="jump__t">Who was in the room</span><span class="jump__s">Made live in the room</span></span></a>
-          <a class="jump" href="#dashboard"><img src="dashboard.jpg" alt=""><span class="jump__body"><span class="jump__n">03</span><span class="jump__t">A Chief of Staff dashboard</span><span class="jump__s">Made before the night</span></span></a>
-          <a class="jump" href="#sunset"><img src="sunset.jpg" alt=""><span class="jump__body"><span class="jump__n">04</span><span class="jump__t">The earliest sunset</span><span class="jump__s">Made live in the room</span></span></a>
+        <h1 class="headline">What Claude made</h1>
+        <p class="lead">Open them, click around, and copy the prompts.</p>
       </div>
     </div>
   </section>
 
   <section class="bg-ivory" id="flyers">
-    <div class="container">
-      <div class="sec-head"><span class="idx">01</span><h2>5 flyers for the night</h2></div>
-      <p class="art__intro">I asked for 5 really different flyer designs on a single page. Claude came back with an airport departures board, an engraved invitation, a newspaper extra, neon on brick, and a Bauhaus poster.</p>
+    <div class="container art">
+      <div class="sec-head"><span class="idx">01</span><h2>5 flyers</h2></div>
+      <p class="art__line">5 designs from 1 request.</p>
       <div class="shot reveal">
         <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">5 flyers &middot; made live on December 2</span></div>
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
           <a href="flyers.html" target="_blank" rel="noopener"><img id="flyer-main" src="flyer-4.jpg" alt="Flyer 4, neon on brick: Ivy+ AI Demo Night in pink and blue neon, with the schedule on a letter board" width="1280" height="583"></a>
         </div>
-        <a class="open" href="flyers.html" target="_blank" rel="noopener">Open the 5 flyers <span class="open__arrow">&nearr;</span></a>
+        <a class="open" href="flyers.html" target="_blank" rel="noopener">Open the flyers <span class="open__arrow">&nearr;</span></a>
       </div>
       <div class="strip reveal" role="group" aria-label="Pick a flyer">
-        <button type="button" aria-pressed="false" data-src="flyer-1.jpg" data-alt="Flyer 1, an airport departures board: the night's schedule as flights, with doors at 18:00 and live demos boarding at 19:00"><img src="flyer-1.jpg" alt=""><span>1 Departures</span></button>
-        <button type="button" aria-pressed="false" data-src="flyer-2.jpg" data-alt="Flyer 2, an engraved invitation: the Ivy+ Clubs of Georgia request the pleasure of your company at the Ivy+ AI Demo Night"><img src="flyer-2.jpg" alt=""><span>2 Invitation</span></button>
+        <button type="button" aria-pressed="false" data-src="flyer-1.jpg" data-alt="Flyer 1, an airport departures board: the night's schedule as flights"><img src="flyer-1.jpg" alt=""><span>1 Departures</span></button>
+        <button type="button" aria-pressed="false" data-src="flyer-2.jpg" data-alt="Flyer 2, an engraved invitation to the Ivy+ AI Demo Night"><img src="flyer-2.jpg" alt=""><span>2 Invitation</span></button>
         <button type="button" aria-pressed="false" data-src="flyer-3.jpg" data-alt="Flyer 3, a newspaper extra: The Ivy+ Gazette, with the headline Live AI demos tonight"><img src="flyer-3.jpg" alt=""><span>3 Gazette</span></button>
         <button type="button" aria-pressed="true" data-src="flyer-4.jpg" data-alt="Flyer 4, neon on brick: Ivy+ AI Demo Night in pink and blue neon, with the schedule on a letter board"><img src="flyer-4.jpg" alt=""><span>4 Neon</span></button>
         <button type="button" aria-pressed="false" data-src="flyer-5.jpg" data-alt="Flyer 5, a Bauhaus poster: a giant AI in black type beside a yellow circle holding the schedule"><img src="flyer-5.jpg" alt=""><span>5 Bauhaus</span></button>
       </div>
-      <div class="art__below reveal">
-        <div class="art__story">
-          <p>Tap a flyer above to see it here. On the page itself, switch flyers with the tabs, the arrow keys, or the 1 to 5 keys; they look best on a laptop or big screen.</p>
-          <p>They still say &ldquo;tonight&rdquo; because Claude made them that evening.</p>
-        </div>
-        <div class="prompt">
-          <div class="prompt__head"><span class="prompt__label">The exact prompt</span><button class="copy" type="button">Copy</button></div>
-          <p class="prompt__text">&ldquo;Make 5 really different designs for a flyer for tonight's Ivy Plus AI demo night. Each one should fit on one screen. Put all 5 into a single HTML page with tabs.&rdquo;</p>
-        </div>
+      <div class="prompt reveal">
+        <div class="prompt__head"><span class="prompt__label">The prompt</span><button class="copy" type="button">Copy</button></div>
+        <p class="prompt__text">&ldquo;Make 5 really different designs for a flyer for tonight's Ivy Plus AI demo night. Each one should fit on one screen. Put all 5 into a single HTML page with tabs.&rdquo;</p>
       </div>
     </div>
   </section>
 
   <section class="bg-warm" id="room">
-    <div class="container">
+    <div class="container art">
       <div class="sec-head"><span class="idx">02</span><h2>Who was in the room</h2></div>
-      <p class="art__intro">An infographic Claude built from the Eventbrite registrations and the pre-event survey, in the &ldquo;red giraffe&rdquo; theme the room picked. Its headline is &ldquo;Sixty years apart, the same wish.&rdquo;</p>
+      <p class="art__line">Your registrations and survey answers, in the theme you picked.</p>
       <div class="shot reveal">
         <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">Who was in the room &middot; made live on December 2</span></div>
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
           <a href="who-was-in-the-room.png" target="_blank" rel="noopener"><img src="who-was-in-the-room.png" alt="Infographic titled Sixty years apart, the same wish: a red giraffe whose neck is a ruler of class years from 1966 to 2026, with registrations by school, what registrants want AI to handle, and survey results" width="1920" height="1080"></a>
         </div>
         <a class="open" href="who-was-in-the-room.png" target="_blank" rel="noopener">Open the infographic <span class="open__arrow">&nearr;</span></a>
       </div>
-      <div class="art__below reveal">
-        <div class="art__story">
-          <p>It shows counts only, so nobody&rsquo;s name appears. The top wish across every decade was help running the day: inbox, calendar, and to-dos.</p>
-        </div>
-        <div class="prompt">
-          <div class="prompt__head"><span class="prompt__label">The exact prompt</span><button class="copy" type="button">Copy</button></div>
-          <p class="prompt__text">&ldquo;Use the registrant survey from tonight's AI demo night in Google Forms and make a beautiful infographic about the people in the room. Pick the most interesting narrative, and also look at Eventbrite and look at the information we have there, like which colleges people come from or what years they graduated, and bring all that together in a really great infographic about the attendees of tonight's demo night. The theme is red giraffe.&rdquo;</p>
-        </div>
+      <div class="prompt reveal">
+        <div class="prompt__head"><span class="prompt__label">The prompt</span><button class="copy" type="button">Copy</button></div>
+        <p class="prompt__text">&ldquo;Use the registrant survey from tonight's AI demo night in Google Forms and make a beautiful infographic about the people in the room. Pick the most interesting narrative, and also look at Eventbrite and look at the information we have there, like which colleges people come from or what years they graduated, and bring all that together in a really great infographic about the attendees of tonight's demo night. The theme is red giraffe.&rdquo;</p>
       </div>
     </div>
   </section>
 
   <section class="bg-ivory" id="dashboard">
-    <div class="container">
+    <div class="container art">
       <div class="sec-head"><span class="idx">03</span><h2>A Chief of Staff dashboard</h2></div>
-      <p class="art__intro">The page I open every morning: what&rsquo;s due today, who I&rsquo;m waiting on, what needs a decision, my calendar, and my email. This copy has made-up data, so none of my real tasks are on it.</p>
+      <p class="art__line">My morning page, with made-up data.</p>
       <div class="shot reveal">
         <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">Chief of Staff &middot; made-up data</span><button class="frame__toggle" type="button" aria-pressed="false" id="sources-toggle">Where it comes from</button></div>
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made-up data</span><button class="frame__toggle" type="button" aria-pressed="false" id="sources-toggle">Where it comes from</button></div>
           <a href="chief-of-staff.html" target="_blank" rel="noopener"><img id="dash-main" src="dashboard.jpg" alt="A Chief of Staff dashboard with made-up data: what's scheduled for today, routines, who I'm waiting on, what needs a decision, weather and errands, the calendar, and the inbox" width="1280" height="768"></a>
         </div>
         <a class="open" href="chief-of-staff.html" target="_blank" rel="noopener">Open the dashboard <span class="open__arrow">&nearr;</span></a>
       </div>
-      <div class="art__below reveal">
-        <div class="art__story">
-          <p>Click &ldquo;Where it comes from&rdquo; to see which piece comes from where. Most of it is my notes folder; the rest is email, calendars, and other apps. Mine rebuilds itself every half hour.</p>
-          <p>On the live page, try &ldquo;Read the draft&rdquo; on Jordan, or tick the dentist box. Nothing gets saved or sent.</p>
-          <p>You don&rsquo;t need my dashboard to start. What matters is the notes. Once your AI keeps them, a page like this is one request away.</p>
-        </div>
-        <div class="prompt">
-          <div class="prompt__head"><span class="prompt__label">Start yours with this prompt</span><button class="copy" type="button">Copy</button></div>
-          <p class="prompt__text">&ldquo;Make me a one-page dashboard from my notes folder: what's due today, who I'm waiting on, and what needs a decision.&rdquo;</p>
-          <p class="prompt__note">Claude made this one before the night, over many rounds of back-and-forth. This is the request I suggested on stage for starting your own.</p>
-        </div>
+      <div class="prompt reveal">
+        <div class="prompt__head"><span class="prompt__label">Start yours with</span><button class="copy" type="button">Copy</button></div>
+        <p class="prompt__text">&ldquo;Make me a one-page dashboard from my notes folder: what's due today, who I'm waiting on, and what needs a decision.&rdquo;</p>
       </div>
     </div>
   </section>
 
   <section class="bg-warm" id="sunset">
-    <div class="container">
+    <div class="container art">
       <div class="sec-head"><span class="idx">04</span><h2>The earliest sunset</h2></div>
-      <p class="art__intro">For the last demo, I told Claude to take a break and work on whatever it was curious about. It picked why the earliest sunset comes before the shortest day. In New York, the earliest sunset is December 8 at 4:32 p.m., and the shortest day is December 21.</p>
+      <p class="art__line">What Claude made when I told it to make whatever it wanted.</p>
       <div class="shot reveal">
         <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">The earliest sunset &middot; made live on December 2</span></div>
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
           <a href="earliest-sunset.html" target="_blank" rel="noopener"><img src="sunset.jpg" alt="The earliest sunset page: a latitude slider set to New York and a chart of sunrise and sunset times through the winter" width="1280" height="860" loading="lazy"></a>
         </div>
         <a class="open" href="earliest-sunset.html" target="_blank" rel="noopener">Open the sunset page <span class="open__arrow">&nearr;</span></a>
       </div>
-      <div class="art__below reveal">
-        <div class="art__story">
-          <p>Someone asked what happens at the equator and we never got to it. Move the latitude slider toward 0&deg;, or tap Singapore, to see for yourself.</p>
-          <p>As I said on stage, asking for a &ldquo;web page&rdquo; or &ldquo;HTML&rdquo; is how you get something interactive like this.</p>
-        </div>
-        <div class="prompt">
-          <div class="prompt__head"><span class="prompt__label">The exact prompt</span><button class="copy" type="button">Copy</button></div>
-          <p class="prompt__text">&ldquo;Take a break, work on whatever you want, whatever you're curious about. Pick a topic from the wider world, nothing about me or my work. Make it one web page and small enough to finish in about 15 to 20 minutes. Just work on whatever you want.&rdquo;</p>
-        </div>
+      <div class="prompt reveal">
+        <div class="prompt__head"><span class="prompt__label">The prompt</span><button class="copy" type="button">Copy</button></div>
+        <p class="prompt__text">&ldquo;Take a break, work on whatever you want, whatever you're curious about. Pick a topic from the wider world, nothing about me or my work. Make it one web page and small enough to finish in about 15 to 20 minutes. Just work on whatever you want.&rdquo;</p>
       </div>
     </div>
-  </section>
-
-  <section class="closing">
-    <p>Copy one of these prompts, change the details to fit your own life, and see what comes back.</p>
   </section>
 
   <footer class="footer">
@@ -237,7 +184,7 @@
       document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 8);
     });
 
-    // Flyer filmstrip: show the picked flyer in the frame.
+    // Flyer picker: show the picked flyer in the frame.
     const flyerMain = document.getElementById('flyer-main');
     document.querySelectorAll('.strip button').forEach(btn => btn.addEventListener('click', () => {
       document.querySelectorAll('.strip button').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
@@ -245,7 +192,7 @@
       flyerMain.alt = btn.dataset.alt;
     }));
 
-    // Dashboard: switch the "where it comes from" labels on and off, as in the demo.
+    // Dashboard: switch the source labels on and off, as in the demo.
     const dashMain = document.getElementById('dash-main');
     const toggle = document.getElementById('sources-toggle');
     new Image().src = 'dashboard-sources.jpg';
