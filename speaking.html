@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Speaking: AI Demo Night &mdash; Andrew K. Stein</title>
-  <meta name="description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee.">
+  <meta name="description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee for community groups; company and nonprofit teams can book a paid session.">
   <meta property="og:title" content="AI Demo Night &mdash; a talk by Andrew K. Stein">
-  <meta property="og:description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee.">
+  <meta property="og:description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee for community groups; company and nonprofit teams can book a paid session.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andrewkstein.com/speaking">
   <meta property="og:image" content="https://andrewkstein.com/assets/headshot.jpg">
@@ -109,6 +109,16 @@
     .mini-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--g500); margin:30px 0 14px; }
     .fits{ display:flex; flex-wrap:wrap; gap:10px; list-style:none; }
     .fits li{ font-family:var(--mono); font-size:12.5px; color:var(--g700); background:var(--paper); border:1.5px solid var(--g300); border-radius:999px; padding:6px 13px; }
+
+    /* two ways to book it */
+    .ways .card{ padding:24px 24px 22px; }
+    .ways .card:hover{ transform:none; box-shadow:none; border-color:var(--g300); }
+    .ways .card h3{ font-size:19px; }
+    .ways__price{ margin-top:auto; padding-top:12px; font-weight:600; color:var(--slate) !important; }
+    .ways__price a, .logistics dd a, .faq a, .hero__cost a{ color:var(--clay); text-decoration:underline; text-decoration-color:var(--oat); text-underline-offset:3px; }
+    #teams{ scroll-margin-top:96px; }
+    .logistics dd .dd-next{ margin-top:8px; }
+    @media (max-width:640px){ .ways{ grid-template-columns:1fr; } }
     
     /* past talks */
     .talks{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; }
@@ -166,7 +176,7 @@
           <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener" class="btn">Talk about a date <span class="btn__arrow">&rarr;</span></a>
           <a href="assets/speaking/ai-demo-night-one-sheet.pdf" target="_blank" rel="noopener" class="btn-outline">Download the one-sheet <span class="btn__arrow">&darr;</span></a>
         </div>
-        <p class="hero__cost">There's no speaker fee for Atlanta-area groups, and the talk is educational: I mention my free 30-minute call and my hands-on workshop once, at the end.</p>
+        <p class="hero__cost">There's no speaker fee for community groups and public events around Atlanta. Company and nonprofit teams can book it as a paid session (<a href="#teams">details</a>). Either way, the talk is educational: I mention my free 30-minute call and my hands-on workshop once, at the end.</p>
         <p class="credentials">Most recently for the Ivy+ Clubs of Georgia on December 2, 2026, with about 60 attendees.</p>
       </div>
       <div class="hero__media">
@@ -189,8 +199,8 @@
       <ul class="glance__row">
         <li>60 to 90 minutes</li>
         <li>Live demos, principles, and Q&amp;A</li>
-        <li>In person in Atlanta, or on Zoom</li>
-        <li>No speaker fee</li>
+        <li>In person or on Zoom</li>
+        <li>No fee for community groups</li>
         <li>No technical background needed</li>
       </ul>
     </div>
@@ -280,14 +290,19 @@
       </div>
       <p class="poll__src">Opening hand-raise polls, Ivy+ AI Demo Night, December 2, 2026</p>
       <p class="body-p">Giving an AI its own notes is one of the principles I cover.</p>
-      <p class="mini-label">Good fits</p>
-      <ul class="fits">
-        <li>Alumni clubs</li>
-        <li>Professional associations</li>
-        <li>Company lunch-and-learns</li>
-        <li>Meetup groups</li>
-        <li>Libraries and community groups</li>
-      </ul>
+      <p class="mini-label">Two ways to book it</p>
+      <div class="grid-2 ways">
+        <div class="card">
+          <h3>Community groups and public events</h3>
+          <p>Alumni clubs, professional associations, Meetup groups, libraries, and other groups that open the talk to their members or the public.</p>
+          <p class="ways__price">No speaker fee.</p>
+        </div>
+        <div class="card" id="teams">
+          <h3>Your own company or nonprofit team</h3>
+          <p>I come in and give the talk to your team at lunch, during the day, or after work. Any size works, from a group of 5 to a group of 100.</p>
+          <p class="ways__price">Companies pay one price, and nonprofits pay half. <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener">Contact me for details</a>.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -358,13 +373,13 @@
       <dl class="logistics">
         <div><dt>Length</dt><dd>60 to 90 minutes, including Q&amp;A</dd></div>
         <div><dt>Time of day</dt><dd>Evening, lunch, or daytime</dd></div>
-        <div><dt>Group size</dt><dd>About 60 at the December 2026 talk. A bigger room works with a microphone and a big screen.</dd></div>
+        <div><dt>Group size</dt><dd>Any size, from a group of 5 to a group of 100. About 60 came to the December 2026 talk. A bigger room works with a microphone and a big screen.</dd></div>
         <div><dt>Where</dt><dd>In person in the Atlanta area works best. Zoom is possible.</dd></div>
         <div><dt>You provide</dt><dd>A room, a screen (or projector) with HDMI, Wi-Fi, and a microphone for groups over 30 so everyone hears the questions.</dd></div>
         <div><dt>I bring</dt><dd>My laptop and adapters, the talk, and the follow-up materials: the setup guide and the slides.</dd></div>
         <div><dt>Optional and helpful</dt><dd>A 5-minute survey of your registrants a week ahead, so the demos match your group. I can write the survey for you, and tailor the event description.</dd></div>
         <div><dt>After the talk</dt><dd>I send attendees a short feedback form and share the results with you.</dd></div>
-        <div><dt>Fee</dt><dd>There's no speaker fee for Atlanta-area groups. I do this because I like meeting folks around Atlanta who want to get more out of AI.</dd></div>
+        <div><dt>Fee</dt><dd><p>Community groups and public events: no speaker fee. I do this because I like meeting folks around Atlanta who want to get more out of AI.</p><p class="dd-next">Your own company or nonprofit team: a paid session. Companies pay one price, and nonprofits pay half. <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener">Contact me for details</a>.</p></dd></div>
       </dl>
 
       <p class="mini-label" style="margin-top:48px;">Paste-ready text</p>
@@ -403,7 +418,7 @@
     <div class="container--narrow">
       <div class="sec-head"><span class="idx">09</span><h2>Common questions</h2></div>
       <div class="faq" style="margin-top:22px;">
-        <details><summary>Is there a fee?</summary><p>No. There's no speaker fee for Atlanta-area groups.</p></details>
+        <details><summary>Is there a fee?</summary><p>Not for community groups and public events. For a session with your own company or nonprofit team, there's a fee: companies pay one price, and nonprofits pay half. <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener">Contact me for details</a>.</p></details>
         <details><summary>How far ahead should we book?</summary><p>A month or more gives you time to promote it.</p></details>
         <details><summary>Can you do it on Zoom?</summary><p>Yes. In person works best, because the room's questions drive the talk.</p></details>
         <details><summary>Can we record it?</summary><p>Please ask first. The demos run on my own accounts, so I check what's on screen before anything is posted.</p></details>
