@@ -5,3 +5,9 @@
 # review iterations show immediately.
 /preview/*
   Cache-Control: no-cache, no-store, must-revalidate
+
+# Ivy+ AI Demo Night (Dec 2, 2026) attendee page: unlisted, kept out of search.
+/ivy-demo-night-2026-12
+  X-Robots-Tag: noindex, nofollow
+/ivy-demo-night-2026-12/*
+  X-Robots-Tag: noindex, nofollow

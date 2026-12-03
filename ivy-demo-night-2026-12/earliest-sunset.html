@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>The Earliest Sunset</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Public+Sans:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1030);--ink:light-dark(#0e1640,#eef1fb);--mute:light-dark(#4f5878,#a6aecb);--rule:light-dark(#e1e4ee,#232c57);--tint:light-dark(#f2f4fa,#141d4b);--tip:light-dark(#ffffff,#18214f);--night:#0e1640;--day1:light-dark(#c4e4ff,#93c3ea);--day2:light-dark(#ffcfa8,#eaa680);--dawn:light-dark(#ffd2d6,#e4a3ae);--coral:#ff6a3d;--pink:#ff9cba;--orb:light-dark(#00b894,#00a888);--tilt:light-dark(#6a4ce2,#9887ef);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--grid:light-dark(#e7e9f0,#232c57);--base:light-dark(#b9bfd0,#4a5384)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,54px);max-width:15ch;margin-bottom:14px}
+h2{font-size:clamp(28px,3.2vw,38px);margin-bottom:16px;max-width:22ch}
+.hero{background:var(--night);color:#eef1fb;padding-bottom:clamp(22px,3vw,40px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head ctl" "chart chart";gap:26px 56px;align-items:end}
+.head{grid-area:head}
+.ctl{grid-area:ctl}
+.cw{grid-area:chart}
+.deck{margin:0;color:#c5cce8;max-width:54ch;font-size:18px}
+.lat{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lat label{font-weight:600}
+#latv{font-weight:600;white-space:nowrap;min-width:5.6ch;font-variant-numeric:tabular-nums}
+input[type=range]{flex:1 1 180px;-webkit-appearance:none;appearance:none;background:transparent;height:44px;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#c4e4ff,#ffcfa8 60%,#ff6a3d)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#c4e4ff,#ffcfa8 60%,#ff6a3d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#fff;border:3px solid var(--coral)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--coral)}
+input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 18px}
+.chips button{font:inherit;font-size:14px;color:#dfe4f7;background:transparent;border:1px solid rgba(200,210,245,.32);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer}
+.chips button:hover{background:rgba(255,255,255,.08)}
+.chips button[aria-pressed=true]{background:#eef1fb;color:var(--night);border-color:#eef1fb;font-weight:600}
+.chips button:focus-visible,.fig:focus-visible,summary:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6em,1fr));border-top:1px solid rgba(200,210,245,.25)}
+.figs div{padding:10px 12px 0 0}
+.k{display:block;font-size:14px;color:#aab3d6}
+.figs b{display:block;font-size:clamp(24px,2.5vw,30px);font-weight:600;line-height:1.2;white-space:nowrap}
+.v{font-size:14px;color:#c5cce8;white-space:nowrap}
+#today{margin:14px 0 0;font-size:16px;color:#eef1fb}
+.cap{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:#aab3d6;margin:0 0 8px}
+.fig{position:relative;min-height:300px;touch-action:pan-y}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mfig{height:clamp(360px,54vh,480px)}
+svg text{font:14px "Public Sans",system-ui,sans-serif}
+.hero svg text{fill:#dfe4f7}
+.hl{paint-order:stroke;stroke:var(--night);stroke-width:4px;stroke-linejoin:round}
+.hb{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.d1{stop-color:var(--day1)}
+.d2{stop-color:var(--day2)}
+.d3{stop-color:var(--dawn)}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--tip);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.22);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:2}
+.hero .tip{background:#fff;color:#0e1640;border-color:#fff}
+.tip b{display:block}
+.tip .r{display:flex;justify-content:space-between;gap:18px}
+.tip .r span:last-child{font-weight:600;font-variant-numeric:tabular-nums}
+.hnote{font-size:14px;color:#aab3d6;margin:10px 0 0;max-width:90ch}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:start}
+.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.flip .txt{order:2}
+.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+td.c{white-space:nowrap}
+.band+.band{border-top:1px solid var(--rule)}
+.txt p,.txt li{max-width:62ch}
+.txt p{margin:0 0 14px}
+.txt ul{padding-left:1.1em;margin:0 0 14px}
+.txt li{margin-bottom:8px}
+.txt b{font-weight:600;white-space:nowrap}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:4px 0 8px}
+.sw{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:7px}
+.sq{height:12px;width:12px}
+.lfig{height:clamp(320px,44vh,420px)}
+#afig{height:440px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--rule);text-align:left}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.on td{background:var(--tint);font-weight:600}
+td.hi{font-weight:600;color:var(--s2)}
+details{margin-top:22px}
+summary{cursor:pointer;padding:10px 0;font-weight:600}
+.days .scroll{max-height:420px;overflow-y:auto}
+.foot{background:var(--night);color:#c5cce8;font-size:15px}
+.foot p{margin:0 0 8px;max-width:80ch}
+.foot a{color:#ffb39b}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "chart" "ctl"}.sec,.flip,.wide{grid-template-columns:minmax(0,1fr)}.flip .txt{order:0}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:7px 5px}#afig{height:380px}}
+@media(prefers-reduced-motion:reduce){.tip{transition:none}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <div class="in hgrid">
+  <div class="head">
+   <h1>The earliest sunset comes before the shortest day</h1>
+   <p class="deck">Days shrink until the December solstice, yet evenings stop darkening weeks sooner and mornings keep darkening into January. The cause is that noon itself drifts.</p>
+  </div>
+  <div class="ctl">
+   <div class="lat"><label for="lat">Latitude</label><input id="lat" type="range" min="0" max="64" step="0.1" value="40.7" aria-describedby="latv"><span id="latv">40.7° N</span></div>
+   <div class="chips" id="chips"></div>
+   <div class="figs">
+    <div><span class="k">Earliest sunset</span><b id="fSet">Dec 7</b><span class="v" id="fSetT"></span></div>
+    <div><span class="k">Shortest day</span><b id="fLen">Dec 21</b><span class="v" id="fLenT"></span></div>
+    <div><span class="k">Latest sunrise</span><b id="fRise">Jan 4</b><span class="v" id="fRiseT"></span></div>
+   </div>
+   <p id="today"></p>
+  </div>
+  <div class="cw">
+   <div class="cap"><span>Sunset on top, sunrise below, in clock time; midday is cut out</span><span>Night shaded dark</span></div>
+   <div class="fig" id="mfig" tabindex="0" aria-label="Sunrise and sunset times through the winter; use arrow keys to read each day"><svg id="main" role="img" aria-label="Sunrise and sunset chart"></svg><div class="tip" id="mtip"></div></div>
+   <p class="hnote">Standard time for a place on its time zone's central meridian, without daylight saving. Elsewhere in a zone every time shifts by the same few minutes, so the dates hold.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="in sec">
+  <div class="txt">
+   <h2>Two motions set the sunset, and only one stops at the solstice</h2>
+   <p>Sunset comes half a day's daylight after solar noon, the moment the sun stands due south. Two things move it:</p>
+   <ul>
+    <li><b>The daylight shrinks</b>, pulling sunset earlier. Near the solstice the shrinking slows almost to nothing.</li>
+    <li><b>Solar noon slides later</b> on the clock, pushing sunset later. In December it slides about half a minute a day, and it does not slow at the solstice.</li>
+   </ul>
+   <p>Early in December the shrinking wins. On <b class="dSet">Dec 7</b> the slide overtakes it, so sunsets start getting later <span class="dBefore">14 days</span> before the days stop getting shorter. After the solstice the same race runs at dawn: sunrise keeps getting later until the lengthening daylight outpaces the slide on <b class="dRise">Jan 4</b>.</p>
+  </div>
+  <div>
+   <div class="lg"><span><i class="sw" style="background:var(--s2)"></i>Solar noon moves later</span><span><i class="sw" style="background:var(--s1)"></i>Daylight lost or gained at each end</span><span><i class="sw sq" style="background:color-mix(in srgb,var(--s2) 14%,transparent)"></i>Sunrise and sunset both get later</span></div>
+   <div class="fig lfig" id="tfig" tabindex="0" aria-label="Daily noon drift against daily daylight change, seconds per day"><svg id="tug" role="img" aria-label="Seconds per day chart"></svg><div class="tip" id="ttip"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in sec flip">
+  <div class="txt">
+   <h2>Noon drifts because Earth's orbit is oval and its axis tilts</h2>
+   <p>Clocks run on the average solar day of 24 hours. The real sun runs up to about a quarter hour ahead of the clock or behind it, for two reasons:</p>
+   <ul>
+    <li><b>Orbit.</b> Earth is nearest the sun around January 3 and moving fastest, so each day it must turn a little farther to bring the sun back to due south. That adds about 8 seconds to each solar day in late December.</li>
+    <li><b>Tilt.</b> Near a solstice the sun's yearly path runs parallel to the equator, so all of its daily progress goes east, and that far from the equator each degree east is worth more clock time. That adds about 20 seconds more.</li>
+   </ul>
+   <p>In December both push the same way: a solar day lasts about 24 hours and 30 seconds, the longest of the year, which is where the line falls fastest. In June, Earth is near its farthest point and the orbit effect pulls the other way, so the quirk is milder. At <span class="dLat">40.7° N</span>, June's earliest sunrise falls on <b class="jRise">Jun 14</b> and its latest sunset on <b class="jSet">Jun 27</b>.</p>
+  </div>
+  <div>
+   <div class="lg"><span><i class="sw" style="background:var(--ink)"></i>Sun ahead of the clock (total)</span><span><i class="sw" style="background:var(--orb)"></i>Orbit part</span><span><i class="sw" style="background:var(--tilt)"></i>Tilt part</span></div>
+   <div class="fig lfig" id="efig" tabindex="0" aria-label="Equation of time through the year, in minutes"><svg id="eot" role="img" aria-label="Equation of time chart"></svg><div class="tip" id="etip"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in sec wide">
+  <div class="txt">
+   <h2>Farther north, both dates crowd the solstice</h2>
+   <p>Daylight changes faster at high latitudes, so it outruns the noon drift until nearer the solstice. Near the equator daylight barely changes, and sunrise and sunset simply follow the drifting noon: the earliest sunset there comes in early November.</p>
+   <div class="scroll"><table><thead><tr><th>Latitude</th><th>City</th><th class="n">Earliest sunset</th><th class="n">Latest sunrise</th><th class="n">Days apart</th></tr></thead><tbody id="latrows"></tbody></table></div>
+   <details class="days"><summary>Every day's times at&nbsp;<span class="dLat">40.7° N</span></summary><div class="scroll"><table><thead><tr><th>Date</th><th class="n">Sunrise</th><th class="n">Sunset</th><th class="n">Daylight</th><th class="n">Solar noon</th></tr></thead><tbody id="dayrows"></tbody></table></div></details>
+  </div>
+  <div>
+   <p class="lg" style="display:block">Where the sun stands at noon by the clock, all year, seen facing south from the north (east–west stretched 3×)</p>
+   <div class="fig" id="afig"><svg id="ana" role="img" aria-label="Analemma: the figure eight the sun traces at clock noon over a year"></svg></div>
+   <p class="lg" style="display:block">This figure eight is the analemma. In December the noon sun slides east along the bottom of the loop, reaching due south a little later each day.</p>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="in">
+  <p>Sun positions use the equations of the <a href="https://gml.noaa.gov/grad/solcalc/">NOAA Solar Calculator</a> (after Jean Meeus), with sunrise and sunset taken when the sun's upper edge meets a flat horizon, allowing for refraction. The orbit and tilt parts use a standard two-term approximation, within about half a minute of the total.</p>
+  <p>South of the equator the seasons swap: the earliest sunset comes before the June solstice, and the December one brings the latest sunsets.</p>
+ </div>
+</footer>
+
+<script>
+{
+const R=Math.PI/180,$=id=>document.getElementById(id);
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const addD=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+function solar(d){
+ const jd=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),17)/864e5+2440587.5,T=(jd-2451545)/36525;
+ const L0=(280.46646+T*(36000.76983+T*.0003032))%360,M=357.52911+T*(35999.05029-.0001537*T),e=.016708634-T*(.000042037+.0000001267*T);
+ const C=Math.sin(M*R)*(1.914602-T*(.004817+.000014*T))+Math.sin(2*M*R)*(.019993-.000101*T)+Math.sin(3*M*R)*.000289;
+ const om=125.04-1934.136*T,lam=L0+C-.00569-.00478*Math.sin(om*R);
+ const eps=23+(26+(21.448-T*(46.815+T*(.00059-T*.001813)))/60)/60+.00256*Math.cos(om*R);
+ const dec=Math.asin(Math.sin(eps*R)*Math.sin(lam*R)),y=Math.tan(eps*R/2)**2;
+ const eq=4/R*(y*Math.sin(2*L0*R)-2*e*Math.sin(M*R)+4*e*y*Math.sin(M*R)*Math.cos(2*L0*R)-.5*y*y*Math.sin(4*L0*R)-1.25*e*e*Math.sin(2*M*R));
+ return{eq,dec:dec/R};
+}
+function day(t,lat){
+ const s=solar(t),c=(Math.cos(90.833*R)-Math.sin(lat*R)*Math.sin(s.dec*R))/(Math.cos(lat*R)*Math.cos(s.dec*R));
+ const H=Math.acos(Math.max(-1,Math.min(1,c)))/R,noon=720-s.eq;
+ return{t,eq:s.eq,dec:s.dec,noon,rise:noon-4*H,set:noon+4*H,len:8*H};
+}
+const fmtT=(m,ap=true)=>{let t=((Math.round(m)%1440)+1440)%1440,h=Math.floor(t/60);const p=h>=12?' pm':' am';h=h%12||12;return h+':'+String(t%60).padStart(2,'0')+(ap?p:'')};
+const fmtL=m=>{const t=Math.round(m);return Math.floor(t/60)+' h '+(t%60)+' m'};
+const fmtD=d=>MON[d.getMonth()]+' '+d.getDate();
+const fmtDur=min=>{const s=Math.round(Math.abs(min)*60);return s<60?s+' s':Math.floor(s/60)+' min '+(s%60)+' s'};
+const sg=v=>{const r=Math.round(v);return(r>0?'+':r<0?'−':'')+Math.abs(r)+' s'};
+const f=n=>n.toFixed(1);
+const ext=(a,k,dir)=>{let b=0;for(let i=1;i<a.length;i++)if(dir*(a[i][k]-a[b][k])>0)b=i;return b};
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const SY=today.getMonth()>=6?today.getFullYear():today.getFullYear()-1;
+const W0=new Date(SY,9,20),N=Math.round((new Date(SY+1,1,20)-W0)/864e5);
+const CITIES=[['Singapore',1.3],['Mumbai',19.1],['Cairo',30],['Tokyo',35.7],['New York',40.7],['Paris',48.9],['Edinburgh',55.9],['Helsinki',60.2]];
+let lat=40.7;
+try{const v=parseFloat(localStorage.getItem('earliestSunsetLat'));if(v>=0&&v<=64)lat=v}catch(e){}
+let A=[],M=[],ix={},gm=null,gt=null,ge=null;
+
+const Y0=today.getFullYear(),E=[];
+for(let i=0;;i++){const t=new Date(Y0,0,1+i);if(t.getFullYear()!==Y0)break;const s=solar(t),D=.01720197*(i-2.52);E.push({t,eq:s.eq,dec:s.dec,orb:-7.659*Math.sin(D),tilt:9.863*Math.sin(2*D+3.5932)})}
+const eToday=E.findIndex(e=>same(e.t,today));
+
+const LATS=[[0,'Quito'],[10,'Caracas'],[20,'Mexico City'],[30,'Cairo'],[40,'Madrid'],[50,'Prague'],[60,'Oslo']];
+const LROWS=LATS.map(([la,city])=>{const a=[];for(let i=0;i<=160;i++)a.push(day(new Date(SY,9,1+i),la));const s=a[ext(a,'set',-1)],r=a[ext(a,'rise',1)];return{la,city,s,r,gap:Math.round((r.t-s.t)/864e5)}});
+
+function build(){
+ A=[];for(let i=0;i<=N+1;i++)A.push(day(addD(W0,i),lat));
+ M=A.slice(0,N+1);
+ const sol=M.findIndex(d=>d.t.getMonth()===11&&d.t.getDate()===21);
+ ix={set:ext(M,'set',-1),rise:ext(M,'rise',1),len:lat<3?sol:ext(M,'len',-1),sol,today:M.findIndex(d=>same(d.t,today))};
+}
+
+function update(){
+ build();
+ const S=M[ix.set],Rr=M[ix.rise],L=M[ix.len],t=ix.today,lt=lat.toFixed(1)+'° N';
+ $('latv').textContent=lt;
+ $('fSet').textContent=fmtD(S.t);$('fSetT').textContent=fmtT(S.set);
+ $('fRise').textContent=fmtD(Rr.t);$('fRiseT').textContent=fmtT(Rr.rise);
+ if(lat<3){$('fLen').textContent='None';$('fLenT').textContent='Daylight stays near '+fmtL(L.len)}
+ else{$('fLen').textContent=fmtD(L.t);$('fLenT').textContent=fmtL(L.len)+' of daylight'}
+ let msg;
+ if(t<0)msg='This season the darkest evening falls on '+fmtD(S.t)+' and the darkest morning on '+fmtD(Rr.t)+'.';
+ else if(t<ix.set){const n=ix.set-t;msg='Today the sun sets at '+fmtT(M[t].set)+'. Sunsets keep getting earlier for '+n+' more day'+(n>1?'s':'')+', but by only '+fmtDur(M[t].set-S.set)+' in all.'}
+ else if(t===ix.set)msg='Today brings the earliest sunset of the year here, at '+fmtT(S.set)+'.';
+ else if(t<ix.rise)msg='Evenings have been getting lighter since '+fmtD(S.t)+', while mornings keep getting darker until '+fmtD(Rr.t)+'.';
+ else if(t===ix.rise)msg='Today brings the latest sunrise of the year here, at '+fmtT(Rr.rise)+'.';
+ else msg='Both ends of the day are growing again.';
+ $('today').textContent=msg;
+ const put=(c,v)=>document.querySelectorAll('.'+c).forEach(e=>e.textContent=v);
+ put('dSet',fmtD(S.t));put('dRise',fmtD(Rr.t));put('dLat',lt);
+ const b=ix.sol-ix.set;put('dBefore',b+' day'+(b===1?'':'s'));
+ const J=[];for(let i=0;i<=138;i++)J.push(day(new Date(SY+1,3,15+i),lat));
+ put('jRise',fmtD(J[ext(J,'rise',-1)].t));put('jSet',fmtD(J[ext(J,'set',1)].t));
+ let near=0;LATS.forEach((r,i)=>{if(Math.abs(r[0]-lat)<Math.abs(LATS[near][0]-lat))near=i});
+ $('latrows').innerHTML=LROWS.map((r,i)=>`<tr${i===near?' class="on"':''}><td class="n" style="text-align:left">${r.la}° N</td><td class="c">${r.city}</td><td class="n">${fmtD(r.s.t)}, ${fmtT(r.s.set)}</td><td class="n">${fmtD(r.r.t)}, ${fmtT(r.r.rise)}</td><td class="n">${r.gap}</td></tr>`).join('');
+ $('dayrows').innerHTML=M.map((d,i)=>`<tr><td class="n" style="text-align:left">${fmtD(d.t)}</td><td class="n${i===ix.rise?' hi':''}">${fmtT(d.rise)}</td><td class="n${i===ix.set?' hi':''}">${fmtT(d.set)}</td><td class="n${i===ix.len&&lat>=3?' hi':''}">${fmtL(d.len)}</td><td class="n">${fmtT(d.noon)}</td></tr>`).join('');
+ document.querySelectorAll('#chips button').forEach(bt=>bt.setAttribute('aria-pressed',Math.abs(+bt.dataset.lat-lat)<.05));
+ try{localStorage.setItem('earliestSunsetLat',String(lat))}catch(e){}
+ drawMain();drawTug();
+}
+
+function hvG(n,y1,y2,cls){let o=`<g class="hv" style="display:none"><line y1="${f(y1)}" y2="${f(y2)}" stroke="${cls}" stroke-width="1"/>`;for(let i=0;i<n;i++)o+=`<circle r="4.5" stroke-width="2"/>`;return o+'</g>'}
+
+function drawMain(){
+ const s=$('main'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!M.length)return;
+ const nar=W<520,m={l:nar?42:70,r:10,t:26,b:28},gap=34,ph=(H-m.t-m.b-gap)/2;
+ const sv=M.map(d=>d.set),rv=M.map(d=>d.rise),sMin=Math.min(...sv),sMax=Math.max(...sv),rMin=Math.min(...rv),rMax=Math.max(...rv);
+ const span=Math.max(sMax-sMin,rMax-rMin)*1.3+10,sLo=sMin-(span-(sMax-sMin))*.3,rLo=rMin-(span-(rMax-rMin))*.7;
+ const x0=m.l,x1=W-m.r,y1=m.t,y2=m.t+ph,y3=y2+gap,y4=y3+ph;
+ const X=i=>x0+i/N*(x1-x0),Ys=v=>y2-(v-sLo)/span*ph,Yr=v=>y4-(v-rLo)/span*ph;
+ gm={x0,x1,n:N,X,Ys,Yr,y2,gap,start:ix.today>=0?ix.today:ix.set};
+ const sl=M.map((d,i)=>(i?'L':'M')+f(X(i))+','+f(Ys(d.set))).join(''),rl=M.map((d,i)=>(i?'L':'M')+f(X(i))+','+f(Yr(d.rise))).join('');
+ let g=`<defs><linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${f(y2)}" y2="${f(y1)}"><stop offset="0" class="d1"/><stop offset="1" class="d2"/></linearGradient><linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${f(y3)}" y2="${f(y4)}"><stop offset="0" class="d1"/><stop offset="1" class="d3"/></linearGradient></defs>`;
+ g+=`<rect x="${x0}" y="${y1}" width="${f(x1-x0)}" height="${f(ph)}" fill="#16215a"/><rect x="${x0}" y="${f(y3)}" width="${f(x1-x0)}" height="${f(ph)}" fill="#16215a"/>`;
+ let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+ for(let k=0;k<Math.round(W*ph/2600);k++){const x=x0+rnd()*(x1-x0),yy=rnd()<.5?y1+rnd()*ph:y3+rnd()*ph;g+=`<circle cx="${f(x)}" cy="${f(yy)}" r="${f(.5+rnd()*.9)}" fill="#e6ecff" opacity="${f(.35+rnd()*.5)}"/>`}
+ g+=`<path d="${sl}L${f(x1)},${f(y2)}L${f(x0)},${f(y2)}Z" fill="url(#g1)"/><path d="${rl}L${f(x1)},${f(y3)}L${f(x0)},${f(y3)}Z" fill="url(#g2)"/>`;
+ const st=[5,10,15,20,30,60,90,120].find(v=>span/v<=4.2)||120;
+ const tick=(lo,Yf)=>{let o='';for(let v=Math.ceil(lo/st)*st;v<=lo+span;v+=st){const y=Yf(v);o+=`<line x1="${x0}" x2="${x1}" y1="${f(y)}" y2="${f(y)}" stroke="rgba(130,150,210,.32)"/><text x="${x0-8}" y="${f(y+5)}" text-anchor="end">${fmtT(v,!nar)}</text>`}return o};
+ g+=tick(sLo,Ys)+tick(rLo,Yr);
+ M.forEach((d,i)=>{if(d.t.getDate()===1){const x=f(X(i));g+=`<line x1="${x}" x2="${x}" y1="${y1}" y2="${f(y2)}" stroke="rgba(130,150,210,.32)"/><line x1="${x}" x2="${x}" y1="${f(y3)}" y2="${f(y4)}" stroke="rgba(130,150,210,.32)"/><text x="${x}" y="${f(y4+20)}" text-anchor="middle">${MON[d.t.getMonth()]}</text>`}});
+ const lx=f(X(ix.len));
+ g+=`<line x1="${lx}" x2="${lx}" y1="${y1}" y2="${f(y4)}" stroke="#fff" stroke-opacity=".6"/><text x="${lx}" y="${f(y2+gap/2+5)}" text-anchor="middle" font-weight="600" class="hl">${lat<3?'Solstice':'Shortest day'}${nar?'':', '+fmtD(M[ix.len].t)}</text>`;
+ if(ix.today>=0){const tx=f(X(ix.today));g+=`<line x1="${tx}" x2="${tx}" y1="${y1-6}" y2="${f(y4)}" stroke="var(--coral)" stroke-width="1.5"/><text x="${tx}" y="${y1-10}" text-anchor="middle" font-weight="600">Today</text>`}
+ g+=`<path d="${sl}" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round"/><path d="${rl}" fill="none" stroke="var(--pink)" stroke-width="2.5" stroke-linejoin="round"/>`;
+ const S=M[ix.set],Rr=M[ix.rise],sx=X(ix.set),sy=Ys(S.set),rx=X(ix.rise),ry=Yr(Rr.rise);
+ const t1=nar?'Earliest sunset':'Earliest sunset, '+fmtD(S.t)+' at '+fmtT(S.set),t2=nar?'Latest sunrise':'Latest sunrise, '+fmtD(Rr.t)+' at '+fmtT(Rr.rise);
+ const cx=(x,t)=>{const w=t.length*7.3/2+4;return Math.max(x0+w,Math.min(x1-w,x))};
+ const ly1=y1+20,ly2=y4-12;
+ if(sy-8>ly1+6)g+=`<line x1="${f(sx)}" x2="${f(sx)}" y1="${ly1+6}" y2="${f(sy-8)}" stroke="#fff" stroke-opacity=".7"/>`;
+ if(ry+8<ly2-18)g+=`<line x1="${f(rx)}" x2="${f(rx)}" y1="${f(ry+8)}" y2="${ly2-18}" stroke="#fff" stroke-opacity=".7"/>`;
+ g+=`<circle cx="${f(sx)}" cy="${f(sy)}" r="5.5" fill="var(--coral)" stroke="#16215a" stroke-width="2"/><circle cx="${f(rx)}" cy="${f(ry)}" r="5.5" fill="var(--pink)" stroke="#16215a" stroke-width="2"/>`;
+ g+=`<text x="${f(cx(sx,t1))}" y="${ly1}" text-anchor="middle" font-weight="600" class="hl">${t1}</text><text x="${f(cx(rx,t2))}" y="${ly2}" text-anchor="middle" font-weight="600" class="hl">${t2}</text>`;
+ g+=hvG(2,y1,y4,'#fff');
+ s.innerHTML=g;
+ s.querySelectorAll('.hv circle').forEach((c,k)=>{c.setAttribute('fill',k?'var(--pink)':'var(--coral)');c.setAttribute('stroke','#16215a')});
+}
+
+function drawTug(){
+ const s=$('tug'),W=s.clientWidth,H=s.clientHeight;if(!W||!H||!A.length)return;
+ const nar=W<520,m={l:nar?40:50,r:12,t:40,b:28},lo=-20,hi=60,x0=m.l,x1=W-m.r,y1=m.t,y2=H-m.b;
+ const X=i=>x0+i/N*(x1-x0),Y=v=>y1+(hi-v)/(hi-lo)*(y2-y1);
+ const dr=[],hl=[];for(let i=0;i<=N;i++){dr.push((A[i+1].noon-A[i].noon)*60);hl.push(Math.abs(A[i+1].len-A[i].len)*30)}
+ gt={x0,x1,n:N,X,Y,dr,hl,start:ix.today>=0?ix.today:ix.set};
+ let g=`<defs><clipPath id="ct"><rect x="${x0}" y="${y1}" width="${f(x1-x0)}" height="${f(y2-y1)}"/></clipPath></defs>`;
+ g+=`<rect x="${f(X(ix.set))}" y="${y1}" width="${f(X(ix.rise)-X(ix.set))}" height="${f(y2-y1)}" fill="color-mix(in srgb,var(--s2) 14%,transparent)"/>`;
+ for(let v=lo;v<=hi;v+=20){const y=f(Y(v));g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${v?'var(--grid)':'var(--base)'}"/><text x="${x0-8}" y="${f(Y(v)+5)}" text-anchor="end" fill="var(--mute)">${v>0?'+':v<0?'−':''}${Math.abs(v)}${v===hi&&!nar?' s':''}</text>`}
+ M.forEach((d,i)=>{if(d.t.getDate()===1)g+=`<text x="${f(X(i))}" y="${f(y2+20)}" text-anchor="middle" fill="var(--mute)">${MON[d.t.getMonth()]}</text><line x1="${f(X(i))}" x2="${f(X(i))}" y1="${f(y2)}" y2="${f(y2+5)}" stroke="var(--base)"/>`});
+ const path=a=>a.map((v,i)=>(i?'L':'M')+f(X(i))+','+f(Y(v))).join('');
+ g+=`<g clip-path="url(#ct)"><path d="${path(hl)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-linejoin="round"/><path d="${path(dr)}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round"/></g>`;
+ const ax=X(ix.set),ay=Y(dr[ix.set]),bx=X(ix.rise),by=Y(dr[ix.rise]),ly=y1-14;
+ g+=`<line x1="${f(ax)}" x2="${f(ax)}" y1="${ly+6}" y2="${f(ay-7)}" stroke="var(--base)"/><line x1="${f(bx)}" x2="${f(bx)}" y1="${ly+6}" y2="${f(by-7)}" stroke="var(--base)"/>`;
+ g+=`<circle cx="${f(ax)}" cy="${f(ay)}" r="5" fill="var(--s2)" stroke="var(--bg)" stroke-width="2"/><circle cx="${f(bx)}" cy="${f(by)}" r="5" fill="var(--s2)" stroke="var(--bg)" stroke-width="2"/>`;
+ g+=`<text x="${f(ax+4)}" y="${ly}" text-anchor="end" font-weight="600" fill="var(--ink)" class="hb">${nar?'Earliest sunset':'Earliest sunset, '+fmtD(M[ix.set].t)}</text><text x="${f(bx-4)}" y="${ly}" text-anchor="start" font-weight="600" fill="var(--ink)" class="hb">${nar?'Latest sunrise':'Latest sunrise, '+fmtD(M[ix.rise].t)}</text>`;
+ g+=hvG(2,y1,y2,'var(--mute)');
+ s.innerHTML=g;
+ s.querySelectorAll('.hv circle').forEach((c,k)=>{c.setAttribute('fill',k?'var(--s1)':'var(--s2)');c.setAttribute('stroke','var(--bg)')});
+}
+
+function drawEot(){
+ const s=$('eot'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const nar=W<520,n=E.length-1,m={l:nar?40:62,r:12,t:28,b:28},lo=-16,hi=18,x0=m.l,x1=W-m.r,y1=m.t,y2=H-m.b;
+ const X=i=>x0+i/n*(x1-x0),Y=v=>y1+(hi-v)/(hi-lo)*(y2-y1);
+ ge={x0,x1,n,X,Y,start:eToday>=0?eToday:0};
+ let g='';
+ for(let v=-15;v<=15;v+=5){const y=f(Y(v));g+=`<line x1="${x0}" x2="${x1}" y1="${y}" y2="${y}" stroke="${v?'var(--grid)':'var(--base)'}"/><text x="${x0-8}" y="${f(Y(v)+5)}" text-anchor="end" fill="var(--mute)">${v>0?'+':v<0?'−':''}${Math.abs(v)}${nar?'':' min'}</text>`}
+ E.forEach((e,i)=>{if(e.t.getDate()===1){const x=f(X(i));g+=`<line x1="${x}" x2="${x}" y1="${f(y2)}" y2="${f(y2+5)}" stroke="var(--base)"/><text x="${f(X(i)+(x1-x0)/24)}" y="${f(y2+20)}" text-anchor="middle" fill="var(--mute)">${nar?MON[e.t.getMonth()][0]:MON[e.t.getMonth()]}</text>`}});
+ const path=k=>E.map((e,i)=>(i?'L':'M')+f(X(i))+','+f(Y(e[k]))).join('');
+ if(eToday>=0){const tx=f(X(eToday));g+=`<line x1="${tx}" x2="${tx}" y1="${y1-8}" y2="${f(y2)}" stroke="var(--coral)" stroke-width="1.5"/><text x="${tx}" y="${y1-12}" text-anchor="middle" font-weight="600" fill="var(--ink)">Today</text>`}
+ g+=`<path d="${path('orb')}" fill="none" stroke="var(--orb)" stroke-width="2"/><path d="${path('tilt')}" fill="none" stroke="var(--tilt)" stroke-width="2"/><path d="${path('eq')}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+ const at=(k,dir)=>ext(E,k,dir),iT=at('eq',1),iO=ext(E.slice(0,180),'orb',-1);let iL=ext(E.slice(0,200),'tilt',1);
+ g+=`<text x="${f(X(iT))}" y="${f(Y(E[iT].eq)+22)}" text-anchor="middle" font-weight="600" fill="var(--ink)" class="hb">Total</text>`;
+ g+=`<text x="${f(X(iL))}" y="${f(Y(E[iL].tilt)-10)}" text-anchor="middle" fill="var(--ink)" class="hb">Tilt</text><text x="${f(X(iO))}" y="${f(Y(E[iO].orb)+22)}" text-anchor="middle" fill="var(--ink)" class="hb">Orbit</text>`;
+ if(!nar){const i21=E.findIndex(e=>e.t.getMonth()===11&&e.t.getDate()===21);if(i21>0){const x=X(i21),tr=(eToday>=0&&eToday<i21?X(eToday):x)-10,ty=Y(-12);g+=`<line x1="${f(tr+4)}" x2="${f(x)}" y1="${f(ty-14)}" y2="${f(Y(E[i21].eq)+6)}" stroke="var(--base)"/><text x="${f(tr)}" y="${f(ty)}" text-anchor="end" fill="var(--mute)" class="hb">Steepest fall of the year:</text><text x="${f(tr)}" y="${f(ty+19)}" text-anchor="end" fill="var(--mute)" class="hb">noon about 30 s later each day</text>`}}
+ g+=hvG(3,y1,y2,'var(--mute)');
+ s.innerHTML=g;
+ s.querySelectorAll('.hv circle').forEach((c,k)=>{c.setAttribute('fill',['var(--ink)','var(--orb)','var(--tilt)'][k]);c.setAttribute('stroke','var(--bg)')});
+}
+
+function drawAna(){
+ const s=$('ana'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const k=3,m={t:40,b:52,l:16,r:16},sc=Math.min((W-m.l-m.r)/(2*4.6*k),(H-m.t-m.b)/48),cx=W/2,cy=m.t+(H-m.t-m.b)/2;
+ const P=e=>[cx+e.eq*.25*k*sc,cy-e.dec*sc];
+ let g=`<line x1="${f(cx)}" x2="${f(cx)}" y1="${m.t-14}" y2="${f(H-m.b+8)}" stroke="var(--base)"/><text x="${f(cx-8)}" y="${m.t-18}" text-anchor="end" fill="var(--mute)">Due south</text>`;
+ g+=`<path d="${E.map((e,i)=>(i?'L':'M')+P(e).map(f).join(',')).join('')}Z" fill="color-mix(in srgb,var(--s1) 8%,transparent)" stroke="var(--ink)" stroke-width="2"/>`;
+ E.forEach(e=>{if(e.t.getDate()===1){const p=P(e);g+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`}});
+ const jun=E.find(e=>e.t.getMonth()===5&&e.t.getDate()===21),dec=E.find(e=>e.t.getMonth()===11&&e.t.getDate()===21);
+ if(jun)g+=`<text x="${f(cx+8)}" y="${m.t-18}" fill="var(--ink)" class="hb">June solstice</text>`;
+ if(dec){const p=P(dec);g+=`<text x="${f(p[0])}" y="${f(p[1]+24)}" text-anchor="middle" fill="var(--ink)" class="hb">December solstice</text>`}
+ g+=`<text x="${m.l}" y="${f(H-8)}" fill="var(--mute)">← East</text><text x="${W-m.r}" y="${f(H-8)}" text-anchor="end" fill="var(--mute)">West →</text>`;
+ if(eToday>=0){const p=P(E[eToday]),r=p[0]>cx;g+=`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="7" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/><text x="${f(p[0]+(r?12:-12))}" y="${f(p[1]-8)}" text-anchor="${r?'start':'end'}" font-weight="600" fill="var(--ink)" class="hb">Today</text>`}
+ s.innerHTML=g;
+}
+
+function hover(fig,svg,tip,geo,info){
+ let cur=-1;
+ const show=i=>{const G=geo();if(!G)return;i=Math.max(0,Math.min(G.n,i));cur=i;const o=info(i,G),hv=svg.querySelector('.hv');if(!hv)return;hv.style.display='';const ln=hv.querySelector('line');ln.setAttribute('x1',f(o.x));ln.setAttribute('x2',f(o.x));hv.querySelectorAll('circle').forEach((c,k)=>{c.setAttribute('cx',f(o.x));c.setAttribute('cy',f(o.ys[k]))});tip.innerHTML=o.html;tip.style.opacity=1;const W=svg.clientWidth,tw=tip.offsetWidth,th=tip.offsetHeight;let l=o.x+16;if(l+tw>W)l=o.x-16-tw;tip.style.left=Math.max(0,l)+'px';tip.style.top=Math.max(0,Math.min(svg.clientHeight-th,o.ty-th/2))+'px'};
+ const hide=()=>{cur=-1;tip.style.opacity=0;const hv=svg.querySelector('.hv');if(hv)hv.style.display='none'};
+ const mv=e=>{const G=geo();if(!G)return;const r=svg.getBoundingClientRect();show(Math.round((e.clientX-r.left-G.x0)/(G.x1-G.x0)*G.n))};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',hide);
+ fig.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const G=geo();if(G)show((cur<0?G.start:cur)+(e.key==='ArrowRight'?1:-1))}else if(e.key==='Escape')hide()});
+ fig.addEventListener('blur',hide);
+}
+const row=(a,b)=>`<div class="r"><span>${a}</span><span>${b}</span></div>`;
+hover($('mfig'),$('main'),$('mtip'),()=>gm,(i,G)=>{const d=M[i];return{x:G.X(i),ys:[G.Ys(d.set),G.Yr(d.rise)],ty:G.y2+G.gap/2,html:`<b>${fmtD(d.t)}</b>`+row('Sunrise',fmtT(d.rise))+row('Sunset',fmtT(d.set))+row('Daylight',fmtL(d.len))+row('Solar noon',fmtT(d.noon))}});
+hover($('tfig'),$('tug'),$('ttip'),()=>gt,(i,G)=>{const d=M[i],sc=(A[i+1].set-A[i].set)*60,rc=(A[i+1].rise-A[i].rise)*60;return{x:G.X(i),ys:[G.Y(G.dr[i]),G.Y(Math.min(60,G.hl[i]))],ty:G.Y(30),html:`<b>${fmtD(d.t)} to ${fmtD(A[i+1].t)}</b>`+row('Solar noon',sg(G.dr[i]))+row('Daylight, each end',sg(-Math.sign(A[i+1].len-A[i].len)*G.hl[i]))+row('Sunset',sg(sc))+row('Sunrise',sg(rc))}});
+hover($('efig'),$('eot'),$('etip'),()=>ge,(i,G)=>{const e=E[i],mm=v=>{const s=Math.round(v*60),a=Math.abs(s);return(s>0?'+':s<0?'−':'')+Math.floor(a/60)+' min '+(a%60)+' s'};return{x:G.X(i),ys:[G.Y(e.eq),G.Y(e.orb),G.Y(e.tilt)],ty:G.Y(0),html:`<b>${fmtD(e.t)}</b>`+row('Sun vs clock',mm(e.eq))+row('Orbit part',mm(e.orb))+row('Tilt part',mm(e.tilt))+row('Solar noon',fmtT(720-e.eq))}});
+
+$('chips').innerHTML=CITIES.map(([c,l])=>`<button type="button" data-lat="${l}" aria-pressed="false">${c}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lat=+b.dataset.lat;$('lat').value=lat;update()});
+$('lat').value=lat;
+$('lat').addEventListener('input',e=>{lat=+e.target.value;update()});
+update();
+const roM=new ResizeObserver(drawMain),roT=new ResizeObserver(drawTug),roE=new ResizeObserver(drawEot),roA=new ResizeObserver(drawAna);
+roM.observe($('main'));roT.observe($('tug'));roE.observe($('eot'));roA.observe($('ana'));
+}
+</script>
+</body>
+</html>
