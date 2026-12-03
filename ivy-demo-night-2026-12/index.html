@@ -23,6 +23,7 @@
     .art{ max-width:1040px; margin:0 auto; }
     .art .sec-head{ margin-bottom:6px; }
     .art__line{ font-size:16px; line-height:1.5; color:var(--g500); margin:0 0 24px; }
+    .art .sec-head + .shot{ margin-top:22px; }
 
     .shot{ position:relative; padding-bottom:26px; }
     .frame{ border-radius:14px; overflow:hidden; background:#fff; border:1px solid #DCD2C2; box-shadow:0 2px 4px rgba(46,42,36,.06), 0 18px 44px rgba(46,42,36,.16); }
@@ -83,16 +84,14 @@
     <div class="hero__container">
       <div class="hero__copy">
         <span class="eyebrow">Ivy+ AI Demo Night &middot; December 2, 2026</span>
-        <h1 class="headline">What Claude made</h1>
-        <p class="lead">Open them, click around, and copy the prompts.</p>
+        <h1 class="headline">Demos we made at Demo Night</h1>
       </div>
     </div>
   </section>
 
   <section class="bg-ivory" id="flyers">
     <div class="container art">
-      <div class="sec-head"><span class="idx">01</span><h2>5 flyers</h2></div>
-      <p class="art__line">5 designs from 1 request.</p>
+      <div class="sec-head"><span class="idx">01</span><h2>5 flyer designs</h2></div>
       <div class="shot reveal">
         <div class="frame">
           <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
@@ -117,7 +116,7 @@
   <section class="bg-warm" id="room">
     <div class="container art">
       <div class="sec-head"><span class="idx">02</span><h2>Who was in the room</h2></div>
-      <p class="art__line">Your registrations and survey answers, in the theme you picked.</p>
+      <p class="art__line">The event’s registrations and survey answers.</p>
       <div class="shot reveal">
         <div class="frame">
           <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
@@ -135,11 +134,11 @@
   <section class="bg-ivory" id="dashboard">
     <div class="container art">
       <div class="sec-head"><span class="idx">03</span><h2>A Chief of Staff dashboard</h2></div>
-      <p class="art__line">My morning page, with made-up data.</p>
+      <p class="art__line">A morning page with demo data.</p>
       <div class="shot reveal">
         <div class="frame">
-          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made-up data</span><button class="frame__toggle" type="button" aria-pressed="false" id="sources-toggle">Where it comes from</button></div>
-          <a href="chief-of-staff.html" target="_blank" rel="noopener"><img id="dash-main" src="dashboard.jpg" alt="A Chief of Staff dashboard with made-up data: what's scheduled for today, routines, who I'm waiting on, what needs a decision, weather and errands, the calendar, and the inbox" width="1280" height="768"></a>
+          <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">demo data</span><button class="frame__toggle" type="button" aria-pressed="false" id="sources-toggle">Where it comes from</button></div>
+          <a href="chief-of-staff.html" target="_blank" rel="noopener"><img id="dash-main" src="dashboard.jpg" alt="A Chief of Staff dashboard with demo data: what's scheduled for today, routines, who I'm waiting on, what needs a decision, weather and errands, the calendar, and the inbox" width="1280" height="768"></a>
         </div>
         <a class="open" href="chief-of-staff.html" target="_blank" rel="noopener">Open the dashboard <span class="open__arrow">&nearr;</span></a>
       </div>
@@ -152,8 +151,8 @@
 
   <section class="bg-warm" id="sunset">
     <div class="container art">
-      <div class="sec-head"><span class="idx">04</span><h2>The earliest sunset</h2></div>
-      <p class="art__line">What Claude made when I told it to make whatever it wanted.</p>
+      <div class="sec-head"><span class="idx">04</span><h2>Claude’s Choice</h2></div>
+      <p class="art__line">Claude made this when I told it to make whatever it wanted.</p>
       <div class="shot reveal">
         <div class="frame">
           <div class="frame__bar"><i></i><i></i><i></i><span class="frame__url">made live &middot; Dec 2</span></div>
@@ -202,7 +201,7 @@
       dashMain.src = on ? 'dashboard-sources.jpg' : 'dashboard.jpg';
       dashMain.alt = on
         ? 'The same dashboard with a colored label on each panel showing its source: notes folder, email, calendars, or other apps'
-        : 'A Chief of Staff dashboard with made-up data: what\'s scheduled for today, routines, who I\'m waiting on, what needs a decision, weather and errands, the calendar, and the inbox';
+        : 'A Chief of Staff dashboard with demo data: what\'s scheduled for today, routines, who I\'m waiting on, what needs a decision, weather and errands, the calendar, and the inbox';
     });
 
     // Copy buttons: copy the prompt without its curly quotes.
