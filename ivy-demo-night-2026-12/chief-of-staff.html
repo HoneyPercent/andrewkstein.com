@@ -1,0 +1,1161 @@
+<!doctype html>
+<!--
+  Chief of Staff, synthetic demo for Ivy+ AI Demo Night (Dec 2, 2026).
+  One self-contained file: opens straight from disk (file://), with no server and no accounts.
+  It mirrors the look of Andrew's real dashboard; every name, task, email, and event is made up,
+  except tonight's 2 public calendar entries (setup at Skewed Orbit and Demo Night).
+  The fundraiser committee and Jordan Ellis are the same made-up people as the transcript and email demos.
+  Clicks change this page only; nothing is written or sent anywhere. The ↻ button resets it.
+  Fonts load from Google Fonts when online; offline it falls back to Segoe UI and Cascadia Mono.
+  The layout is drawn for 1280 x 780 and scales itself to fill any window, so text grows on a big screen.
+  Chrome's own zoom (Ctrl +/-) is undone by that fit. The plain - key shrinks it, + grows it back (never past the fit, so nothing gets cut off), and 0 resets.
+  Hash options: #sources turns on "Where it comes from"; #draft opens Jordan's draft; #view=agents opens a view.
+-->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chief of Staff · demo data</title>
+<link rel="icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23B5683A'/><path d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f8f7f5; --surface: #ffffff; --surface-alt: #f3f1ec; --surface-hover: #edeae4;
+    --border: #e2ddd5; --border-strong: #d1d1cb;
+    --text: #2c2825; --text-dim: #7a7267; --text-faint: #a39b90;
+    --red: #c53030; --red-bg: #fff5f5; --red-border: #feb2b2;
+    --orange: #c05621; --orange-bg: #fffaf0; --orange-border: #fbd38d;
+    --green: #276749; --green-bg: #f0fff4; --green-border: #c6f6d5;
+    --blue: #2b6cb0; --blue-bg: #ebf8ff; --blue-border: #bee3f8;
+    --purple: #7c3aed; --purple-bg: #f5f3ff; --purple-border: #ddd6fe;
+    --accent: #8b5e34; --badge: #4f46e5;
+    --paper: #fbf7ec; --paper-2: #f6f0e1; --paper-border: #e6dcc6;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 8px;
+    --body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Cascadia Code', Consolas, monospace;
+    --src-notes: #B7862A; --src-email: #3D6A9E; --src-cal: #4F7F74; --src-app: #AEB3BA;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #1c1b19; --surface: #252320; --surface-alt: #2d2a26; --surface-hover: #35312c;
+    --border: #3b3731; --border-strong: #4b453e;
+    --text: #ece6dc; --text-dim: #a99f92; --text-faint: #7d7469;
+    --red-bg: #3a2323; --red-border: #6b3434; --orange-bg: #382a1d; --orange-border: #6e4a26;
+    --green-bg: #1e3226; --green-border: #2f5a3d; --blue-bg: #1c2a39; --blue-border: #2c4a6a;
+    --purple-bg: #2a2340; --purple-border: #4a3d7a;
+    --paper: #2a2721; --paper-2: #302c25; --paper-border: #4a4337;
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body { background: var(--bg); color: var(--text); font: 15.5px/1.4 var(--body); overflow: hidden; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  svg { display: block; }
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 10px 22px 9px; border-bottom: 3px double var(--border-strong); height: 80px; }
+  .mh-date { font-style: italic; color: var(--text-dim); font-size: 15.5px; }
+  .mh-title { display: flex; align-items: center; gap: 12px; }
+  .mh-title h1 { font-size: 28.5px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+  .madeup { font: 700 13px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--orange); background: var(--orange-bg); border: 1px solid var(--orange-border); padding: 3px 8px; border-radius: 4px; }
+  .mh-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .mh-tools { display: flex; gap: 6px; align-items: center; }
+  .pill { font: 500 13px var(--mono); color: var(--text-dim); background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 6px 10px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+  .pill:hover { background: var(--surface-hover); color: var(--text); }
+  .pill.icon { width: 32px; height: 30px; justify-content: center; padding: 0; font-size: 16px; }
+  .pill.src-btn { color: var(--text); font-weight: 600; border-color: var(--border-strong); }
+  body.sources .pill.src-btn { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .mh-meta { font: 12.5px var(--mono); color: var(--text-dim); display: flex; align-items: center; gap: 7px; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: #38a169; animation: pulse 2.4s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(56,161,105,0.5); } 70% { box-shadow: 0 0 0 7px rgba(56,161,105,0); } 100% { box-shadow: 0 0 0 0 rgba(56,161,105,0); } }
+  .legend { display: none; align-items: center; gap: 6px; font: 600 13px var(--body); }
+  body.sources .legend { display: flex; }
+  body.sources .mh-meta { display: none; }
+  .legend .arrow { color: var(--text-dim); font-weight: 500; margin: 0 2px; }
+
+  /* ---------- layout ---------- */
+  /* The page is drawn for 1280 x 780 and scaled to fill the window (see fit() in the script); --vh is the window height in page units. */
+  .shell { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 22px; padding: 12px 22px 0; height: calc(var(--vh, 100vh) - 80px); }
+  .rail { overflow-y: auto; padding: 2px 6px 24px 0; scrollbar-width: thin; }
+  .detail { overflow-y: auto; min-width: 0; padding: 2px 4px 12px 0; scrollbar-width: thin; }
+
+  /* ---------- rail chips ---------- */
+  .chip { display: flex; align-items: center; gap: 10px; width: 100%; height: 34px; border: 1px solid transparent; background: none; padding: 0 8px; border-radius: 8px; font-weight: 500; font-size: 15.5px; text-align: left; margin-bottom: 1px; }
+  .chip .ic { width: 26px; height: 26px; flex: none; border-radius: 6px; display: grid; place-items: center; color: #fff; background: var(--c); }
+  .chip .ic svg { width: 15px; height: 15px; }
+  .chip .lab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip .ct { margin-left: auto; flex: none; font: 600 12px var(--body); min-width: 20px; height: 20px; border-radius: 10px; border: 1px solid var(--border-strong); display: grid; place-items: center; background: var(--surface); padding: 0 5px; }
+  .chip:hover { background: var(--surface-hover); }
+  .chip.sub { height: 28px; padding-left: 22px; font-weight: 400; font-size: 15px; }
+  .chip.sub .ic { width: 22px; height: 22px; background: var(--surface); color: var(--c); border: 1.5px solid var(--c); border-radius: 5px; }
+  .chip.sub .ic svg { width: 12px; height: 12px; }
+  .chip.on { background: var(--c); color: #fff; }
+  .chip.on .ic { background: rgba(255,255,255,0.2); color: #fff; border-color: rgba(255,255,255,0.5); }
+  .chip.on .ct { background: #fff; color: var(--c); border-color: transparent; }
+  .chip.nowchip { border: 1.5px solid var(--orange-border); background: var(--orange-bg); color: var(--orange); font-weight: 700; height: 50px; margin-bottom: 6px; font-size: 16.5px; }
+  .chip.nowchip .lab { line-height: 1.15; }
+  .chip.nowchip .lab small { display: block; font: 500 12.5px var(--body); }
+  .chip.nowchip .ct { border: 0; background: var(--orange); color: #fff; font-size: 13px; }
+  .chip.nowchip.on { background: var(--orange); color: #fff; border-color: var(--orange); }
+  .chip.nowchip.on .ct { background: #fff; color: var(--orange); }
+  .rail hr { border: 0; border-top: 1px solid var(--border); margin: 6px 8px 7px; }
+
+  /* ---------- shared pieces ---------- */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 9px 14px 10px; position: relative; }
+  .card-h { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16.5px; min-height: 24px; margin-bottom: 2px; }
+  .card-h .gi { font-size: 15.5px; filter: grayscale(1); opacity: 0.6; }
+  .card-h .meta { margin-left: auto; font: 13.5px var(--mono); color: var(--text-dim); white-space: nowrap; }
+  .card-h .meta b { color: var(--text); font-weight: 600; }
+  .lbl { font: 600 13px var(--mono); letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
+  .mono { font-family: var(--mono); }
+  .dim { color: var(--text-dim); }
+  .btn { font: 500 14.5px var(--body); border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 6px 11px; color: var(--text); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .btn:hover { background: var(--surface-hover); }
+  .btn.primary { background: var(--orange); color: #fff; border-color: var(--orange); font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.07); background: var(--orange); }
+  .btn.brown { background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600; }
+  .btn.prompt { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); font-weight: 600; }
+  .btn.scan { background: var(--orange-bg); color: var(--orange); border-color: var(--orange-border); font-weight: 600; }
+  .btn.link { border: 0; background: none; text-decoration: underline; font-weight: 600; padding: 6px 4px; }
+  .btn.sm { font-size: 12.5px; padding: 4px 8px; }
+  .tag { font: 600 13px var(--body); padding: 2px 7px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+  .tag.red { color: var(--red); background: var(--red-bg); border-color: var(--red-border); }
+  .tag.orange { color: var(--orange); background: var(--orange-bg); border-color: var(--orange-border); }
+  .tag.green { color: var(--green); background: var(--green-bg); border-color: var(--green-border); }
+  .tag.blue { color: var(--blue); background: var(--blue-bg); border-color: var(--blue-border); }
+  .tag.purple { color: var(--purple); background: var(--purple-bg); border-color: var(--purple-border); }
+  .cb { width: 17px; height: 17px; flex: none; border: 1.5px solid var(--border-strong); border-radius: 3px; background: var(--surface); display: grid; place-items: center; padding: 0; }
+  .cb:hover { border-color: var(--text-dim); }
+  .cb.on { background: var(--green); border-color: var(--green); }
+  .cb.on::after { content: ''; width: 9px; height: 5px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px, -1px); }
+  .eyebrow { font: 700 12px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange); }
+  .view-h { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+  .view-h h2 { font-size: 39.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+  .view-h .sub { color: var(--text-dim); font-size: 15.5px; margin-top: 4px; }
+  .empty { padding: 18px; text-align: center; color: var(--text-dim); font-size: 14.5px; }
+
+  /* where-it-comes-from tags */
+  .src { display: none; }
+  body.sources .src { display: inline-flex; align-items: center; gap: 4px; font: 700 12.5px var(--mono); letter-spacing: 0.02em; padding: 2px 8px; border-radius: 10px; color: #fff; background: var(--sc); white-space: nowrap; }
+  .legend .src { display: inline-flex !important; font-size: 13px; padding: 3px 10px; }
+  .card-h .src { margin-left: auto; }
+  body.sources .card-h .meta { display: none; }
+  [data-src="notes"], .src.notes { --sc: var(--src-notes); }
+  [data-src="email"], .src.email { --sc: var(--src-email); }
+  [data-src="cal"], .src.cal { --sc: var(--src-cal); }
+  [data-src="app"], .src.app { --sc: var(--src-app); }
+  body.sources .src.notes, body.sources .src.app { color: #241a06; }
+  /* while labels are on, the 4 source colors are the only strong fills */
+  body.sources .seg button.on, body.sources .chip.on:not(.nowchip) { background: var(--text); border-color: var(--text); }
+  body.sources [data-src] { box-shadow: inset 4px 0 0 var(--sc), var(--shadow); background: color-mix(in srgb, var(--sc) 6%, var(--surface)); }
+  body.sources .nowcard[data-src] { box-shadow: inset 4px 0 0 var(--sc), var(--shadow-lg); }
+
+  /* ---------- Now card ---------- */
+  .nowcard { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--orange); border-radius: 10px; padding: 12px 22px 14px; box-shadow: var(--shadow-lg); animation: rise 0.28s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .nc-top { display: flex; align-items: center; gap: 10px; font: 600 13.5px var(--mono); color: var(--text-dim); }
+  .nc-top .eyebrow { font-size: 13.5px; }
+  .nc-top .due { margin-left: auto; font: 600 15px var(--body); color: var(--orange); }
+  .nc-top .navs { display: flex; gap: 6px; margin-left: 4px; }
+  .nc-top .navs .btn { padding: 1px 10px; font-size: 16px; }
+  .nc-title { display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; margin: 6px 0 9px; }
+  .nc-title .cb { width: 24px; height: 24px; border-width: 2px; border-color: var(--text-dim); }
+  .nc-fields { display: flex; gap: 34px; margin-bottom: 11px; }
+  .nc-fields .v { font-size: 16.5px; margin-top: 2px; }
+  .nc-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nc-foot { font-size: 14px; color: var(--text-dim); margin-left: auto; }
+  .nc-foot u { color: var(--text); }
+  .nowcard.big { padding: 20px 26px 22px; }
+  .nowcard.big .nc-title { font-size: 33px; margin: 10px 0 16px; }
+  .nowcard.big .nc-fields { flex-direction: column; gap: 12px; margin-bottom: 18px; }
+  .nowcard.big .nc-fields .v { font-size: 17.5px; }
+  .clear-card { display: flex; align-items: center; gap: 12px; font-size: 18.5px; font-weight: 600; color: var(--green); }
+
+  /* ---------- Today board ---------- */
+  .board { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.04fr) minmax(0, 1.18fr); gap: 14px; margin-top: 14px; align-items: start; }
+  .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .rt-row, .ndg, .wt-row, .am-row { display: flex; align-items: center; gap: 10px; padding: 5px 2px; font-size: 16px; }
+  .rt-row, .ndg, .wt-row, .am { border-bottom: 1px solid var(--surface-alt); }
+  .rt-row:last-child, .ndg:last-child, .wt-row:last-child, .am:last-child { border-bottom: 0; }
+  .rt-row.done .t { color: var(--text-faint); text-decoration: line-through; }
+  .dot-blue { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .ndg { align-items: flex-start; }
+  .ndg .cb { margin-top: 2px; }
+  .ndg b { font-weight: 600; }
+  .wt-row { gap: 8px; cursor: pointer; }
+  .wt-row .who { font-weight: 600; }
+  .wt-row .what { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wt-row .tag { margin-left: auto; font-size: 13px; }
+  .wt-more { font-size: 14.5px; color: var(--text-dim); padding: 0 2px 8px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  /* Around me: one line per app; click a line for its list */
+  .am-row { cursor: pointer; }
+  .am-row .gi { font-size: 16px; width: 22px; text-align: center; flex: none; }
+  .am-row .tx { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .am-row .rt { margin-left: auto; font-size: 13.5px; color: var(--text-dim); white-space: nowrap; flex: none; }
+  .am-row .rt.warn { color: var(--orange); font-weight: 600; }
+  .am-more { margin: 0 2px 8px 34px; font-size: 14.5px; animation: rise 0.2s ease; }
+  .am-more > div { display: flex; justify-content: space-between; gap: 10px; padding: 2px 0; }
+  .am-more > div span:last-child { color: var(--text-dim); white-space: nowrap; }
+  body.sources .am[data-src] { box-shadow: inset 4px 0 0 var(--sc); }
+  body.sources .am[data-src] .am-row { padding-left: 10px; }
+  .am-more > .hours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; margin: 2px 0 4px; }
+  .hours span { display: block; font: 600 13px var(--mono); text-align: center; padding: 4px 0; border-radius: 3px; color: #4a4a3a; }
+  .hours small { display: block; font: 400 12px var(--mono); color: var(--text-faint); text-align: center; }
+
+  /* calendar list */
+  .seg { display: inline-flex; gap: 4px; }
+  .seg button { font: 600 13px var(--mono); border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-dim); border-radius: 4px; padding: 2px 9px; }
+  .seg button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .ev { display: grid; grid-template-columns: 84px 1fr; align-items: stretch; gap: 8px; margin-top: 4px; }
+  .ev .tm { font: 13px var(--mono); color: var(--text-dim); text-align: right; padding-top: 6px; white-space: nowrap; }
+  .ev .bx { border-left: 3px solid var(--k); background: var(--kb); border-radius: 0 5px 5px 0; padding: 4px 10px; display: flex; align-items: center; gap: 8px; font-size: 16px; min-height: 30px; }
+  .ev.past .bx { opacity: 0.8; }
+  .ev.nowev .bx { box-shadow: 0 0 0 1.5px var(--orange); font-weight: 600; }
+  .ev.nowev .tm { color: var(--orange); font-weight: 600; }
+  .k-work { --k: var(--blue); --kb: var(--blue-bg); }
+  .k-personal { --k: var(--green); --kb: var(--green-bg); }
+  .k-family { --k: var(--red); --kb: var(--red-bg); }
+  .k-solo { --k: #38a169; --kb: var(--green-bg); }
+  .k-community { --k: #b7791f; --kb: var(--orange-bg); }
+  .nowtag { font: 700 12px var(--mono); color: #fff; background: var(--orange); padding: 1px 6px; border-radius: 3px; letter-spacing: 0.05em; }
+
+  /* inbox / prepared replies */
+  .ib { padding: 7px 0; border-bottom: 1px solid var(--surface-alt); }
+  .ib:last-child { border-bottom: 0; }
+  .ib-l1 { font-size: 16px; line-height: 1.3; }
+  .ib-l1 b { font-weight: 600; }
+  .ib-l2 { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; color: var(--green); white-space: nowrap; }
+  .ib-l2 .drafted { color: var(--purple); font-weight: 600; }
+  .ib-l2 .btn { margin-left: auto; }
+  .svc { font: 700 12.5px var(--mono); padding: 1px 6px; border-radius: 3px; flex: none; letter-spacing: 0.03em; }
+  .svc.gmail { background: #fde8e6; color: #b3261e; }
+  .svc.outlook { background: var(--blue-bg); color: var(--blue); }
+  [data-theme="dark"] .svc.gmail { background: #4a2523; color: #f2b8b5; }
+  .draft { margin-top: 12px; background: var(--paper); border: 1px solid var(--paper-border); border-radius: 8px; padding: 14px 18px; font-size: 18px; line-height: 1.5; }
+  .draft small { display: block; margin-top: 10px; font: 600 12.5px var(--mono); color: var(--purple); letter-spacing: 0.05em; }
+
+  /* ---------- meetings ---------- */
+  .snz { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .snz > div { display: flex; align-items: center; gap: 8px; border: 1.5px solid var(--c); border-radius: 22px; padding: 4px 6px 4px 14px; font-weight: 600; font-size: 14.5px; color: var(--c); }
+  .snz select, .snz .btn { font: 500 13px var(--body); border: 1px solid var(--border); background: var(--surface); border-radius: 14px; padding: 4px 10px; color: var(--text); }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .week .dn { font: 600 12px var(--mono); color: var(--text-faint); text-align: center; letter-spacing: 0.08em; }
+  .day { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; min-height: 420px; padding: 8px; display: flex; flex-direction: column; gap: 6px; }
+  .day.today { border: 2px solid var(--orange); }
+  .day.past { background: transparent; }
+  .day-h { display: flex; justify-content: space-between; align-items: center; font: 600 12.5px var(--body); color: var(--text-dim); }
+  .day.today .day-h { color: var(--text); }
+  .mt { border: 1px solid var(--border); border-left: 3px solid var(--k); background: var(--kb); border-radius: 5px; padding: 5px 8px; text-align: left; width: 100%; font-size: 14px; line-height: 1.3; }
+  .mt:hover { filter: brightness(0.98); box-shadow: var(--shadow-lg); }
+  .mt .tm { display: block; font: 600 12px var(--mono); color: var(--k); margin-bottom: 2px; }
+  .mt .pr { display: inline-block; margin-top: 4px; font: 700 12px var(--mono); letter-spacing: 0.05em; color: var(--purple); }
+  .day.past .mt { opacity: 0.5; }
+  .bdg { min-width: 18px; height: 18px; border-radius: 9px; background: var(--badge); color: #fff; font: 700 12px var(--body); display: inline-grid; place-items: center; }
+
+  /* ---------- feeds ---------- */
+  .tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+  .tabs button { background: none; border: 0; padding: 8px 2px 10px; font-size: 15.5px; color: var(--text-dim); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs button.on { color: var(--text); font-weight: 600; border-bottom-color: var(--orange); }
+  .cov { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .cov > div { display: flex; align-items: center; gap: 12px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; }
+  .cov .lg { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: #fff; font: 700 14.5px var(--body); flex: none; }
+  .cov .nm { font-weight: 600; font-size: 15px; }
+  .cov .st { font: 12px var(--mono); color: var(--text-dim); }
+  .cov .ok { margin-left: auto; font: 12px var(--mono); color: var(--text-dim); }
+  .cov > div.bad { background: var(--red-bg); border-color: var(--red-border); grid-column: 1 / -1; }
+  .cov > div.bad .st, .cov > div.bad .ok { color: var(--red); }
+  .att { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--orange); border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; box-shadow: var(--shadow); transition: opacity 0.3s, transform 0.3s; }
+  .att.gone { opacity: 0; transform: translateX(30px); }
+  .att .src-line { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; margin-bottom: 6px; padding-right: 96px; }
+  .att .src-line .when { margin-left: auto; font: 12px var(--mono); color: var(--text-dim); font-weight: 400; }
+  .att h4 { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .att p { font-size: 15.5px; color: var(--text); }
+  .sugg { display: flex; align-items: center; gap: 12px; margin-top: 10px; background: var(--surface-alt); border-radius: 6px; padding: 6px 8px 6px 12px; }
+  .sugg .lbl { color: var(--accent); border-right: 1px solid var(--border); padding-right: 12px; }
+  .sugg span { font-weight: 600; font-size: 15px; }
+  .sugg .btn { margin-left: auto; }
+
+  /* ---------- agents / system tiles ---------- */
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 8px; padding: 10px 12px; }
+  .tile b { display: block; font-size: 26.5px; font-weight: 600; line-height: 1.1; }
+  .tile span { font: 600 12px var(--mono); letter-spacing: 0.08em; color: var(--text-dim); text-transform: uppercase; }
+  .agents { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .agent { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--c); border-radius: 10px; padding: 16px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 9px; }
+  .ag-top { display: flex; gap: 12px; align-items: center; }
+  .avatar { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-size: 24px; background: var(--surface-alt); border: 1px solid var(--border); }
+  .ag-top h4 { font-size: 21px; font-weight: 600; line-height: 1.15; }
+  .ag-top .role { font: 600 12px var(--mono); color: var(--c); }
+  .ag-state { display: flex; gap: 8px; align-items: center; font: 12px var(--mono); color: var(--text-dim); }
+  .ag-state .tag { font: 700 12px var(--mono); letter-spacing: 0.05em; }
+  .ag-lane { border-top: 1px solid var(--surface-alt); padding-top: 8px; font-size: 14.5px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chips span { font: 12px var(--mono); border: 1px solid var(--border); border-radius: 10px; padding: 2px 8px; color: var(--text-dim); }
+  .ag-cur { background: var(--surface-alt); border-radius: 6px; padding: 8px 12px; font-size: 14px; color: var(--text-dim); }
+  .ag-cur .lbl { color: var(--text); display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+  .ag-cur .lbl i { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); display: block; }
+  .ag-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+  .ag-btns .btn { justify-content: center; }
+  .checks .ck { display: grid; grid-template-columns: 16px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 2px; border-bottom: 1px solid var(--surface-alt); font-size: 15px; }
+  .checks .ck:last-child { border-bottom: 0; }
+  .ck .st { width: 9px; height: 9px; border-radius: 50%; }
+  .ck .mono { font-size: 12px; color: var(--text-dim); }
+
+  /* ---------- domain cockpit ---------- */
+  .pc { background: var(--paper); border: 1px solid var(--paper-border); border-radius: 10px; padding: 12px 16px 12px; margin-bottom: 12px; box-shadow: 0 1px 1px rgba(44,34,20,0.08), 0 3px 8px rgba(44,34,20,0.08); }
+  .pc-h { display: flex; align-items: center; gap: 10px; }
+  .pc-h h4 { font-size: 17.5px; font-weight: 600; }
+  .pc-h .st { margin-left: auto; font: 12.5px var(--mono); color: var(--accent); text-align: right; }
+  .pc-h .st small { display: block; font-size: 12px; color: var(--text-faint); }
+  .headline { margin: 10px 0; background: var(--surface); border: 1px solid var(--paper-border); border-radius: 8px; padding: 9px 14px; font-weight: 600; font-size: 16.5px; display: flex; align-items: center; gap: 8px; }
+  .headline .r { margin-left: auto; font: 12px var(--mono); color: var(--accent); font-weight: 500; }
+  .path { display: flex; align-items: stretch; gap: 6px; }
+  .path .step { flex: 1; min-width: 0; border: 1px solid var(--paper-border); border-radius: 7px; padding: 8px 10px; font-size: 14px; color: var(--text-faint); display: flex; gap: 7px; align-items: flex-start; background: transparent; }
+  .path .step.done { color: var(--text-faint); }
+  .path .step.cur { flex: 1.6; border: 1.5px solid var(--accent); background: var(--surface); color: var(--text); font-weight: 600; font-size: 15px; }
+  .path .step .who { display: block; font: 400 12px var(--mono); color: var(--text-dim); margin-top: 3px; }
+  .path .arr { align-self: center; color: var(--text-faint); font-size: 12px; }
+  .path .ico { flex: none; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 12px; margin-top: 1px; }
+  .path .step.done .ico { background: #48876a; border-color: #48876a; color: #fff; }
+  .path .step.cur .ico { border-color: var(--text); }
+  .path .step.cur .ico::after { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--text); }
+  .pc-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .pc-btns .btn { font-size: 13px; padding: 4px 9px; }
+  .pc-more { font: 600 12px var(--mono); letter-spacing: 0.08em; color: var(--text-dim); margin-top: 10px; background: none; border: 0; padding: 0; }
+  .pc-detail { display: none; margin-top: 8px; font-size: 14px; color: var(--text-dim); border-top: 1px dashed var(--paper-border); padding-top: 8px; }
+  .pc.open .pc-detail { display: block; }
+  .pc-detail div { padding: 2px 0; }
+  .dom-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  .task { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--surface-alt); font-size: 15px; }
+  .task:last-child { border-bottom: 0; }
+  .task .due { margin-left: auto; font: 12px var(--mono); color: var(--text-dim); white-space: nowrap; }
+  .task.done .t { color: var(--text-faint); text-decoration: line-through; }
+  .wkend { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  .wkend .dcol { display: flex; flex-direction: column; gap: 5px; }
+  .wkend .dcol > b { font: 600 12px var(--mono); color: var(--text-dim); letter-spacing: 0.06em; }
+  .spark { margin-top: 8px; }
+  .domcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .domcard { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 8px; padding: 12px 14px; text-align: left; }
+  .domcard:hover { box-shadow: var(--shadow-lg); }
+  .domcard h4 { display: flex; align-items: center; gap: 8px; font-size: 17.5px; font-weight: 600; }
+  .domcard p { font-size: 14.5px; color: var(--text-dim); margin-top: 6px; }
+
+  /* ---------- todoist / journal / weekly ---------- */
+  .td { display: flex; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px solid var(--surface-alt); font-size: 15.5px; transition: opacity 0.3s, transform 0.3s; }
+  .td.gone { opacity: 0; transform: translateX(30px); }
+  .td .acts { margin-left: auto; display: flex; gap: 6px; }
+  .td .flag { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--red); }
+  .jr textarea { width: 100%; min-height: 90px; border: 1px solid var(--border); border-radius: 6px; padding: 10px 12px; font: 15.5px/1.5 var(--body); background: var(--surface); color: var(--text); resize: vertical; margin: 8px 0; }
+  .entry { padding: 10px 0; border-bottom: 1px solid var(--surface-alt); font-size: 15px; }
+  .entry .lbl { display: block; margin-bottom: 3px; }
+  .streak { display: flex; gap: 3px; margin-top: 8px; }
+  .streak i { width: 14px; height: 14px; border-radius: 3px; background: #8fcfa6; display: block; }
+  .streak i.lt { background: #c6ead3; }
+  .streak i.off { background: var(--surface-alt); }
+  .prog { height: 6px; border-radius: 3px; background: var(--surface-alt); overflow: hidden; margin: 8px 0 4px; }
+  .prog i { display: block; height: 100%; background: var(--green); transition: width 0.3s; }
+  .wr-sec { margin-top: 10px; }
+  .wr-sec h5 { font-size: 14.5px; font-weight: 600; margin-bottom: 2px; }
+
+  /* ---------- toast / modal / overlays ---------- */
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: #2c2825; color: #fbf7ec; padding: 11px 18px; border-radius: 10px; font-size: 16px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; z-index: 50; box-shadow: 0 8px 24px rgba(0,0,0,0.2); max-width: 900px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .scrim { position: fixed; inset: 0; background: rgba(28,24,20,0.42); display: none; align-items: center; justify-content: center; z-index: 40; }
+  .scrim.show { display: flex; }
+  .modal { background: var(--surface); border-radius: 12px; width: min(760px, 92%); padding: 22px 26px; box-shadow: 0 20px 50px rgba(0,0,0,0.25); animation: rise 0.2s ease; }
+  .modal h3 { font-size: 22px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+  .modal .sub { color: var(--text-dim); font-size: 15px; margin-top: 4px; }
+  .prompt-box { margin-top: 14px; padding: 14px 16px; border-radius: 8px; background: #2c2825; color: #fbf7ec; font: 16.5px/1.55 var(--mono); }
+  .modal .foot { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .modal .foot .ok { color: var(--green); font-size: 15px; font-weight: 600; }
+  .modal .foot .btn { margin-left: auto; }
+  .modal ul { margin: 12px 0 0 18px; font-size: 16px; line-height: 1.6; }
+  .overlay { position: fixed; inset: 0; background: var(--bg); z-index: 45; display: none; flex-direction: column; }
+  .overlay.show { display: flex; }
+  .ov-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 22px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .ov-top .ttl { text-align: center; font-weight: 600; font-size: 18.5px; }
+  .ov-top .ttl small { display: block; font: 600 12px var(--mono); letter-spacing: 0.12em; color: var(--accent); }
+  .ov-top .keys { justify-self: end; font: 12px var(--mono); color: var(--text-dim); }
+  .ov-body { flex: 1; display: flex; align-items: center; justify-content: center; padding: 30px; }
+  .wrapcard { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 36px 44px; width: min(720px, 92%); text-align: center; box-shadow: var(--shadow-lg); animation: rise 0.3s ease; }
+  .wrapcard .em { font-size: 50.5px; line-height: 1; }
+  .wrapcard .lbl { margin: 18px 0 8px; color: var(--accent); letter-spacing: 0.16em; }
+  .wrapcard h3 { font-size: 33px; font-weight: 600; letter-spacing: -0.01em; }
+  .wrapcard p { color: var(--text-dim); font-size: 16.5px; margin: 10px 0 22px; }
+  .wrapcard .list { text-align: left; margin: 0 auto 22px; max-width: 520px; }
+  .wrapcard .list .task { font-size: 16px; }
+  .picks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+  .picks button { border: 1.5px solid var(--border-strong); background: var(--surface); border-radius: 20px; padding: 7px 14px; font-size: 15.5px; }
+  .picks button.on { border-color: var(--accent); background: var(--paper); font-weight: 600; }
+  .wdots { display: flex; gap: 6px; justify-content: center; margin-top: 6px; }
+  .wdots i { width: 7px; height: 7px; border-radius: 50%; background: var(--border-strong); display: block; }
+  .wdots i.on { background: var(--accent); }
+  .focus-ov { background: #23201c; color: #f3ece0; }
+  .focus-ov .ov-top { background: #2a2622; border-color: #3a3530; }
+  .focus-ov .ov-top .keys, .focus-ov .ov-top .ttl small { color: #c9a77c; }
+  .focus-ov .ov-top .btn { background: transparent; color: #f3ece0; border-color: #4a443c; }
+  .fc { text-align: center; max-width: 900px; }
+  .fc .lbl { color: #c9a77c; letter-spacing: 0.16em; }
+  .fc h3 { font-size: 48.5px; font-weight: 600; letter-spacing: -0.02em; margin: 14px 0 6px; line-height: 1.15; }
+  .fc p { color: #b8ad9e; font-size: 17.5px; }
+  .timer { font: 500 97px var(--mono); margin: 26px 0 22px; letter-spacing: 0.02em; }
+  .fc .btns { display: flex; gap: 10px; justify-content: center; }
+  .fc .btn { background: transparent; color: #f3ece0; border-color: #5a5249; font-size: 16.5px; padding: 9px 18px; }
+  .fc .btn.primary { background: var(--orange); border-color: var(--orange); }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div>
+    <div class="mh-date">Wednesday evening</div>
+    <div class="mh-title"><h1>Chief of Staff</h1><span class="madeup">Demo data</span></div>
+  </div>
+  <div class="mh-right">
+    <div class="mh-tools">
+      <button class="pill src-btn" data-act="sources" title="Label each panel with where it comes from (S)">Where it comes from</button>
+      <button class="pill icon" data-act="focus" title="Focus mode">&#9678;</button>
+      <button class="pill icon" data-act="theme" title="Dark mode">&#9790;</button>
+      <button class="pill icon" data-act="reset" title="Reset the demo">&#8635;</button>
+    </div>
+    <div class="mh-meta"><span class="pulse"></span><span>Rebuilt <span id="rebuilt">6:55 p.m.</span> from my notes, email, and calendars</span></div>
+    <div class="legend">
+      <span class="src notes">&#128193; Notes folder</span><span class="arrow">+</span>
+      <span class="src email">&#9993; Gmail + Outlook</span><span class="arrow">+</span>
+      <span class="src cal">&#128197; Calendars</span><span class="arrow">+</span>
+      <span class="src app">&#9881;&#65038; Other apps</span><span class="arrow">&rarr; one page, every 30 minutes</span>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="Areas"></nav>
+  <main class="detail" id="detail"></main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="scrim" id="scrim"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<div class="overlay" id="wrap" role="dialog" aria-label="Daily Wrap"></div>
+<div class="overlay focus-ov" id="focus" role="dialog" aria-label="Focus mode"></div>
+
+<script>
+/* ===================== icons (24x24 line icons) ===================== */
+const IC = {
+  bolt: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  rss: '<path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>',
+  book: '<path d="M2 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h8z"/>',
+  checksq: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  agents: '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 16M12 11.5l5.5 4.5"/>',
+  briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+  users: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/>',
+  pen: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+  home: '<path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+  clip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/>',
+  sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+  sunset: '<path d="M17 18a5 5 0 0 0-10 0M12 9V2M4.2 10.2l1.4 1.4M1 18h2M21 18h2M18.4 11.6l1.4-1.4M23 22H1M16 5l-4 4-4-4"/>',
+  plane: '<path d="M2 16l20-6-20-6 4 6-4 6zM6 10h8"/>',
+  send: '<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+  grid: '<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',
+  trend: '<path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+  chart: '<path d="M3 3v18h18"/><path d="M8 17v-5M13 17V8M18 17v-9"/>',
+  gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  wrench: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+  cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+  star: '<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+};
+const svg = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n] || ''}</svg>`;
+const SRC = {
+  notes: '&#128193; Notes', email: '&#9993; Gmail + Outlook', cal: '&#128197; Calendars', app: '&#9881;&#65038; Other apps',
+};
+const src = (k, label) => `<span class="src ${k}">${label || SRC[k]}</span>`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/* ===================== made-up data ===================== */
+const NOW_ITEMS = [
+  { id: 'n1', title: 'Confirm Friday’s dentist appointment', due: 'due today', domain: 'Personal',
+    fields: [['Reply drafted', '“Hi, confirming Friday at 8:30. See you then.”'], ['From', 'The dentist’s office, by email, Nov 30']],
+    primary: { label: 'Open draft in Gmail', act: 'dentist-draft' },
+    prompt: 'Find the dentist’s email from Nov 30 and the confirmation I drafted. Show me the draft; don’t send it.',
+    context: 'Health', srcs: ['notes', 'email'] },
+  { id: 'n2', title: 'Find an owner for the bakery ask', due: 'no owner yet', domain: 'Community',
+    fields: [['Agreed', 'Ask the bakery on Main Street about desserts'], ['For', 'Spring fundraiser, Mar 13']],
+    primary: { label: 'Hand to an agent', act: 'prompt' },
+    prompt: 'Draft a short email to the bakery on Main Street asking whether they’d donate desserts for our March 13 fundraiser. Save it as a draft for me to review; don’t send it.',
+    context: 'Spring fundraiser', srcs: ['notes'] },
+  { id: 'n3', title: 'Renew the car registration', due: 'due Fri · repeats yearly', domain: 'Home',
+    fields: [['Cost', '$68, online'], ['Ready', 'Emissions test passed Nov 21 ✓']],
+    primary: { label: 'Open the renewal page', act: 'registration' },
+    prompt: 'Check that my emissions test is on file and open the state’s renewal page. Stop before payment; paying is my click.',
+    context: 'Car', srcs: ['notes'] },
+];
+
+const ROUTINES = [
+  ['r1', 'Plan the day', true], ['r2', 'Walk', true], ['r3', 'Inbox to zero', false], ['r4', 'Stretch', false],
+];
+
+const NUDGES = [
+  ['g1', 'Tell neighbors about <b>leaf pickup</b>?'],
+  ['g2', '<b>$4,800</b> renewal: keep or switch?'],
+  ['g3', 'Try the new taco place Friday?'],
+];
+
+const WAITING = [
+  { id: 'w1', who: 'Sam', what: 'raffle permit', tag: 'due today', tone: 'red', note: 'From last meeting’s note: Sam owes an answer on the permit today.' },
+  { id: 'w3', who: 'Priya', what: 'venue deposit', tag: 'by Fri', tone: '', note: 'Priya pays the venue deposit by Friday; the receipt goes in the project note.' },
+  { id: 'w4', who: 'Luis', what: 'sponsor letter', tag: 'by Mon', tone: '', note: 'Luis drafts the sponsor letter; I review it Monday.' },
+];
+
+const INBOX = [
+  { id: 'i1', svc: 'gmail', from: 'Jordan Ellis', subj: 'A question for Wednesday', state: 'Drafted, not sent', drafted: true },
+  { id: 'i2', svc: 'gmail', from: 'School office', subj: 'Early dismissal Friday', state: 'Added to the family calendar' },
+  { id: 'i3', svc: 'outlook', from: 'Finance team', subj: 'Budget review now Thu', state: 'Calendar updated' },
+];
+
+const CAL = {
+  today: [
+    { tm: '10 a.m.', t: 'Vendor call', cal: 'Work', k: 'work', past: true },
+    { tm: '12:30 p.m.', t: 'Lunch + a walk', cal: 'Personal', k: 'personal', past: true },
+    { tm: '3:15 p.m.', t: 'School pickup', cal: 'Family', k: 'family', past: true },
+    { tm: '5:15 p.m.', t: 'Setup at Skewed Orbit', cal: 'Personal', k: 'personal', past: true },
+    { tm: '7 p.m.', t: 'Ivy+ AI Demo Night', cal: 'Personal', k: 'personal', now: true },
+  ],
+  tomorrow: [
+    { tm: '7:45 a.m.', t: 'School drop-off', cal: 'Family', k: 'family' },
+    { tm: '9:30 a.m.', t: 'Q1 budget review · prep ready', cal: 'Work', k: 'work' },
+    { tm: '12 p.m.', t: 'Lunch with Dana', cal: 'Personal', k: 'personal' },
+    { tm: '4 p.m.', t: 'Piano lesson', cal: 'Family', k: 'family' },
+    { tm: '6:30 p.m.', t: 'Soccer practice', cal: 'Family', k: 'family' },
+  ],
+};
+
+/* Around me: one line per app; a click opens its list. src marks where each line comes from. */
+const AROUND = [
+  { id: 'weather', icon: '&#127769;', text: '57°, clear tonight', rt: 'low 41°', src: 'app',
+    more: [['Tomorrow', '63°, sunny'], ['Sunset tomorrow', '5:31 p.m.']] },
+  { id: 'packages', icon: '&#128230;', text: 'Running shoes', rt: 'arrive today', src: 'app',
+    more: [['Running shoes', 'out for delivery'], ['Printer ink', 'arrives Fri'], ['Desk lamp', 'delivered Mon']] },
+  { id: 'library', icon: '&#128218;', text: 'Renew 2 library books', rt: 'due Fri', warn: true, src: 'app',
+    more: [['The Overstory', 'due Fri · renewable'], ['Project Hail Mary', 'due Fri · renewable'], ['Hold ready: Lessons in Chemistry', 'pick up by Tue']] },
+  { id: 'flights', icon: '&#9992;&#65039;', text: 'ATL → Savannah, $118', rt: 'Sat–Sun', src: 'app',
+    more: [['ATL → Asheville', '$142'], ['ATL → New Orleans', '$156'], ['Checked', '6:30 p.m.']] },
+  { id: 'meals', icon: '&#127869;&#65039;', text: 'Use the spinach', rt: 'by Fri', warn: true, src: 'app',
+    more: [['Tonight', 'leftovers (Demo Night)'], ['Thursday', 'tacos'], ['Friday', 'pizza night']] },
+];
+
+const HOURS = [['7p', 56], ['8p', 53], ['9p', 51], ['10p', 49], ['11p', 47], ['12a', 45]];
+
+const DOMAINS = {
+  work: { label: 'Work', icon: 'briefcase', c: '#3f9a8c', subs: [['clients', 'Clients', 'grid'], ['sales', 'Sales', 'trend'], ['dashboards', 'Dashboards', 'chart']] },
+  community: { label: 'Community', icon: 'users', c: '#c0922f', subs: [['fundraiser', 'Fundraiser', 'star'], ['neighborhood', 'Neighborhood', 'pin']] },
+  personal: { label: 'Personal', icon: 'pen', c: '#b8714f', subs: [['outreach', 'Outreach', 'send'], ['travel', 'Travel', 'plane'], ['weekend', 'Weekend', 'calendar']] },
+  family: { label: 'Family', icon: 'heart', c: '#a35583', subs: [['school', 'School', 'cap']] },
+  home: { label: 'Home', icon: 'home', c: '#5f9650', subs: [['donations', 'Donations', 'gift'], ['repairs', 'Repairs', 'wrench']] },
+};
+
+const PROJECTS = [
+  { id: 'p1', d: 'community', s: 'fundraiser', title: 'Spring fundraiser · Mar 13', st: '&#9997;&#65039; your move', of: '3 of 5',
+    headline: 'Your move: find an owner for the bakery ask', hr: 'from tonight’s call',
+    steps: [['Pick the date', 'committee'], ['Book the venue', 'Priya · deposit Fri'], ['Find a dessert sponsor', 'no owner yet'], ['Raffle permit', 'Sam · due today'], ['Sponsor letters', 'Luis · Mon']], cur: 2,
+    log: ['Dec 2 · Committee call: everything has an owner but the bakery', 'Nov 18 · Sam took the raffle permit', 'Nov 24 · Venue held for Mar 13'] },
+  { id: 'p2', d: 'home', s: 'repairs', title: 'Porch repair', st: '&#9203; waiting', of: '2 of 4',
+    headline: 'Nudge drafted for the contractor · send when ready', hr: '8 days waiting',
+    steps: [['Photos to 2 contractors', 'Nov 24'], ['Waiting for the quote', 'contractor · 8 days'], ['Pick a contractor', 'me'], ['Schedule the work', 'before Jan']], cur: 1,
+    log: ['Dec 2 · Nudge drafted in Gmail, not sent', 'Nov 27 · First contractor quoted $1,900', 'Nov 24 · Photos sent'] },
+  { id: 'p3', d: 'work', s: 'clients', title: 'Q1 budget review', st: '&#128564; nothing until Thursday', of: '2 of 4',
+    headline: 'Nothing for you until Thursday at 9:30', hr: 'prep note ready',
+    steps: [['Pull last year’s numbers', 'done Mon'], ['Prep note', 'ready'], ['Review meeting', 'Thu 9:30'], ['Send the summary', 'Fri']], cur: 2,
+    log: ['Dec 2 · Meeting moved to Thursday (Outlook); calendar updated', 'Dec 1 · Prep note drafted from last year’s numbers'] },
+  { id: 'p4', d: 'work', s: 'sales', title: 'Scheduling software renewal ($4,800)', st: '&#129302; agent working', of: '2 of 4',
+    headline: 'An agent is comparing 2 alternatives · due 8 p.m.', hr: 'auto-renews Dec 15',
+    steps: [['Renewal notice', 'Nov 28'], ['Compare 2 alternatives', 'research agent'], ['Decide', 'me · by Dec 14'], ['Renew or switch', 'Dec 15']], cur: 1,
+    log: ['Dec 2 · Research agent started; contacts no one', 'Nov 28 · Renewal notice: $4,800 a year'] },
+  { id: 'p5', d: 'personal', s: 'travel', title: 'Spring break trip', st: '&#128064; watching fares', of: '2 of 4',
+    headline: 'Fares are low this weekend: ATL → Savannah, $118', hr: 'checked 6:30 p.m.',
+    steps: [['Pick dates', 'Mar 21–28'], ['Watch fares', 'flight watcher'], ['Book lodging', 'me'], ['Packing list', 'agent']], cur: 1,
+    log: ['Dec 2 · Fare dropped $34 since Monday', 'Nov 20 · Dates set'] },
+  { id: 'p6', d: 'personal', s: 'outreach', title: 'Coffee with 3 old colleagues', st: '&#9997;&#65039; your move', of: '2 of 3',
+    headline: 'Your move: pick a time with Morgan', hr: '1 of 3 booked',
+    steps: [['List the 3', 'done'], ['Book the coffees', '1 of 3 booked'], ['Send thank-yous', 'after each']], cur: 1,
+    log: ['Dec 1 · Coffee with Casey booked for Dec 9'] },
+  { id: 'p7', d: 'family', s: 'school', title: 'Winter concert', st: '&#128564; nothing until Monday', of: '2 of 3',
+    headline: 'Nothing for you until Monday', hr: 'Dec 10, 6 p.m.',
+    steps: [['Date on the calendar', 'done'], ['Concert outfit', 'Mon'], ['Seats for the grandparents', 'Tue']], cur: 1,
+    log: ['Nov 30 · Concert added to the family calendar'] },
+  { id: 'p8', d: 'home', s: 'donations', title: 'Year-end giving', st: '&#9997;&#65039; your move', of: '2 of 3',
+    headline: 'Your move: give to the food bank', hr: 'by Dec 31',
+    steps: [['Pick 3 charities', 'done'], ['Give and file receipts', '2 of 3 filed'], ['Note it for taxes', 'Jan']], cur: 1,
+    log: ['Nov 29 · 2 receipts filed in the notes folder'] },
+  { id: 'p9', d: 'community', s: 'neighborhood', title: 'Leaf pickup', st: '&#9997;&#65039; your move', of: '1 of 2',
+    headline: 'Your move: text the neighbors', hr: 'moved to Monday',
+    steps: [['Tell the neighbors', 'me · tonight'], ['Bins out Sunday night', 'Sun']], cur: 0,
+    log: ['Dec 2 · City feed: leaf pickup moved to Monday'] },
+];
+
+const TASKS = [
+  ['t1', 'work', 'clients', 'Send the team the Thursday agenda', 'Thu'],
+  ['t2', 'work', 'sales', 'Follow up with 2 leads from the conference', 'Fri'],
+  ['t3', 'work', 'dashboards', 'Check the weekly numbers', 'Fri'],
+  ['t4', 'community', 'fundraiser', 'Review Luis’s sponsor letter', 'Mon'],
+  ['t5', 'community', 'neighborhood', 'Bins out Sunday night', 'Sun'],
+  ['t6', 'personal', 'outreach', 'Thank-you note to Casey', 'today'],
+  ['t7', 'personal', 'weekend', 'Pack the hiking bag', 'Sat'],
+  ['t8', 'family', 'school', 'Sign the field trip slip', 'Thu'],
+  ['t9', 'home', 'repairs', 'Replace the porch light bulb', 'Sat'],
+  ['t10', 'home', 'donations', 'Drop off the coat drive bag', 'Sat'],
+];
+
+const WEEK = [
+  { d: 'SUN', n: 29, past: true, ev: [] },
+  { d: 'MON', n: 30, past: true, ev: [['9:30 a.m.', 'Team planning', 'work'], ['4 p.m.', 'Fundraiser committee', 'community']] },
+  { d: 'TUE', n: 1, past: true, ev: [['11 a.m.', 'Client check-in', 'work'], ['3 p.m.', 'Design review', 'work'], ['7 p.m.', 'Committee meeting', 'community']] },
+  { d: 'WED', n: 2, today: true, ev: [['8:30 a.m.', 'Team check-in', 'work'], ['10 a.m.', 'Vendor call', 'work'], ['12:30 p.m.', 'Lunch + a walk', 'solo'], ['5:15 p.m.', 'Setup at Skewed Orbit', 'personal'], ['7 p.m.', 'Ivy+ AI Demo Night', 'personal']] },
+  { d: 'THU', n: 3, badge: 2, ev: [['9:30 a.m.', 'Q1 budget review', 'work', 'q1'], ['12 p.m.', 'Lunch with Dana', 'personal'], ['4 p.m.', 'Fundraiser committee call', 'community', 'fund']] },
+  { d: 'FRI', n: 4, badge: 1, ev: [['8:30 a.m.', 'Dentist', 'personal'], ['11 a.m.', '1:1 with Casey', 'work', 'one'], ['12:30 p.m.', 'Early dismissal', 'family']] },
+  { d: 'SAT', n: 5, ev: [['9 a.m.', 'Farmers market', 'personal'], ['2 p.m.', 'Hike at the river', 'personal']] },
+];
+const PREP = {
+  q1: { title: 'Q1 budget review · Thu 9:30', lines: ['Last year: 4% under budget; software costs up 12%', 'Ask: hold travel flat, move $5,000 to training', 'Decide: the scheduling software renewal ($4,800)', 'Bring: the one-page summary (drafted, in the notes)'] },
+  fund: { title: 'Fundraiser committee call · Thu 4:00', lines: ['Sam: raffle permit (was due today)', 'Priya: venue deposit, Friday', 'Luis: sponsor letter draft, Monday', 'Open: who asks the bakery about desserts?'] },
+  one: { title: '1:1 with Casey · Fri 11:00', lines: ['Celebrate: the client renewal', 'Ask: what’s slowing the new reports down?', 'Agree: 1 goal for January'] },
+};
+
+const AGENTS = [
+  { name: 'Wren', role: 'Inbox drafter', em: '&#128038;', c: '#2b6cb0', state: ['LIVE', 'green'], how: 'Gmail and Outlook drafts', vibe: 'Warm, brief, and never sends anything.',
+    lane: 'Drafts replies in my voice from my writing notes. I review and send.', chips: ['Gmail drafts', 'Outlook drafts', 'Voice notes'], cur: 'Drafted Jordan’s reply · waiting for my review' },
+  { name: 'Otis', role: 'Errand runner', em: '&#129529;', c: '#5f9650', state: ['LIVE', 'green'], how: 'household text line', vibe: 'Practical, spare, and careful with money.',
+    lane: 'Groceries, returns, and library renewals. Checkout is always my click.', chips: ['Grocery cart', 'Returns', 'Library renewals'], cur: 'Cart ready: 14 items · checkout is mine' },
+  { name: 'Mabel', role: 'Researcher', em: '&#128269;', c: '#7c3aed', state: ['WORKING', 'blue'], how: 'started 6:40 p.m.', vibe: 'Thorough, sourced, and contacts no one.',
+    lane: 'Compares options and writes a one-page summary with sources.', chips: ['Vendor comparisons', 'One-page summaries'], cur: 'Scheduling software: comparing 2 alternatives · due 8 p.m.' },
+  { name: 'Juno', role: 'Calendar keeper', em: '&#128197;', c: '#c05621', state: ['PAUSED', ''], how: 'paused for Demo Night', vibe: 'Protective of focus time.',
+    lane: 'Spots conflicts across 3 calendars and holds time for prep.', chips: ['Conflicts', 'Prep holds', 'Travel time'], cur: 'Paused until tomorrow 7 a.m.' },
+];
+
+const CHECKS = [
+  ['ok', 'Heartbeat: rebuilds this page', 'every 30 min', '6:55 p.m.'],
+  ['ok', 'Email scan: Gmail + Outlook', 'every 30 min', '6:55 p.m.'],
+  ['ok', 'Calendar sync: 3 calendars', 'every 30 min', '6:55 p.m.'],
+  ['ok', 'Notes folder: tasks, waiting-fors, projects', 'every 30 min', '6:55 p.m.'],
+  ['ok', 'Package tracking', 'hourly', '6:30 p.m.'],
+  ['ok', 'Flight prices', 'twice a day', '6:30 p.m.'],
+  ['ok', 'Library accounts', 'daily', '6:00 a.m.'],
+  ['bad', 'Neighborhood Slack: sign-in expired', 'daily', 'needs me'],
+];
+
+const TODOS = [
+  ['d1', 'Look up the holiday recycling schedule'], ['d2', 'Gift idea: a book light for Dad'], ['d3', 'Read: an article on one-page dashboards'],
+  ['d4', 'Call about the gutter cleaning'], ['d5', 'Return the library DVD'], ['d6', 'Order printer paper'],
+  ['d7', 'Idea: an AI evening for the neighborhood'], ['d8', 'Passport expires in May: renew'], ['d9', 'Fix the squeaky closet door'],
+];
+
+const WEEKLY = [
+  ['Get clear', [['k1', 'Inbox to zero (Gmail and Outlook)'], ['k2', 'Todoist inbox to zero'], ['k3', 'File this week’s meeting notes']]],
+  ['Get current', [['k4', 'Review Waiting for'], ['k5', 'Look at the next 2 weeks of calendars'], ['k6', 'Each project has a next action']]],
+  ['Get creative', [['k7', 'Pick next week’s focus area'], ['k8', 'One thing to try with the agent']]],
+];
+
+/* ===================== state ===================== */
+const fresh = () => ({
+  view: 'today', nowIdx: 0, nowDone: {}, nowSkip: {}, routines: Object.fromEntries(ROUTINES.map((r) => [r[0], r[2]])),
+  nudgeGone: {}, calDay: 'today', waitOpen: {}, wOpen: {}, archived: {}, todoGone: {}, weekly: {}, taskDone: {},
+  pcOpen: {}, feedTab: 'feeds', journal: '',
+});
+let S = fresh();
+const $ = (id) => document.getElementById(id);
+const nowLeft = () => NOW_ITEMS.filter((n) => !S.nowDone[n.id] && !S.nowSkip[n.id]);
+
+/* ===================== rail ===================== */
+function domCount(k) {
+  return PROJECTS.filter((p) => p.d === k).length + TASKS.filter((t) => t[1] === k && !S.taskDone[t[0]]).length;
+}
+function chip(id, label, icon, c, ct, cls) {
+  const on = S.view === id ? ' on' : '';
+  const count = ct ? `<span class="ct">${ct}</span>` : '';
+  return `<button class="chip${cls ? ' ' + cls : ''}${on}" style="--c:${c}" data-act="nav" data-v="${id}"><span class="ic">${svg(icon)}</span><span class="lab">${label}</span>${count}</button>`;
+}
+function renderRail() {
+  const left = nowLeft().length;
+  let h = chip('now', 'Now<small>Scheduled actions due</small>', 'bolt', '#c05621', left || '', 'nowchip');
+  h += chip('today', 'Today', 'sun', '#55779c', '');
+  h += chip('meetings', 'Meetings', 'calendar', '#4a78b5', '');
+  h += chip('feeds', 'Feeds', 'rss', '#3f9a63', '');
+  h += chip('journal', 'Journal', 'book', '#8a5cb8', '');
+  h += chip('todoist', 'Todoist', 'checksq', '#c0453a', '');
+  h += chip('agents', 'Agents', 'agents', '#8b5e34', '');
+  for (const [k, d] of Object.entries(DOMAINS)) {
+    h += chip('d:' + k, d.label, d.icon, d.c, '');
+    if (S.view !== 'd:' + k && !S.view.startsWith('d:' + k + ':')) continue; // sub-items show only for the open area
+    for (const [sk, sl, si] of d.subs) {
+      h += chip('d:' + k + ':' + sk, sl, si, d.c, '', 'sub');
+    }
+  }
+  h += '<hr>';
+  h += chip('weekly', 'Weekly Review', 'clip', '#4a6fa5', '');
+  h += chip('system', 'System', 'sliders', '#5a6170', '');
+  h += chip('wrap', 'Daily Wrap', 'sunset', '#b5546b', '');
+  $('rail').innerHTML = h;
+}
+
+/* ===================== Now card ===================== */
+function nowCard(big) {
+  const left = nowLeft();
+  if (!left.length) {
+    return `<div class="nowcard${big ? ' big' : ''}" data-src="notes"><div class="clear-card"><span class="cb on" style="width:22px;height:22px"></span> Nothing due right now. Next one comes back tomorrow at 8.</div></div>`;
+  }
+  const i = Math.min(S.nowIdx, left.length - 1);
+  const n = left[i];
+  const fields = n.fields.map(([l, v]) => `<div><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join('');
+  const srcs = n.srcs.map((k) => src(k)).join(' ');
+  const off = (cond) => (cond ? 'disabled style="opacity:.4"' : '');
+  const navs = big ? '' : `<span class="navs"><button class="btn sm" data-act="now-prev" title="Previous" aria-label="Previous" ${off(i <= 0)}>&larr;</button><button class="btn sm" data-act="now-next" title="Next" aria-label="Next" ${off(i >= left.length - 1)}>&rarr;</button></span>`;
+  return `<div class="nowcard${big ? ' big' : ''}" data-src="${n.srcs[0]}">
+    <div class="nc-top"><span class="eyebrow">Now</span><span>${i + 1} of ${left.length}, scheduled for today</span>${srcs}<span class="due">${n.due}</span>${navs}</div>
+    <div class="nc-title"><button class="cb" data-act="now-done" data-id="${n.id}" title="Done" aria-label="Mark done"></button>${n.title}</div>
+    <div class="nc-fields">${fields}</div>
+    <div class="nc-btns">
+      <button class="btn primary" data-act="${n.primary.act}" data-id="${n.id}">${n.primary.label} &#8599;</button>
+      <button class="btn link" data-act="now-skip" data-id="${n.id}">Skip this cycle</button>
+      <span class="nc-foot">${n.context} &middot; <u>Open note</u></span>
+    </div>
+  </div>`;
+}
+
+/* ===================== Today ===================== */
+function renderToday() {
+  const doneCount = ROUTINES.filter((r) => S.routines[r[0]]).length;
+  const routines = ROUTINES.map(([id, t]) => `<div class="rt-row${S.routines[id] ? ' done' : ''}"><button class="cb${S.routines[id] ? ' on' : ''}" data-act="routine" data-id="${id}" aria-label="Done"></button><span class="t">${t}</span></div>`).join('');
+  const nudges = NUDGES.filter(([id]) => !S.nudgeGone[id])
+    .map(([id, t]) => `<div class="ndg"><button class="cb" data-act="nudge" data-id="${id}" aria-label="Done"></button><span>${t}</span></div>`).join('') || '<div class="empty">Nothing left to decide today.</div>';
+  const waiting = WAITING.map((w) => `<div class="wt-row" data-act="wait" data-id="${w.id}"><span class="who">${w.who}</span><span class="what">${w.what}</span><span class="tag ${w.tone}">${w.tag}</span></div>` +
+    (S.waitOpen[w.id] ? `<div class="wt-more"><span>${w.note}</span><button class="btn sm" data-act="nudge-draft" data-id="${w.id}">Draft the nudge</button></div>` : '')).join('');
+
+  const hours = HOURS.map(([h, t]) => `<div><span style="background:${t < 50 ? '#c6f0dd' : '#fdf1b0'}">${t}°</span><small>${h}</small></div>`).join('');
+  const around = AROUND.map((a) => {
+    const more = a.more.map(([x, y]) => `<div><span>${x}</span><span>${y}</span></div>`).join('');
+    return `<div class="am"${a.src !== 'app' ? ` data-src="${a.src}"` : ''}>
+      <div class="am-row" data-act="widget" data-id="${a.id}"><span class="gi">${a.icon}</span><span class="tx">${a.text}</span><span class="rt${a.warn ? ' warn' : ''}">${a.rt}</span></div>
+      ${S.wOpen[a.id] ? `<div class="am-more">${a.id === 'weather' ? `<div class="hours">${hours}</div>` : ''}${more}</div>` : ''}</div>`;
+  }).join('');
+
+  const cal = CAL[S.calDay].map((e) => `<div class="ev k-${e.k}${e.past ? ' past' : ''}${e.now ? ' nowev' : ''}"><div class="tm">${e.tm}</div><div class="bx">${e.t}${e.now ? ' <span class="nowtag">NOW</span>' : ''}</div></div>`).join('');
+
+  const inbox = INBOX.map((m) => `<div class="ib">
+      <div class="ib-l1"><b>${m.from}</b> &middot; ${m.subj}</div>
+      <div class="ib-l2"><span class="svc ${m.svc}">${m.svc === 'gmail' ? 'GMAIL' : 'OUTLOOK'}</span><span${m.drafted ? ' class="drafted"' : ''}>${m.drafted ? '&#9998; ' : '&#10003; '}${m.state}</span>${m.drafted ? '<button class="btn sm prompt" data-act="draft">Read the draft</button>' : ''}</div></div>`).join('');
+
+  $('detail').innerHTML = `
+    ${nowCard(false)}
+    <div class="board">
+      <div class="col">
+        <div class="card" data-src="notes"><div class="card-h"><span class="dot-blue"></span>Routines ${src('notes')}<span class="meta"><b>${doneCount}</b> of ${ROUTINES.length}</span></div>${routines}</div>
+        <div class="card" data-src="notes"><div class="card-h"><span class="gi">&#9203;</span>Waiting for ${src('notes')}<span class="meta">${WAITING.length} people</span></div>${waiting}</div>
+      </div>
+      <div class="col">
+        <div class="card" data-src="notes"><div class="card-h"><span class="gi">&#128161;</span>Needs a decision ${src('notes')}</div>${nudges}</div>
+        <div class="card" data-src="app"><div class="card-h"><span class="gi">&#128205;</span>Around me ${src('app')}</div>${around}</div>
+      </div>
+      <div class="col">
+        <div class="card" data-src="cal"><div class="card-h"><span class="seg"><button class="${S.calDay === 'today' ? 'on' : ''}" data-act="calday" data-v="today">Today</button><button class="${S.calDay === 'tomorrow' ? 'on' : ''}" data-act="calday" data-v="tomorrow">Tomorrow</button></span>
+          ${src('cal')}</div>${cal}</div>
+        <div class="card" data-src="email"><div class="card-h"><span class="gi">&#9993;&#65039;</span>Inbox ${src('email')}</div>${inbox}</div>
+      </div>
+    </div>`;
+}
+
+/* ===================== Now (focus deck) ===================== */
+function renderNow() {
+  const left = nowLeft().length;
+  $('detail').innerHTML = `<div style="max-width:980px;margin:0 auto">
+    <div class="view-h"><div><div class="eyebrow">Focus</div><h2>Now (Scheduled Actions Due)</h2><div class="sub">Things I scheduled for today, one at a time. Each one came from a note.</div></div>
+      <button class="btn" data-act="toast" data-msg="On mine, this lists every scheduled action and when each comes back.">View scheduled actions</button></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:12px"><button class="btn" data-act="now-prev">&larr; Previous</button><button class="btn" data-act="focus">Focus mode &middot; ${left}</button><button class="btn" data-act="now-next">Next &rarr;</button></div>
+    ${nowCard(true)}
+    <p class="dim" style="margin-top:10px;font-size: 14.5px">${left > 1 ? `${left - 1} other required ${left - 1 === 1 ? 'move' : 'moves'} in this deck.` : left === 1 ? 'Last one in this deck.' : ''}</p></div>`;
+}
+
+/* ===================== Meetings ===================== */
+function renderMeetings() {
+  const days = WEEK.map((d) => `<div class="day${d.today ? ' today' : ''}${d.past ? ' past' : ''}">
+      <div class="day-h"><span>${d.n}${d.today ? ' &middot; Today' : ''}</span>${d.badge ? `<span class="bdg">${d.badge}</span>` : ''}</div>
+      ${d.ev.map(([tm, t, k, prep]) => `<button class="mt k-${k}" ${prep ? `data-act="prep" data-id="${prep}"` : 'data-act="toast" data-msg="No prep needed for this one."'}><span class="tm">${tm}</span>${t}${prep ? '<br><span class="pr">PREP READY &rarr;</span>' : ''}${k === 'solo' ? '<br><span class="pr" style="color:#38a169">SOLO</span>' : ''}</button>`).join('')}
+    </div>`).join('');
+  $('detail').innerHTML = `
+    <div class="view-h"><div><h2 style="font-size: 31px;display:flex;align-items:center;gap:10px">&#128197; Upcoming Meeting Prep</h2><div class="sub">3 to prep now &middot; click a meeting marked Prep ready</div></div>
+      <div style="display:flex;gap:8px"><button class="btn" data-act="toast" data-msg="On mine, this opens Outlook’s calendar.">Outlook Calendar &#8599;</button><button class="btn" data-act="toast" data-msg="On mine, this opens Google Calendar.">Google Calendar &#8599;</button></div></div>
+    <div class="snz">
+      <div style="--c:${DOMAINS.work.c}">Work 2 <select aria-label="Snooze"><option>Snooze</option><option>1 day</option><option>1 week</option></select></div>
+      <div style="--c:${DOMAINS.community.c}">Community 1 <select aria-label="Snooze"><option>Snooze</option><option>1 day</option><option>1 week</option></select></div>
+      <div style="--c:#38a169">Not yet blocked on work calendar 2 <button class="btn" data-act="toast" data-msg="Blocked as solo time on the work calendar.">Solo</button></div>
+    </div>
+    <div class="week">${WEEK.map((d) => `<div class="dn">${d.d}</div>`).join('')}${days}</div>`;
+}
+
+/* ===================== Feeds ===================== */
+const ATTN = [
+  { id: 'f1', svc: ['GroupMe', '#00aff0', 'G'], where: 'Fundraiser committee', when: 'Wed, Dec 2, 5:48 p.m.', who: 'Priya', body: 'Venue says the deposit is due Friday, not next week. I’ll pay it Thursday.', sugg: 'Already in Waiting for · update the date to Fri' },
+  { id: 'f2', svc: ['BAND', '#2bc44d', 'B'], where: 'Room 12 families', when: 'Wed, Dec 2, 3:02 p.m.', who: 'Ms. Rivera', body: 'Field trip Friday! Permission slips are due Thursday. Pack a lunch.', sugg: 'Sign the slip and add the lunch to Thursday night' },
+  { id: 'f3', svc: ['City', '#6b6f78', 'C'], where: 'Neighborhood updates', when: 'Wed, Dec 2, 11:15 a.m.', who: 'Public works', body: 'Leaf pickup on our street moves to Monday this week.', sugg: 'Text the neighbors; bins out Sunday night' },
+];
+function renderFeeds() {
+  const tab = S.feedTab;
+  const live = ATTN.filter((a) => !S.archived[a.id]);
+  const cards = live.map((a) => `<div class="att" id="att-${a.id}" data-src="app">
+      <button class="btn sm" data-act="archive" data-id="${a.id}" style="float:right;color:var(--green);border-color:var(--green-border);background:var(--green-bg)">&#10003; Archive</button>
+      <div class="src-line"><span class="lg" style="background:${a.svc[1]};color:#fff;width:20px;height:20px;border-radius:4px;display:grid;place-items:center;font-size: 12px">${a.svc[2]}</span>${a.svc[0]} &rsaquo; ${a.where} ${src('app')}<span class="when">${a.when}</span></div>
+      <h4>${a.who}</h4><p>${a.body}</p>
+      <div class="sugg"><span class="lbl">Suggestion</span><span>${a.sugg}</span><button class="btn sm prompt" data-act="feed-prompt" data-id="${a.id}">&#129302; Prompt</button></div></div>`).join('') || '<div class="card empty">All caught up. Nothing in Feeds needs me.</div>';
+  $('detail').innerHTML = `<div style="max-width:880px">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px"><h2 style="font-size: 26.5px;font-weight:600">Feeds</h2><span class="mono dim" style="font-size: 12.5px">${live.length + 9} waiting / triaged 6:55 p.m.</span>
+      <span class="tag orange" style="margin-left:auto;font-size: 13px">${live.length} need action</span></div>
+    <div class="tabs">${[['feeds', `Feeds (${live.length})`], ['school', 'School (4)'], ['markers', 'Mailbox markers (5)'], ['archive', `Archive (${Object.keys(S.archived).length})`]].map(([k, l]) => `<button class="${tab === k ? 'on' : ''}" data-act="feedtab" data-v="${k}">${l}</button>`).join('')}</div>
+    <div class="card" data-src="email" style="margin-bottom:12px"><div class="card-h" style="font-size: 17.5px">Waiting for replies ${src('email')}</div>
+      <p style="margin:4px 0 8px;font-size: 15px">Replies I’m waiting on, tracked from Gmail and Outlook.</p>
+      <div style="display:flex;gap:8px"><button class="btn" data-act="toast" data-msg="2 Gmail threads waiting: the contractor (8 days) and the dentist (answered).">Gmail reply waits</button><button class="btn" data-act="toast" data-msg="1 Outlook thread waiting: the vendor’s revised quote.">Outlook reply waits</button></div></div>
+    <div class="mono dim" style="font-size: 12px;text-align:right;margin-bottom:6px"><b style="color:var(--text)">Coverage verified (4 of 5)</b> &middot; Dec 2, 6:55 p.m.</div>
+    <div class="cov">
+      <div><span class="lg" style="background:#00aff0">G</span><div><div class="nm">GroupMe</div><div class="st">3 in last 7d</div></div><span class="ok">&#10003; 6:55 p.m.</span></div>
+      <div><span class="lg" style="background:#2bc44d">B</span><div><div class="nm">BAND</div><div class="st">5 in last 7d</div></div><span class="ok">&#10003; 6:55 p.m.</span></div>
+      <div><span class="lg" style="background:#25d366">W</span><div><div class="nm">WhatsApp</div><div class="st">0 in last 7d</div></div><span class="ok">&#10003; 6:40 p.m.</span></div>
+      <div><span class="lg" style="background:#6b6f78">C</span><div><div class="nm">City updates</div><div class="st">2 in last 7d</div></div><span class="ok">&#10003; 6:00 a.m.</span></div>
+      <div class="bad"><span class="lg" style="background:#4a154b">S</span><div><div class="nm">Neighborhood Slack</div><div class="st">Last success Nov 28 / sign-in expired. Andrew: sign in again; the next refresh reads it.</div></div><span class="ok">Check failed</span></div>
+    </div>
+    <div style="display:flex;align-items:center;margin:16px 0 8px"><b style="font-size: 16.5px">Attention</b><span class="dim" style="margin-left:auto;margin-right:10px;font-size: 20px">${live.length}</span><button class="btn" data-act="archive-all">Archive all ${live.length}</button></div>
+    ${cards}</div>`;
+}
+
+/* ===================== Journal / Todoist / Weekly ===================== */
+function renderJournal() {
+  const days = Array.from({ length: 35 }, (_, i) => `<i class="${i === 34 ? 'off' : i % 9 === 4 ? 'lt' : ''}"></i>`).join('');
+  $('detail').innerHTML = `<div style="max-width:820px">
+    <div class="view-h"><div><div class="eyebrow" style="color:#8a5cb8">Journal</div><h2>Tonight’s page</h2><div class="sub">2 minutes. It saves into today’s note.</div></div><span class="mono dim">34-day streak</span></div>
+    <div class="card jr" data-src="notes"><div class="card-h">Prompt ${src('notes')}<span class="meta">Wed Dec 2</span></div>
+      <div style="font-size: 20px;margin-top:6px">What did you learn from the room tonight?</div>
+      <textarea id="jr" placeholder="Type, or dictate…">${esc(S.journal)}</textarea>
+      <button class="btn brown" data-act="journal-save">Save to today’s note</button>
+      <div class="streak">${days}</div></div>
+    <div class="card" style="margin-top:12px" data-src="notes"><div class="card-h">Recent entries ${src('notes')}</div>
+      <div class="entry"><span class="lbl">Tue Dec 1</span>Rehearsed the demos twice. The email one ran long; cut the second example.</div>
+      <div class="entry"><span class="lbl">Mon Nov 30</span>Cleared the inbox before lunch. The afternoon felt lighter.</div>
+      <div class="entry" style="border:0"><span class="lbl">Sun Nov 29</span>Long walk, no phone. Should do that every Sunday.</div></div></div>`;
+}
+function renderTodoist() {
+  const live = TODOS.filter((t) => !S.todoGone[t[0]]);
+  $('detail').innerHTML = `<div style="max-width:860px">
+    <div class="view-h"><div><div class="eyebrow" style="color:#c0453a">Todoist</div><h2>Inbox &middot; ${live.length}</h2><div class="sub">Things I captured on my phone. The agent does what it can, files the rest, and hands back what needs me.</div></div>
+      <button class="btn primary" data-act="process" ${live.length ? '' : 'disabled'}>Process ${Math.min(10, live.length)} &rarr;</button></div>
+    <div class="card" data-src="app">${live.map(([id, t]) => `<div class="td" id="td-${id}"><span class="flag"></span><span>${t}</span><span class="acts">
+      <button class="btn sm" data-act="todo" data-id="${id}" data-how="do">Do it</button><button class="btn sm" data-act="todo" data-id="${id}" data-how="file">File</button><button class="btn sm" data-act="todo" data-id="${id}" data-how="back">Hand back</button></span></div>`).join('') || '<div class="empty">Inbox zero. Every item was done, filed, or handed back, with an undo for each.</div>'}</div></div>`;
+}
+function renderWeekly() {
+  const all = WEEKLY.flatMap((s) => s[1]);
+  const done = all.filter((k) => S.weekly[k[0]]).length;
+  $('detail').innerHTML = `<div style="max-width:760px">
+    <div class="view-h"><div><div class="eyebrow" style="color:#4a6fa5">Weekly Review</div><h2>Friday &middot; 45 minutes</h2><div class="sub">The agent prepares each step; I make the calls.</div></div><span class="mono dim">${done} of ${all.length}</span></div>
+    <div class="card" data-src="notes"><div class="prog"><i style="width:${(done / all.length) * 100}%"></i></div>
+      ${WEEKLY.map(([h, items]) => `<div class="wr-sec"><h5>${h}</h5>${items.map(([id, t]) => `<div class="task${S.weekly[id] ? ' done' : ''}"><button class="cb${S.weekly[id] ? ' on' : ''}" data-act="weekly" data-id="${id}"></button><span class="t">${t}</span></div>`).join('')}</div>`).join('')}</div></div>`;
+}
+
+/* ===================== Agents / System ===================== */
+function renderAgents() {
+  $('detail').innerHTML = `<div style="max-width:1120px">
+    <div class="view-h"><div><div class="eyebrow">Cross-domain directory</div><h2>Agents</h2><div class="sub">Each agent has one lane and clear limits. They draft and prepare; I approve, send, and pay.</div></div>
+      <button class="btn brown" data-act="toast" data-msg="On mine, this opens a new agent session with the lane and limits loaded.">New agent session</button></div>
+    <div class="agents">${AGENTS.map((a) => `<div class="agent" style="--c:${a.c}" data-src="notes">
+      <div class="ag-top"><span class="avatar">${a.em}</span><div><h4>${a.name}</h4><div class="role">${a.role}</div></div>${src('notes', '&#128193; Lane note')}</div>
+      <div class="ag-state"><span class="tag ${a.state[1]}">${a.state[0]}</span>${a.how}</div>
+      <div class="ag-lane"><div class="lbl" style="margin-bottom:3px">Lane</div>${a.lane}</div>
+      <div class="ag-cur"><div class="lbl"><i></i>Current</div>${a.cur}</div>
+      <div class="ag-btns"><button class="btn brown" data-act="toast" data-msg="On mine, this opens ${a.name}’s session.">Open ${a.name}</button><button class="btn" data-act="toast" data-msg="${a.name}’s profile: lane, limits, and the last 10 receipts.">Profile</button></div>
+    </div>`).join('')}</div></div>`;
+}
+function renderSystem() {
+  $('detail').innerHTML = `<div style="max-width:1080px">
+    <div class="view-h"><div><div class="eyebrow" style="color:#2b6cb0">Automation receipts</div><h2>System</h2><div class="sub">What runs in the background, and whether it ran. Healthy rows are quiet; only problems ask for me.</div></div></div>
+    <div class="tiles"><div class="tile" style="--c:var(--blue)"><b>36</b><span>Heartbeat checks</span></div><div class="tile" style="--c:var(--green)"><b>35</b><span>Healthy</span></div><div class="tile" style="--c:var(--purple)"><b>2</b><span>Review queues ready</span></div><div class="tile" style="--c:var(--red)"><b>1</b><span>Needs me</span></div></div>
+    <div class="card checks" data-src="app"><div class="card-h" style="margin-bottom:4px">Every 30 minutes, the heartbeat rebuilds this page ${src('app', '&#9881;&#65038; Background jobs')}<span class="meta">last run 6:55 p.m. &middot; next 7:25</span></div>
+      ${CHECKS.map(([s, n, every, last]) => `<div class="ck"><span class="st" style="background:${s === 'ok' ? '#48bb78' : 'var(--red)'}"></span><span>${n}</span><span class="mono">${every}</span><span class="mono" style="${s === 'bad' ? 'color:var(--red);font-weight:600' : ''}">${last}</span></div>`).join('')}</div></div>`;
+}
+
+/* ===================== Domains ===================== */
+function pathCard(p) {
+  const steps = p.steps.map(([t, who], i) => {
+    const cls = i < p.cur ? 'done' : i === p.cur ? 'cur' : '';
+    return `${i ? '<span class="arr">&rarr;</span>' : ''}<div class="step ${cls}"><span class="ico">${i < p.cur ? '&#10003;' : ''}</span><span>${t}<span class="who">${who}</span></span></div>`;
+  }).join('');
+  return `<div class="pc${S.pcOpen[p.id] ? ' open' : ''}" data-src="notes">
+    <div class="pc-h"><h4>${p.title}</h4>${src('notes', '&#128193; Project note')}<div class="st">${p.st}<small>${p.of}</small></div></div>
+    <div class="headline">${p.headline}<span class="r">${p.hr}</span></div>
+    <div class="path">${steps}</div>
+    <div class="pc-btns"><button class="btn" data-act="toast" data-msg="Nudge drafted in Gmail. Not sent.">Draft the nudge</button>
+      <select class="btn" aria-label="Snooze"><option>Snooze</option><option>Tomorrow</option><option>Next week</option></select>
+      <button class="btn" data-act="toast" data-msg="On mine, this opens a box: tell the agent what changed, and it updates the plan.">&#128172; Give custom instruction</button>
+      <button class="btn" data-act="toast" data-msg="On mine, this opens the project note in Obsidian.">Open project note</button></div>
+    <button class="pc-more" data-act="pc" data-id="${p.id}">${S.pcOpen[p.id] ? '&#9662;' : '&#9656;'} DETAILS &middot; CONTEXT &middot; LOG</button>
+    <div class="pc-detail">${p.log.map((l) => `<div>${l}</div>`).join('')}</div></div>`;
+}
+function renderDomain(v) {
+  const [, k, sk] = v.split(':');
+  const d = DOMAINS[k];
+  const subLabel = sk ? d.subs.find((s) => s[0] === sk)[1] : '';
+  const projs = PROJECTS.filter((p) => p.d === k && (!sk || p.s === sk));
+  const tasks = TASKS.filter((t) => t[1] === k && (!sk || t[2] === sk));
+  let side = `<div class="card" data-src="notes"><div class="card-h">Tasks ${src('notes')}<span class="meta">${tasks.filter((t) => !S.taskDone[t[0]]).length} open</span></div>
+    ${tasks.map(([id, , , t, due]) => `<div class="task${S.taskDone[id] ? ' done' : ''}"><button class="cb${S.taskDone[id] ? ' on' : ''}" data-act="task" data-id="${id}"></button><span class="t">${t}</span><span class="due">${due}</span></div>`).join('') || '<div class="empty">No tasks here.</div>'}</div>`;
+  if (k === 'personal' && (!sk || sk === 'weekend')) {
+    side += `<div class="card" data-src="cal" style="margin-top:12px"><div class="card-h">&#127957;&#65039; This weekend ${src('cal')}<span class="meta">Sat Dec 5 – Sun Dec 6</span></div>
+      <div class="wkend"><div class="dcol"><b>SATURDAY</b>${[['9 a.m.', 'Farmers market', 'personal'], ['11 a.m.', 'Soccer game', 'family'], ['2 p.m.', 'Hike at the river', 'personal']].map(([t, n, kk]) => `<div class="mt k-${kk}"><span class="tm">${t}</span>${n}</div>`).join('')}</div>
+      <div class="dcol"><b>SUNDAY</b>${[['10 a.m.', 'Pancakes', 'family'], ['1 p.m.', 'Leaf cleanup', 'personal'], ['5 p.m.', 'Dinner with the neighbors', 'community']].map(([t, n, kk]) => `<div class="mt k-${kk}"><span class="tm">${t}</span>${n}</div>`).join('')}</div></div></div>`;
+  }
+  if (k === 'work' && (!sk || sk === 'dashboards')) {
+    const pts = [4, 9, 13, 18, 24, 27, 33, 38, 41, 47, 52, 55];
+    const line = pts.map((y, i) => `${i * 28 + 6},${92 - y * 1.4}`).join(' ');
+    side += `<div class="card" data-src="app" style="margin-top:12px"><div class="card-h">&#128200; Hours this month ${src('app', '&#9881;&#65038; Time tracker')}<span class="meta">55 of 80</span></div>
+      <svg class="spark" viewBox="0 0 320 100" width="100%" height="100"><line x1="6" y1="92" x2="314" y2="${92 - 80 * 1.4 * (12 / 21)}" stroke="#d1d1cb" stroke-dasharray="4 4"/><polyline points="${line}" fill="none" stroke="${d.c}" stroke-width="2.5"/><circle cx="${11 * 28 + 6}" cy="${92 - 55 * 1.4}" r="4" fill="${d.c}"/></svg>
+      <div class="dim" style="font-size: 13px">On pace: 3 hours ahead of plan</div></div>`;
+  }
+  $('detail').innerHTML = `<div class="view-h"><div><div class="eyebrow" style="color:${d.c}">${sk ? d.label + ' &rsaquo; ' + subLabel : 'Domain'}</div>
+      <h2 style="display:flex;align-items:center;gap:12px"><span class="chip" style="--c:${d.c};width:auto;padding:0;height:auto;pointer-events:none"><span class="ic" style="width:36px;height:36px;border-radius:8px">${svg(sk ? d.subs.find((s) => s[0] === sk)[2] : d.icon)}</span></span>${sk ? subLabel : d.label}</h2>
+      <div class="sub">${projs.length} ${projs.length === 1 ? 'project' : 'projects'} in motion &middot; ${tasks.length} ${tasks.length === 1 ? 'task' : 'tasks'} &middot; each card reads its project note</div></div></div>
+    <div class="dom-grid"><div>${projs.map(pathCard).join('') || '<div class="card empty">No projects in motion here.</div>'}</div><div>${side}</div></div>`;
+}
+function renderDomains() {
+  $('detail').innerHTML = `<div class="view-h"><div><div class="eyebrow">My Domains</div><h2>Every part of life, one card each</h2><div class="sub">Each card reads its own folder of notes.</div></div></div>
+    <div class="domcards">${Object.entries(DOMAINS).map(([k, d]) => {
+      const p = PROJECTS.find((x) => x.d === k);
+      return `<button class="domcard" style="--c:${d.c}" data-act="nav" data-v="d:${k}"><h4><span class="chip" style="--c:${d.c};width:auto;padding:0;height:auto;pointer-events:none"><span class="ic">${svg(d.icon)}</span></span>${d.label}<span class="tag" style="margin-left:auto">${domCount(k)}</span></h4>
+        <p>${d.subs.map((s) => s[1]).join(' &middot; ')}</p><p style="color:var(--text)">${p ? p.headline : ''}</p></button>`;
+    }).join('')}</div>`;
+}
+
+/* ===================== render + overlays ===================== */
+function render() {
+  renderRail();
+  const v = S.view;
+  if (v === 'today') renderToday();
+  else if (v === 'now') renderNow();
+  else if (v === 'meetings') renderMeetings();
+  else if (v === 'feeds') renderFeeds();
+  else if (v === 'journal') renderJournal();
+  else if (v === 'todoist') renderTodoist();
+  else if (v === 'agents') renderAgents();
+  else if (v === 'weekly') renderWeekly();
+  else if (v === 'system') renderSystem();
+  else if (v === 'domains') renderDomains();
+  else if (v.startsWith('d:')) renderDomain(v);
+}
+let toastT;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2800);
+}
+function modal(html) { $('modal').innerHTML = html; $('scrim').classList.add('show'); }
+function closeModal() { $('scrim').classList.remove('show'); }
+function promptModal(title, sub, text) {
+  modal(`<h3>&#129302; ${title}</h3><div class="sub">${sub}</div><div class="prompt-box">${esc(text)}</div>
+    <div class="foot"><span class="ok">On mine, I paste this into a new chat with my agent.</span><button class="btn" data-act="close">Close</button></div>`);
+  // No clipboard write: the next demo pastes its own prompt from the clipboard.
+}
+
+/* Daily Wrap */
+const WRAP_PICKS = ['Q1 budget review prep', 'Bakery email', 'Porch quote decision', 'Weekly numbers', 'Thank-you note to Casey', 'Leaf pickup text'];
+let W = { step: 0, picks: {}, note: '' };
+function openWrap() { W = { step: 0, picks: { 'Q1 budget review prep': true }, note: '' }; $('wrap').classList.add('show'); renderWrap(); }
+function renderWrap() {
+  const steps = ['Tap to begin', 'Close today', 'Choose enough', 'Prepare the start', 'Shut down'];
+  const doneToday = ['Plan the day', 'Walk', 'Vendor call notes filed', 'Setup at Skewed Orbit', ...NOW_ITEMS.filter((n) => S.nowDone[n.id]).map((n) => n.title)];
+  let body;
+  if (W.step === 0) {
+    body = `<div class="em">&#127749;</div><div class="lbl">Chief of Staff &middot; 6:55p</div><h3>Ready to wrap the day?</h3><p>Close today, choose enough, prepare the start, then shut down.</p><button class="btn brown" style="font-size: 17.5px;padding:10px 20px" data-act="wrap-next">Start wrap &rarr;</button>`;
+  } else if (W.step === 1) {
+    body = `<div class="lbl">Step 1 of 4</div><h3>Close today</h3><p>Here’s what got done. Anything still open moves to tomorrow or gets dropped.</p>
+      <div class="list">${doneToday.map((t) => `<div class="task done"><span class="cb on"></span><span class="t">${t}</span></div>`).join('')}
+      <div class="task"><span class="cb"></span><span>Stretch</span><span class="due">&rarr; tomorrow</span></div><div class="task"><span class="cb"></span><span>Inbox to zero</span><span class="due">&rarr; tomorrow</span></div></div>
+      <button class="btn brown" data-act="wrap-next">Next &rarr;</button>`;
+  } else if (W.step === 2) {
+    const n = Object.values(W.picks).filter(Boolean).length;
+    body = `<div class="lbl">Step 2 of 4</div><h3>Choose enough</h3><p>Pick up to 3 for tomorrow. The rest can wait. (${n} of 3)</p>
+      <div class="picks">${WRAP_PICKS.map((p) => `<button class="${W.picks[p] ? 'on' : ''}" data-act="wrap-pick" data-v="${p}">${p}</button>`).join('')}</div>
+      <button class="btn brown" data-act="wrap-next">Next &rarr;</button>`;
+  } else if (W.step === 3) {
+    const first = Object.keys(W.picks).find((p) => W.picks[p]) || 'Q1 budget review prep';
+    body = `<div class="lbl">Step 3 of 4</div><h3>Prepare the start</h3><p>Tomorrow starts with <b style="color:var(--text)">${first}</b> at 8:30, before the 9:30 meeting. The prep note is ready.</p>
+      <div class="list"><div class="task"><span class="cb on"></span><span class="t">Prep note open on the desktop at 8:25</span></div><div class="task"><span class="cb on"></span><span class="t">Phone on Do Not Disturb until 9:30</span></div><div class="task"><span class="cb"></span><span>Lay out the gym bag</span></div></div>
+      <button class="btn brown" data-act="wrap-next">Next &rarr;</button>`;
+  } else {
+    body = `<div class="em">&#127769;</div><div class="lbl">Step 4 of 4</div><h3>Done for the day</h3><p>Tomorrow’s first move is set, and nothing is left to remember tonight. Close the laptop.</p><button class="btn brown" style="font-size: 17.5px;padding:10px 20px" data-act="wrap-finish">Finish &#10003;</button>`;
+  }
+  $('wrap').innerHTML = `<div class="ov-top"><div><button class="btn" data-act="wrap-exit">&#10005; Exit</button></div>
+    <div class="ttl">Daily Wrap<small>${steps[W.step].toUpperCase()}</small><div class="wdots">${[1, 2, 3, 4].map((i) => `<i class="${i <= W.step ? 'on' : ''}"></i>`).join('')}</div></div>
+    <div class="keys">&#8629; / &rarr; next &middot; &larr; back</div></div>
+    <div class="ov-body"><div class="wrapcard" key="${W.step}">${body}</div></div>`;
+}
+
+/* Focus mode */
+let F = { secs: 25 * 60, run: true, t: null };
+function openFocus() {
+  const left = nowLeft();
+  if (!left.length) { toast('Nothing due right now, so there’s nothing to focus on.'); return; }
+  F.secs = 25 * 60; F.run = true;
+  $('focus').classList.add('show');
+  clearInterval(F.t);
+  F.t = setInterval(() => { if (F.run && F.secs > 0) { F.secs--; const el = $('ftime'); if (el) el.textContent = fmt(F.secs); } }, 1000);
+  renderFocus();
+}
+const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+function renderFocus() {
+  const left = nowLeft();
+  if (!left.length) { closeFocus(); toast('All 3 done. Focus mode closed.'); return; }
+  const i = Math.min(S.nowIdx, left.length - 1);
+  const n = left[i];
+  $('focus').innerHTML = `<div class="ov-top"><div><button class="btn" data-act="focus-exit">&#10005; Exit</button></div><div class="ttl" style="color:#f3ece0">Focus mode<small>${i + 1} of ${left.length} &middot; one thing at a time</small></div><div class="keys">Esc to exit</div></div>
+    <div class="ov-body"><div class="fc"><div class="lbl">${n.context}</div><h3>${n.title}</h3><p>${n.fields[0][0]}: ${n.fields[0][1]}</p>
+      <div class="timer" id="ftime">${fmt(F.secs)}</div>
+      <div class="btns"><button class="btn primary" data-act="focus-done">&#10003; Done</button><button class="btn" data-act="focus-pause">${F.run ? 'Pause' : 'Resume'}</button><button class="btn" data-act="focus-skip">Skip &rarr;</button></div></div></div>`;
+}
+function closeFocus() { $('focus').classList.remove('show'); clearInterval(F.t); }
+
+/* ===================== actions ===================== */
+function markNowDone(id) {
+  S.nowDone[id] = true;
+  const left = nowLeft().length;
+  if (S.nowIdx >= left) S.nowIdx = Math.max(0, left - 1);
+}
+let tickLock = 0;
+const ACT = {
+  nav: (el) => {
+    const v = el.dataset.v;
+    if (v === 'wrap') { openWrap(); return; }
+    S.view = v; render(); $('detail').scrollTop = 0;
+  },
+  sources: () => { document.body.classList.toggle('sources'); },
+  theme: () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; },
+  reset: () => { location.reload(); },
+  toast: (el) => toast(el.dataset.msg),
+  close: closeModal,
+  'now-done': (el) => {
+    if (Date.now() < tickLock) return; // a double click would otherwise tick the next item too
+    tickLock = Date.now() + 1400;
+    el.classList.add('on');
+    setTimeout(() => { markNowDone(el.dataset.id); render(); toast('Done. On mine, this ticks the box in my notes.'); }, 450);
+  },
+  'now-skip': (el) => { S.nowSkip[el.dataset.id] = true; const l = nowLeft().length; if (S.nowIdx >= l) S.nowIdx = Math.max(0, l - 1); render(); toast('Skipped this cycle. It comes back next time.'); },
+  'now-prev': () => { S.nowIdx = Math.max(0, S.nowIdx - 1); render(); },
+  'now-next': () => { S.nowIdx = Math.min(nowLeft().length - 1, S.nowIdx + 1); render(); },
+  prompt: (el) => { const n = NOW_ITEMS.find((x) => x.id === el.dataset.id); promptModal('Hand to an agent', n.title, n.prompt); },
+  'dentist-draft': () => modal(`<h3>&#9993;&#65039; Draft in Gmail &middot; not sent</h3><div class="sub">Reply to the dentist’s office, Nov 30</div>
+    <div class="draft">Hi,<br>Confirming Friday at 8:30. See you then.<br>Thanks,<br>Andrew<small>DRAFT IN GMAIL &middot; NOT SENT &middot; I SEND IT</small></div>
+    <div class="foot"><span class="dim" style="font-size: 14.5px">On mine, this opens the draft in Gmail.</span><button class="btn" data-act="close">Close</button></div>`),
+  registration: () => toast('On mine, this opens the renewal page. Paying is my click.'),
+  focus: () => openFocus(),
+  routine: (el) => { const id = el.dataset.id; S.routines[id] = !S.routines[id]; render(); },
+  nudge: (el) => { S.nudgeGone[el.dataset.id] = true; render(); toast('Decided. It won’t ask again.'); },
+  wait: (el) => { const id = el.dataset.id; S.waitOpen[id] = !S.waitOpen[id]; render(); },
+  'nudge-draft': (el) => { const w = WAITING.find((x) => x.id === el.dataset.id); toast(`Nudge to ${w.who} drafted in Gmail. Not sent.`); },
+  widget: (el) => { const id = el.dataset.id; S.wOpen[id] = !S.wOpen[id]; render(); },
+  calday: (el) => { S.calDay = el.dataset.v; render(); },
+  draft: () => modal(`<h3>&#9993;&#65039; Reply to Jordan Ellis &middot; drafted, not sent</h3><div class="sub">Gmail &middot; “A question for Wednesday” &middot; drafted in my voice</div>
+    <div class="draft">Hi Jordan,<br>Yes, all 3 are realistic, and none of them needs any coding.<br>1. Pick Claude or ChatGPT, whichever your work allows.<br>2. Turn on the Outlook connector.<br>3. Start with reading and drafting.<br>On Thursday I’ll email everyone the handout and setup steps.<br>All the best,<br>Andrew<small>DRAFT IN GMAIL &middot; NOT SENT &middot; WAITING FOR MY REVIEW</small></div>
+    <div class="foot"><span style="font-size: 17px; font-weight: 600">Nothing goes out until I read it and click Send.</span><button class="btn" data-act="close">Close</button></div>`),
+  prep: (el) => { const p = PREP[el.dataset.id]; modal(`<h3>&#128221; ${p.title}</h3><div class="sub">Prep note, drafted by the agent from my notes and email</div><ul>${p.lines.map((l) => `<li>${l}</li>`).join('')}</ul><div class="foot"><span class="dim" style="font-size: 14.5px">Saved in the meeting note.</span><button class="btn" data-act="close">Close</button></div>`); },
+  feedtab: (el) => { S.feedTab = el.dataset.v; render(); },
+  archive: (el) => { const id = el.dataset.id; const c = $('att-' + id); if (c) c.classList.add('gone'); setTimeout(() => { S.archived[id] = true; render(); }, 280); },
+  'archive-all': () => { ATTN.forEach((a) => { S.archived[a.id] = true; }); render(); toast('Archived. Each one is still in my notes.'); },
+  'feed-prompt': (el) => { const a = ATTN.find((x) => x.id === el.dataset.id); promptModal('Hand to an agent', `From ${a.svc[0]}: ${a.where}`, `${a.who} wrote: “${a.body}” ${a.sugg}. Prepare it for my review; don’t send anything.`); },
+  'journal-save': () => { const t = $('jr'); S.journal = t ? t.value : ''; toast('Saved to today’s note.'); },
+  todo: (el) => {
+    const id = el.dataset.id; const how = el.dataset.how;
+    const r = $('td-' + id); if (r) r.classList.add('gone');
+    setTimeout(() => { S.todoGone[id] = true; render(); }, 280);
+    toast(how === 'do' ? 'Done by the agent. Listed back to me with an undo.' : how === 'file' ? 'Filed in my notes, where I’ll find it.' : 'Handed back to me, with a suggested next step.');
+  },
+  process: () => {
+    const live = TODOS.filter((t) => !S.todoGone[t[0]]).slice(0, 10);
+    live.forEach(([id], i) => setTimeout(() => { const r = $('td-' + id); if (r) r.classList.add('gone'); }, i * 160));
+    setTimeout(() => { live.forEach(([id]) => { S.todoGone[id] = true; }); render(); toast(`Processed ${live.length}: 3 done, 4 filed, 2 handed back to me.`); }, live.length * 160 + 300);
+  },
+  weekly: (el) => { const id = el.dataset.id; S.weekly[id] = !S.weekly[id]; render(); },
+  task: (el) => { const id = el.dataset.id; S.taskDone[id] = !S.taskDone[id]; render(); if (S.taskDone[id]) toast('Done. On mine, this ticks the box in my notes.'); },
+  pc: (el) => { const id = el.dataset.id; S.pcOpen[id] = !S.pcOpen[id]; render(); },
+  'wrap-next': () => { W.step = Math.min(4, W.step + 1); renderWrap(); },
+  'wrap-pick': (el) => { const p = el.dataset.v; const n = Object.values(W.picks).filter(Boolean).length; if (!W.picks[p] && n >= 3) { toast('3 is enough. Drop one first.'); return; } W.picks[p] = !W.picks[p]; renderWrap(); },
+  'wrap-exit': () => { $('wrap').classList.remove('show'); },
+  'wrap-finish': () => { $('wrap').classList.remove('show'); toast('Wrapped. See you tomorrow at 8:30.'); },
+  'focus-exit': closeFocus,
+  'focus-pause': () => { F.run = !F.run; renderFocus(); },
+  'focus-done': () => { const left = nowLeft(); const n = left[Math.min(S.nowIdx, left.length - 1)]; markNowDone(n.id); F.secs = 25 * 60; render(); renderFocus(); toast('Done. On mine, this ticks the box in my notes.'); },
+  'focus-skip': () => { const l = nowLeft().length; S.nowIdx = S.nowIdx + 1 >= l ? 0 : S.nowIdx + 1; F.secs = 25 * 60; render(); renderFocus(); },
+};
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) { if (e.target === $('scrim')) closeModal(); return; }
+  if (el.tagName === 'SELECT') return;
+  const fn = ACT[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el); if (el.blur) el.blur(); }
+});
+/* Fit to the window: the layout is drawn for 1280 x 780 and scaled to fill the screen, so text grows on a projector.
+   Chrome's own zoom is undone by the fit. Plain - shrinks; + grows back, capped at the fit so nothing is cut off; 0 resets. */
+const BASE_W = 1280, BASE_H = 780;
+let sizeAdj = 1;
+function fit() {
+  const z = Math.max(0.6, Math.min(innerWidth / BASE_W, innerHeight / BASE_H) * sizeAdj);
+  document.documentElement.style.zoom = z;
+  document.documentElement.style.setProperty('--vh', innerHeight / z + 'px');
+}
+function resize(f) {
+  sizeAdj = f ? Math.min(1, Math.max(0.6, sizeAdj * f)) : 1;
+  fit();
+  toast(sizeAdj === 1 ? 'Size: fit to the screen' : `Size: ${Math.round(sizeAdj * 100)}% of fit`);
+}
+addEventListener('resize', fit);
+
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+  const wrapOpen = $('wrap').classList.contains('show');
+  if (e.key === 'Escape') { closeModal(); closeFocus(); $('wrap').classList.remove('show'); return; }
+  if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === '+' || e.key === '=') { resize(1.1); return; }
+    if (e.key === '-' || e.key === '_') { resize(1 / 1.1); return; }
+    if (e.key === '0') { resize(0); return; }
+  }
+  if (wrapOpen) {
+    if (e.key === 'ArrowRight' || e.key === 'Enter') { if (W.step < 4) ACT['wrap-next'](); else ACT['wrap-finish'](); }
+    if (e.key === 'ArrowLeft') { W.step = Math.max(0, W.step - 1); renderWrap(); }
+    return;
+  }
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 's' || e.key === 'S') ACT.sources();
+});
+
+/* hash options, for the fallback screenshots and quick checks */
+(function init() {
+  const h = location.hash.slice(1).split('&');
+  fit();
+  // "Rebuilt" shows the latest :25 or :55 before now, like the real page's half-hourly rebuild
+  // (never earlier than 6:55 p.m., since the page is set on the evening of the talk; screenshots taken earlier show 6:55)
+  let d = new Date(Date.now() - (((d0) => ((d0.getMinutes() + 5) % 30) * 60000)(new Date())));
+  const evening = new Date(); evening.setHours(18, 55, 0, 0);
+  if (d < evening) d = evening;
+  $('rebuilt').textContent = `${(d.getHours() + 11) % 12 + 1}:${String(d.getMinutes()).padStart(2, '0')} ${d.getHours() < 12 ? 'a.m.' : 'p.m.'}`;
+  if (h.includes('sources')) document.body.classList.add('sources');
+  const v = h.find((x) => x.startsWith('view='));
+  if (v) S.view = decodeURIComponent(v.slice(5));
+  render();
+  if (h.includes('draft')) ACT.draft();
+  if (h.includes('wrap')) openWrap();
+})();
+</script>
+</body>
+</html>
