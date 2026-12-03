@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Speaking: AI Demo Night &mdash; Andrew K. Stein</title>
+  <meta name="description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee.">
+  <meta property="og:title" content="AI Demo Night &mdash; a talk by Andrew K. Stein">
+  <meta property="og:description" content="AI Demo Night is a 60- to 90-minute talk for groups around Atlanta. I put my laptop on the big screen, show the work I do with AI every week, and take questions the whole way through. No speaker fee.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andrewkstein.com/speaking">
+  <meta property="og:image" content="https://andrewkstein.com/assets/headshot.jpg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="anthropic.css">
+  <style>
+    /* page-scoped: speaking page (2026-12-03) */
+
+    .hero{ min-height:560px; }
+    .hero__cost{ font-size:14px; line-height:1.55; color:var(--g700); max-width:560px; margin:-8px 0 26px; }
+
+    /* at-a-glance strip */
+    .glance{ background:var(--paper); border-top:1.5px solid var(--g200); border-bottom:1.5px solid var(--g200); padding:20px 0; }
+    .glance__row{ display:flex; flex-wrap:wrap; justify-content:center; row-gap:10px; list-style:none; }
+    .glance__row li{ font-family:var(--mono); font-size:12px; letter-spacing:0; color:var(--g700); padding:0 13px; border-left:1.5px solid var(--g200); white-space:nowrap; }
+    .glance__row li:first-child{ border-left:none; }
+    @media (max-width:1020px){ .glance__row{ flex-direction:column; align-items:center; } .glance__row li{ border-left:none; } }
+
+    /* prose in narrow sections */
+    .prose p{ font-size:15.5px; line-height:1.68; color:var(--g700); }
+    .prose p + p{ margin-top:16px; }
+    .prose p strong{ color:var(--slate); font-weight:600; }
+
+    /* numbered principles (shared look with facilitation's phases) */
+    .phase{ display:flex; gap:20px; padding:20px 0; border-top:1.5px solid var(--g200); }
+    .phase:first-of-type{ border-top:none; padding-top:6px; }
+    .phase__num{ font-family:var(--mono); font-size:13px; font-weight:600; color:var(--clay); width:30px; flex:0 0 auto; padding-top:4px; }
+    .phase__body h3{ font-family:var(--sans); font-weight:500; font-size:19px; letter-spacing:-.006em; color:var(--slate); margin-bottom:5px; }
+    .phase__body p{ font-size:15px; line-height:1.6; color:var(--g700); }
+
+    /* 4-up stats */
+    .stats__grid--4{ grid-template-columns:repeat(4,1fr); }
+    @media (max-width:760px){ .stats__grid--4{ grid-template-columns:repeat(2,1fr); row-gap:44px; } }
+
+    /* photos of the talk (add when the host sends them) */
+    .photos{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; margin-top:22px; }
+    .photos img{ width:100%; height:100%; object-fit:cover; border-radius:12px; border:1.5px solid var(--g300); aspect-ratio:4 / 3; }
+    @media (max-width:760px){ .photos{ grid-template-columns:1fr; } }
+
+    /* text-initial avatar */
+    .quote__avatar--initials{ display:inline-flex; align-items:center; justify-content:center; background:var(--clay); color:#fff; font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.02em; }
+
+    /* organizer kit */
+    .kit{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:18px; }
+    .kit__item{ background:var(--paper); border:1.5px solid var(--g300); border-radius:12px; padding:20px 22px 22px; }
+    .kit__item--wide{ grid-column:1 / -1; }
+    .kit__head{ display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; }
+    .kit__label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--g500); }
+    .kit__text{ font-size:15px; line-height:1.62; color:var(--slate); }
+    .kit__text + .kit__text{ margin-top:10px; }
+    .copy-btn{ font-family:var(--mono); font-size:11px; letter-spacing:.04em; border:1.5px solid var(--g300); background:transparent; border-radius:6px; padding:5px 10px; cursor:pointer; color:var(--g700); transition:border-color 140ms ease, color 140ms ease; flex:0 0 auto; }
+    .copy-btn:hover{ border-color:var(--clay); color:var(--clay); }
+    .copy-btn.copied{ border-color:var(--olive); color:var(--olive); }
+    @media (max-width:760px){ .kit{ grid-template-columns:1fr; } }
+
+    /* FAQ */
+    .faq details{ border-top:1.5px solid var(--g200); padding:16px 0; }
+    .faq details:last-child{ border-bottom:1.5px solid var(--g200); }
+    .faq summary{ cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-family:var(--serif); font-weight:500; font-size:19px; color:var(--slate); }
+    .faq summary::-webkit-details-marker{ display:none; }
+    .faq summary::after{ content:"+"; font-family:var(--mono); font-size:18px; color:var(--clay); flex:0 0 auto; }
+    .faq details[open] summary::after{ content:"\2013"; }
+    .faq details p{ margin-top:10px; font-size:15px; line-height:1.62; color:var(--g700); max-width:640px; }
+
+    @media (max-width:760px){ .grid-3{ grid-template-columns:1fr; } }
+
+    /* steps and principles lists */
+    .steps{ margin:18px 0 22px; }
+    .phase__body h3{ line-height:1.38; }
+    
+    /* the December talk in numbers (dark band) */
+    .stats--talk{ padding:64px 0 56px; }
+    .stats__grid--3{ grid-template-columns:repeat(3,1fr); }
+    .stats--talk .stat__num{ font-size:clamp(32px,4.4vw,46px); }
+    .stats__source{ text-align:center; font-family:var(--mono); font-size:11.5px; letter-spacing:.03em; color:var(--g500); margin-top:40px; }
+    @media (max-width:760px){ .stats__grid--3{ grid-template-columns:1fr; row-gap:44px; } }
+    
+    /* demo cards: titles in the card serif */
+    .demos .card{ padding:26px 26px 24px; }
+    .demos .card h3{ font-size:20px; }
+    
+    /* what everyone leaves with: reading size */
+    .leaves{ margin-top:22px; }
+    .leaves li{ font-size:16px; line-height:1.6; padding:9px 0 9px 24px; }
+    .leaves li::before{ top:18px; }
+    .leaves a{ color:var(--clay); text-decoration:underline; text-decoration-color:var(--oat); text-underline-offset:3px; }
+    
+    /* who it's for: poll row */
+    .body-p{ font-size:15.5px; line-height:1.68; color:var(--g700); margin-top:16px; }
+    .poll{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:22px 0 10px; }
+    .poll > div{ background:var(--paper); border:1.5px solid var(--g300); border-radius:12px; padding:18px 18px 16px; }
+    .poll__num{ font-family:var(--serif); font-weight:500; font-size:28px; line-height:1.1; color:var(--slate); display:block; }
+    .poll__label{ font-size:14px; line-height:1.5; color:var(--g700); margin-top:6px; }
+    .poll__src{ font-family:var(--mono); font-size:11.5px; letter-spacing:.02em; color:var(--g500); }
+    @media (max-width:640px){ .poll{ grid-template-columns:1fr; } }
+    
+    .mini-label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--g500); margin:30px 0 14px; }
+    .fits{ display:flex; flex-wrap:wrap; gap:10px; list-style:none; }
+    .fits li{ font-family:var(--mono); font-size:12.5px; color:var(--g700); background:var(--paper); border:1.5px solid var(--g300); border-radius:999px; padding:6px 13px; }
+    
+    /* past talks */
+    .talks{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; }
+    .talk{ border-top:2px solid var(--g300); padding-top:14px; }
+    .talk--next{ border-top-color:var(--clay); }
+    .talk__label{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.1em; color:var(--clay); margin-bottom:6px; }
+    .talk__title{ font-family:var(--serif); font-weight:500; font-size:19px; line-height:1.3; color:var(--slate); margin-bottom:6px; }
+    .talk__detail{ font-size:14.5px; line-height:1.58; color:var(--g700); }
+    .talk__detail a{ color:var(--clay); white-space:nowrap; }
+    @media (max-width:760px){ .talks{ grid-template-columns:1fr; } }
+    
+    /* organizer logistics */
+    .logistics{ border-top:1.5px solid var(--g200); max-width:860px; }
+    .logistics > div{ display:grid; grid-template-columns:190px 1fr; gap:20px; padding:14px 0; border-bottom:1.5px solid var(--g200); }
+    .logistics dt{ font-family:var(--mono); font-size:11.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--g500); padding-top:3px; }
+    .logistics dd{ font-size:15.5px; line-height:1.6; color:var(--slate); }
+    @media (max-width:640px){ .logistics > div{ grid-template-columns:1fr; gap:4px; } }
+    .kit__note{ font-size:13.5px; color:var(--g500); margin-top:8px; }
+    
+    /* CTA band */
+    .cta__title{ font-family:var(--serif); font-weight:500; font-size:clamp(30px,4.4vw,42px); letter-spacing:-.014em; color:var(--ivory) !important; margin-bottom:12px; }
+    .stats .btn-outline{ color:var(--ivory); border-color:var(--g500); }
+    .stats .btn-outline:hover{ border-color:var(--ivory); }
+
+    .grid-note{ text-align:center; color:var(--g500); font-size:14px; margin-top:28px; }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo"><img src="assets/professor-cat-transparent.png" alt="">Andrew K. Stein</a>
+      <button class="nav__toggle" aria-label="Toggle menu" onclick="document.querySelector('.nav__links').classList.toggle('open')">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <ul class="nav__links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="ai-consulting.html">AI Consulting</a></li>
+        <li><a href="facilitation.html">Facilitation</a></li>
+        <li><a href="speaking.html" class="active">Speaking</a></li>
+        <li><a href="projects.html">Projects</a></li>
+      </ul>
+    </div>
+  </nav>
+
+    <!-- Hero -->
+  <section class="hero">
+    <div class="hero__container">
+      <div class="hero__copy">
+        <span class="eyebrow">Speaking &middot; AI Demo Night</span>
+        <h1 class="headline">AI Demo Night: I show your group the work I do with AI every week, <em>live</em>.</h1>
+        <p class="lead">For 60 to 90 minutes, I put my laptop on the big screen, give the AI jobs from my own week, explain the principles behind them, and take questions the whole way through. Despite the name, it also works at lunch or during the day.</p>
+        <div class="hero__actions">
+          <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener" class="btn">Talk about a date <span class="btn__arrow">&rarr;</span></a>
+          <a href="assets/speaking/ai-demo-night-one-sheet.pdf" target="_blank" rel="noopener" class="btn-outline">Download the one-sheet <span class="btn__arrow">&darr;</span></a>
+        </div>
+        <p class="hero__cost">There's no speaker fee for Atlanta-area groups, and the talk is educational: I mention my free 30-minute call and my hands-on workshop once, at the end.</p>
+        <p class="credentials">Most recently for the Ivy+ Clubs of Georgia on December 2, 2026, with about 60 attendees.</p>
+      </div>
+      <div class="hero__media">
+        <figure class="photo-card">
+          <div class="photo-card__frame">
+            <!-- PHOTO: swap in a photo of Andrew presenting at Ivy+ AI Demo Night when the host sends one.
+                 Then set alt="Andrew Stein presenting AI Demo Night at the front of the room"
+                 and the caption to "Ivy+ AI Demo Night, December 2, 2026". -->
+            <img src="assets/headshot.jpg" alt="Andrew K. Stein">
+          </div>
+          <figcaption class="photo-caption">Andrew K. Stein</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="glance" aria-label="At a glance">
+    <div class="container">
+      <ul class="glance__row">
+        <li>60 to 90 minutes</li>
+        <li>Live demos, principles, and Q&amp;A</li>
+        <li>In person in Atlanta, or on Zoom</li>
+        <li>No speaker fee</li>
+        <li>No technical background needed</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 01 - What happens in the room -->
+  <section class="bg-warm">
+    <div class="container--narrow prose">
+      <div class="sec-head"><span class="idx">01</span><h2>What happens in the room</h2></div>
+      <p class="lead" style="margin-top:14px;">Most folks have tried ChatGPT or Claude. What they're missing is examples of what it can do with their real work, and step-by-step help getting set up.</p>
+      <p>The talk covers the first, and the setup guide everyone takes home covers the second. It goes like this:</p>
+      <div class="steps">
+        <div class="phase"><span class="phase__num">1</span><div class="phase__body"><h3>I give the AI several jobs from my own week, so they're running while I talk.</h3></div></div>
+        <div class="phase"><span class="phase__num">2</span><div class="phase__body"><h3>I explain the principles behind them and why they work.</h3></div></div>
+        <div class="phase"><span class="phase__num">3</span><div class="phase__body"><h3>We look at the results together.</h3></div></div>
+      </div>
+      <p>Questions are welcome any time. I use ChatGPT and Claude, and the setup guide covers both.</p>
+    </div>
+  </section>
+
+  <!-- The December talk, in numbers -->
+  <section class="stats stats--talk">
+    <div class="container">
+      <div class="stats__grid stats__grid--3">
+        <div><span class="stat__num">About 60</span><p class="stat__label">attendees</p></div>
+        <div><span class="stat__num">About 50</span><p class="stat__label">questions and comments in 80 minutes</p></div>
+        <div><span class="stat__num">6 minutes</span><p class="stat__label">until the first question</p></div>
+      </div>
+      <p class="stats__source">Ivy+ AI Demo Night, Ivy+ Clubs of Georgia, December 2, 2026</p>
+    </div>
+  </section>
+
+  <!-- 02 - What the room sees -->
+  <section class="bg-ivory">
+    <div class="container">
+      <div class="sec-head"><span class="idx">02</span><h2>What the room sees</h2></div>
+      <p class="sec-intro">All 6 of these ran at the December 2026 talk for the Ivy+ Clubs of Georgia.</p>
+      <div class="grid-3 demos">
+        <div class="card"><h3>5 versions of a flyer</h3><p>Then 5 variations on the favorite.</p></div>
+        <div class="card"><h3>The room, as an infographic</h3><p>The room's own answers to a short pre-event survey, in a color-and-animal theme the room picked on the spot.</p></div>
+        <div class="card"><h3>A spoken brain dump, sorted</h3><p>30 seconds of talking, in whatever order things came to mind, sorted into my notes: tasks, calendar, what I'm waiting on, and notes for the event.</p></div>
+        <div class="card"><h3>The dashboard that runs my week</h3><p>A copy with made-up data: what's due today, who I'm waiting on, and what needs a decision.</p></div>
+        <div class="card"><h3>&ldquo;Work on whatever you want&rdquo;</h3><p>An open-ended job that came back with a page about the earliest sunset of the year.</p></div>
+        <div class="card"><h3>A reply in my voice</h3><p>A reply to a sample email, drafted in my voice and saved for me to review before anything goes out.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 - Why it works -->
+  <section class="bg-warm">
+    <div class="container--narrow">
+      <div class="sec-head"><span class="idx">03</span><h2>Why it works</h2></div>
+      <p class="sec-intro" style="margin-bottom:18px;">These are the principles behind the demos. I explain each one during the talk.</p>
+      <div class="steps">
+        <div class="phase"><span class="phase__num">01</span><div class="phase__body"><h3>Give your AI a folder of notes it can read and add to, so it remembers.</h3></div></div>
+        <div class="phase"><span class="phase__num">02</span><div class="phase__body"><h3>Write standing instructions once, so you stop repeating yourself.</h3></div></div>
+        <div class="phase"><span class="phase__num">03</span><div class="phase__body"><h3>Teach it your voice, so its drafts sound like you.</h3></div></div>
+        <div class="phase"><span class="phase__num">04</span><div class="phase__body"><h3>Connect it to your email and calendar, with your approval on anything that goes out.</h3></div></div>
+        <div class="phase"><span class="phase__num">05</span><div class="phase__body"><h3>Ask for the whole job, then check the work.</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 - What everyone leaves with -->
+  <section class="bg-ivory">
+    <div class="container--narrow">
+      <div class="sec-head"><span class="idx">04</span><h2>What everyone leaves with</h2></div>
+      <ul class="icon-list leaves">
+        <li>Examples they can copy for their own work.</li>
+        <li>A self-guided, step-by-step setup guide with copy-and-paste prompts for ChatGPT or Claude. I update it before each talk so it's current.</li>
+        <li>The slides.</li>
+        <li>An invitation to a free 30-minute call with me, and to a <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCbHkBqqfNQWuCCl57p7dA4AMNEdmcccr9vkDLyK2st_525Q/viewform" target="_blank" rel="noopener">hands-on workshop</a> for folks who want more.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 - Who it's for -->
+  <section class="bg-warm">
+    <div class="container--narrow">
+      <div class="sec-head"><span class="idx">05</span><h2>Who it's for</h2></div>
+      <p class="lead" style="margin-top:14px;">AI Demo Night is for knowledge workers: lawyers, consultants, nonprofit leaders, executives, writers, and anyone whose job runs on email, documents, and meetings.</p>
+      <p class="body-p">It suits beginners and heavy users, and no technical background is needed. The December talk opened with a show of hands:</p>
+      <div class="poll">
+        <div><span class="poll__num">About 70%</span><p class="poll__label">already used more than 2 AI tools</p></div>
+        <div><span class="poll__num">About 65%</span><p class="poll__label">paid for an AI plan</p></div>
+        <div><span class="poll__num">A scattering</span><p class="poll__label">had an AI that keeps its own notes</p></div>
+      </div>
+      <p class="poll__src">Opening hand-raise polls, Ivy+ AI Demo Night, December 2, 2026</p>
+      <p class="body-p">Giving an AI its own notes is one of the principles I cover.</p>
+      <p class="mini-label">Good fits</p>
+      <ul class="fits">
+        <li>Alumni clubs</li>
+        <li>Professional associations</li>
+        <li>Company lunch-and-learns</li>
+        <li>Meetup groups</li>
+        <li>Libraries and community groups</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 06 - What people say -->
+  <section class="bg-ivory">
+    <div class="container">
+      <div class="sec-head"><span class="idx">06</span><h2>What people say</h2></div>
+      <div class="quote" style="margin-top:26px; max-width:640px;">
+        <p class="quote__text">That was superb! Thank you, thank you!</p>
+        <div class="quote__foot">
+          <span class="quote__author">Attendee, Ivy+ AI Demo Night, December 2026</span>
+        </div>
+      </div>
+
+      <p class="mini-label" style="margin-top:44px;">From folks I've worked with</p>
+      <div class="grid-2">
+        <div class="quote">
+          <p class="quote__text">I've watched how cleverly Andrew uses AI. He's an architect. His Expert Review system is so helpful, I use it every day.</p>
+          <div class="quote__foot">
+            <img src="assets/eva-keiffenheim.jpg" alt="Eva Keiffenheim" class="quote__avatar" loading="lazy">
+            <span class="quote__author">Eva Keiffenheim, author of <a href="https://evakeiffenheim.substack.com/p/how-to-stop-leaving-90-of-ais-potential" target="_blank" rel="noopener" style="color:var(--clay);">Lifelong Learning Club</a></span>
+          </div>
+        </div>
+        <div class="quote">
+          <p class="quote__text">I thought I knew AI pretty well, but Andrew set me up with a system that is on a whole new level. We connected AI to my email and produced a writing guide that was spooky accurate. I have so many ideas of what to do with this now.</p>
+          <div class="quote__foot">
+            <img src="assets/gretchen-goldman.jpg" alt="Gretchen Goldman" class="quote__avatar" loading="lazy">
+            <span class="quote__author">G. Goldman, nonprofit leader</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="mini-label" style="margin-top:44px;">Past talks</p>
+      <div class="talks">
+        <div class="talk">
+          <p class="talk__title">Ivy+ AI Demo Night</p>
+          <p class="talk__detail">Ivy+ Clubs of Georgia, at Skewed Orbit Studios, Atlanta. December 2, 2026. About 60 attendees.</p>
+        </div>
+        <div class="talk">
+          <p class="talk__title">Beyond Basic Chatbots: AI for Jewish Professionals and Others</p>
+          <p class="talk__detail">LimmudFest 2026, Ramah Darom. May 24, 2026.</p>
+        </div>
+        <div class="talk talk--next">
+          <p class="talk__label">Coming up</p>
+          <p class="talk__title">Hands-on AI workshops</p>
+          <p class="talk__detail">Atlanta, January to March 2027. This is the half-day, laptops-open version. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdCbHkBqqfNQWuCCl57p7dA4AMNEdmcccr9vkDLyK2st_525Q/viewform" target="_blank" rel="noopener">Sign up for a workshop &rarr;</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 - About me -->
+  <section class="bg-warm">
+    <div class="container--narrow prose">
+      <div class="sec-head"><span class="idx">07</span><h2>About me</h2></div>
+      <p style="margin-top:14px;">I run 1Unit, a hospital operations consulting company, and I spend a lot of my time building the way I work with AI. I'm chairman of the Brown Club of Georgia and founder of the Ivy+ Clubs of Georgia.</p>
+      <p class="credentials" style="margin-top:22px;">MBA, Emory (Woodruff Scholar). Mechanical engineering, Brown. At Deloitte, I ran the ThinkTank Center of Excellence, training facilitators.</p>
+      <p style="margin-top:16px;"><a href="#organizers" class="link-arrow">A bio for your event listing is in the organizer kit <span class="a">&darr;</span></a></p>
+    </div>
+  </section>
+
+  <!-- 08 - For organizers -->
+  <section class="bg-ivory" id="organizers">
+    <div class="container">
+      <div class="sec-head"><span class="idx">08</span><h2>For organizers</h2></div>
+      <p class="sec-intro">What the day looks like, plus text you can paste into your event page and your introduction. Edit anything to fit your group.</p>
+
+      <dl class="logistics">
+        <div><dt>Length</dt><dd>60 to 90 minutes, including Q&amp;A</dd></div>
+        <div><dt>Time of day</dt><dd>Evening, lunch, or daytime</dd></div>
+        <div><dt>Group size</dt><dd>About 60 at the December 2026 talk. A bigger room works with a microphone and a big screen.</dd></div>
+        <div><dt>Where</dt><dd>In person in the Atlanta area works best. Zoom is possible.</dd></div>
+        <div><dt>You provide</dt><dd>A room, a screen (or projector) with HDMI, Wi-Fi, and a microphone for groups over 30 so everyone hears the questions.</dd></div>
+        <div><dt>I bring</dt><dd>My laptop and adapters, the talk, and the follow-up materials: the setup guide and the slides.</dd></div>
+        <div><dt>Optional and helpful</dt><dd>A 5-minute survey of your registrants a week ahead, so the demos match your group. I can write the survey for you, and tailor the event description.</dd></div>
+        <div><dt>After the talk</dt><dd>I send attendees a short feedback form and share the results with you.</dd></div>
+        <div><dt>Fee</dt><dd>There's no speaker fee for Atlanta-area groups. I do this because I like meeting folks around Atlanta who want to get more out of AI.</dd></div>
+      </dl>
+
+      <p class="mini-label" style="margin-top:48px;">Paste-ready text</p>
+      <div class="kit">
+        <div class="kit__item">
+          <div class="kit__head"><span class="kit__label">Event title</span><button class="copy-btn" type="button" data-copy="kit-title">Copy</button></div>
+          <div id="kit-title"><p class="kit__text">AI Demo Night: watch AI do everyday work, live on the big screen</p></div>
+          <p class="kit__note">Or just &ldquo;AI Demo Night.&rdquo;</p>
+        </div>
+        <div class="kit__item">
+          <div class="kit__head"><span class="kit__label">Short description</span><button class="copy-btn" type="button" data-copy="kit-short">Copy</button></div>
+          <div id="kit-short"><p class="kit__text">Andrew Stein puts his laptop on the big screen, gives AI jobs from his own week, explains the principles behind them, and takes questions the whole way through. Everyone leaves with a step-by-step setup guide. No laptop or technical background needed.</p></div>
+        </div>
+        <div class="kit__item kit__item--wide">
+          <div class="kit__head"><span class="kit__label">Long description</span><button class="copy-btn" type="button" data-copy="kit-long">Copy</button></div>
+          <div id="kit-long">
+            <p class="kit__text">Most folks have tried ChatGPT or Claude. What they're missing is examples of what it can do with their real work, and step-by-step help getting set up.</p>
+            <p class="kit__text">At AI Demo Night, Andrew Stein puts his laptop on the big screen, gives AI several jobs from his own week, and explains the principles behind them while they run. At a recent talk, AI made 5 versions of a flyer, sorted a 30-second spoken brain dump into his notes, and drafted an email reply in his voice. Questions are welcome the whole way through.</p>
+            <p class="kit__text">Everyone leaves with examples to copy, a step-by-step setup guide, and the slides. No laptop or technical background needed.</p>
+          </div>
+        </div>
+        <div class="kit__item">
+          <div class="kit__head"><span class="kit__label">Speaker bio</span><button class="copy-btn" type="button" data-copy="kit-bio">Copy</button></div>
+          <div id="kit-bio"><p class="kit__text">Andrew K. Stein runs 1Unit, a hospital operations consulting company, and helps professionals set up AI that works like a chief of staff: it knows their voice, keeps notes, and handles everyday work across email, documents, and the browser. He's a former Deloitte facilitator with an MBA from Emory.</p></div>
+        </div>
+        <div class="kit__item">
+          <div class="kit__head"><span class="kit__label">Introduction to read aloud</span><button class="copy-btn" type="button" data-copy="kit-intro">Copy</button></div>
+          <div id="kit-intro"><p class="kit__text">Our speaker is Andrew Stein. Andrew runs 1Unit, a hospital operations consulting company, and he helps professionals set up AI that works like a chief of staff. Today he'll put his laptop on the big screen and show us the work he does with AI every week. He takes questions the whole way through, so ask whenever one comes up. Please welcome Andrew Stein.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 - Common questions -->
+  <section class="bg-warm">
+    <div class="container--narrow">
+      <div class="sec-head"><span class="idx">09</span><h2>Common questions</h2></div>
+      <div class="faq" style="margin-top:22px;">
+        <details><summary>Is there a fee?</summary><p>No. There's no speaker fee for Atlanta-area groups.</p></details>
+        <details><summary>How far ahead should we book?</summary><p>A month or more gives you time to promote it.</p></details>
+        <details><summary>Can you do it on Zoom?</summary><p>Yes. In person works best, because the room's questions drive the talk.</p></details>
+        <details><summary>Can we record it?</summary><p>Please ask first. The demos run on my own accounts, so I check what's on screen before anything is posted.</p></details>
+        <details><summary>Do attendees need laptops?</summary><p>No. It's a demo talk, so folks watch and ask questions. I also run a hands-on workshop, which is the laptops-open version.</p></details>
+        <details><summary>Which AI tools do you use?</summary><p>ChatGPT and Claude, mostly on their paid plans. The setup guide covers both.</p></details>
+        <details><summary>Can you tailor it to my group?</summary><p>Yes. Once I know who's coming, I match the demos to your group. The pre-event survey helps.</p></details>
+        <details><summary>Is it a sales pitch?</summary><p>It's an educational talk. I'll mention the free 30-minute call and the hands-on workshop once, at the end.</p></details>
+        <details><summary>What about AI's risks and privacy?</summary><p>I spend about a minute on the big ones: jobs, misuse, energy use, and privacy. On privacy, you can turn off training on your chats in your settings, and at work it's best to use the tool your employer approves. Follow-up questions are welcome in Q&amp;A.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA (the dark band) -->
+  <section class="stats cta" id="book">
+    <div class="container">
+      <h2 class="cta__title">Bring AI Demo Night to <em>your group</em>.</h2>
+      <p class="lead" style="color:var(--g300); margin:0 auto 30px;">Pick a time and we'll talk through your group, your date, and your room.</p>
+      <div class="cta__buttons">
+        <a href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener" class="btn">Talk about a date <span class="btn__arrow">&rarr;</span></a>
+        <a href="assets/speaking/ai-demo-night-one-sheet.pdf" target="_blank" rel="noopener" class="btn-outline btn-outline--dark">Download the one-sheet <span class="btn__arrow">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span class="footer__name">Andrew K. Stein</span>
+      <ul class="footer__links">
+        <li><a href="https://www.linkedin.com/in/andrewkstein/" target="_blank" rel="noopener">LinkedIn &rarr;</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav__links a').forEach(a =>
+      a.addEventListener('click', () => document.querySelector('.nav__links').classList.remove('open')));
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 8);
+    });
+    // Copy buttons in the organizer kit: copy the text of the element named by data-copy.
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const src = document.getElementById(btn.dataset.copy);
+        if (!src) return;
+        const text = src.innerText.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); ta.remove();
+        }
+        const label = btn.textContent;
+        btn.textContent = 'Copied'; btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = label; btn.classList.remove('copied'); }, 1600);
+      });
+    });
+  </script>
+
+</body>
+</html>
