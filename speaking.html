@@ -39,6 +39,7 @@
     .more{ margin-top:56px; padding:0; }
     .more h2{ font-family:var(--serif); font-weight:500; color:var(--slate); font-size:clamp(22px,2.6vw,26px); line-height:1.2; letter-spacing:-.01em; margin-bottom:14px; }
     .more details{ border-top:1.5px solid var(--g200); scroll-margin-top:90px; }
+    #teams{ scroll-margin-top:90px; }
     .more details:last-of-type{ border-bottom:1.5px solid var(--g200); }
     .more summary{ cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:baseline; gap:16px; padding:16px 0; font-family:var(--serif); font-weight:500; font-size:19px; color:var(--slate); }
     .more summary::-webkit-details-marker{ display:none; }
@@ -136,7 +137,7 @@
           <div class="who"><img src="assets/chris-schneider.jpg" alt="Chris Schneider" loading="lazy">Chris Schneider, who was there</div>
         </blockquote>
 
-        <p>There's no speaker fee for community groups and public events. Company and nonprofit teams pay, and nonprofits pay half; <a class="tl" href="mailto:andrew.k.stein@gmail.com?subject=AI%20Demo%20Night%20for%20my%20team">get in touch</a> for details.</p>
+        <p id="teams">There's no speaker fee for community groups and public events. Company and nonprofit teams pay, and nonprofits pay half; <a class="tl" href="mailto:andrew.k.stein@gmail.com?subject=AI%20Demo%20Night%20for%20my%20team">get in touch</a> for details.</p>
         <p>If you think your group would enjoy it, <a class="tl" href="https://calendly.com/andrew-stein/30min" target="_blank" rel="noopener">pick a time for a call</a> or <a class="tl" href="mailto:andrew.k.stein@gmail.com?subject=AI%20Demo%20Night">email me</a> with a date or two.</p>
         <p class="note__sign">Andrew</p>
 
@@ -315,7 +316,7 @@
     });
     // A link to one of the details sections (old anchors included) opens it.
     function openFromHash() {
-      const alias = { organizers: 'kit', teams: 'planning', book: 'planning' };
+      const alias = { organizers: 'kit', book: 'planning' };
       const key = decodeURIComponent(location.hash.slice(1));
       const el = key && document.getElementById(alias[key] || key);
       if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
